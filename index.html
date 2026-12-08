@@ -113,6 +113,9 @@ tr.ref td { color: var(--muted); }
 .note { color: var(--muted); font-size: .92rem; max-width: 900px; margin: 16px auto 0; }
 .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .formula { font-family: var(--mono); font-size: .85rem; line-height: 1.9; background: #0d0e10; border-radius: 12px; padding: 16px 18px; overflow-x: auto; white-space: nowrap; color: var(--soft); margin: 12px 0; }
+.card .formula { margin: 6px 0 14px; }
+.stack-cards { display: flex; flex-direction: column; gap: 24px; }
+.stack-cards .formula { font-size: .9rem; }
 code { font-family: var(--mono); font-size: .9em; background: #0d0e10; padding: 2px 6px; border-radius: 5px; color: var(--mint); }
 pre { margin: 18px 0 0; padding: 18px; background: #0d0e10; border-radius: 12px; overflow-x: auto; font-family: var(--mono); font-size: .85rem; line-height: 1.7; color: var(--soft); }
 details { background: var(--card); border-radius: 15px; padding: 16px 22px; max-width: 900px; margin: 26px auto 0; }
@@ -227,7 +230,7 @@ footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 0 0
 <section id="architecture">
   <p class="kicker">Architecture</p>
   <h2>아키텍처 명세</h2>
-  <p class="sub">KoNet은 학습할 때만 쓰는 감독 모델이고, 영상을 만들 때는 MotionDiT와 렌더러만 씁니다</p>
+  <p class="sub">KoNet은 학습할 때만 쓰는 감독 모델이고, 영상을 만들 때는 MotionDiT와 렌더러만 씁니다. 구성, 손실 함수, 학습 설정을 차례로 적었습니다</p>
   <div class="flow">
     <div class="node"><b>입력 음성</b><span>16 kHz, 10초</span></div><div class="arrow">→</div>
     <div class="node"><b>HuBERT 특징</b><span>프레임당 1024차원, 25fps</span></div><div class="arrow">→</div>
@@ -250,14 +253,40 @@ footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 0 0
   <div class="two">
     <div class="card"><span class="n">KONET TRAINING</span><h3>감독 모델 학습</h3><ol>
       <li>데이터: 57.9시간, 886명. AIHub 한국어 38.4시간(정면·측면 카메라), HDTF 13.8시간, VoxCeleb2 5.7시간. 한 묶음의 절반을 한국어에서 뽑습니다. 평가 화자 5명은 쓰지 않습니다.</li>
-      <li>목표: 같은 편에서 시간을 민 음성 가운데 제때의 것을 고르는 문제와, 묶음 안 다른 편의 음성 가운데 자기 음성을 고르는 문제를 교차 엔트로피로 함께 풉니다.</li>
+      <li>손실: 아래 <code>L_KoNet</code>. 같은 편에서 시간을 민 음성 가운데 제때의 것을 고르는 문제와, 묶음 안 다른 편의 음성 가운데 자기 음성을 고르는 문제를 함께 풉니다.</li>
       <li>설정: 묶음 192, 학습률 3e-4(처음 300번 예열), 움직임 값에 잡음 5%. 정확히 제때만 정답인 모델은 12,000번, ±1프레임까지 정답으로 보는 모델은 6,000번 학습. 시드 두 개씩, 모두 4개를 손실에 씁니다.</li>
     </ol></div>
     <div class="card"><span class="n">MOTIONDIT TRAINING</span><h3>생성 모델 학습</h3><ol>
       <li>데이터: 한국어 35%, 애니메이션(TA2.0) 35%, 영어(HDTF·VoxCeleb2) 30% 비율로 뽑습니다.</li>
-      <li>손실: Ditto의 원래 움직임 손실(값·속도·가속도·첫 프레임)에 KoNet 손실을 1e-4 배로 더합니다. KoNet 손실은 묶음 192편 중 96편에서 창 4개를 뽑아, 같은 편의 음성 창 65개 가운데 제때의 것을 고르게 하는 교차 엔트로피이며(±1프레임은 제외), 확산 단계의 잡음이 적을수록 크게 반영합니다. 기울기는 표정 값으로만 흐릅니다.</li>
+      <li>손실: 아래 <code>L = L_motion + λ·L_sync</code>, λ = 1e-4. Ditto의 원래 움직임 손실에 KoNet 손실을 더합니다.</li>
       <li>설정: 학습률 1e-4, 음성 조건 20% 제거, 공식 가중치에서 12,000번. 시드 세 개(1701, 1702, 1703)로 각각 학습했습니다.</li>
     </ol></div>
+  </div>
+  <div class="gap"></div>
+  <h3 style="text-align:center">손실 함수</h3>
+  <p class="note" style="text-align:center; margin-top:0">채점에 쓰는 고전 SyncNet은 어느 손실에도 쓰지 않았습니다. 학습의 감독은 KoNet만 합니다.</p>
+  <div class="stack-cards">
+    <div class="card"><span class="n">L_KONET</span><h3>감독 모델 KoNet의 학습 손실</h3>
+      <div class="formula">s(m, a) = τ · cos( f_m(m), f_a(a) ),  τ = e^θ ≤ 50 (학습됨, 처음 10)<br><br>
+L_shift = − log [ e^{s(m, a₀)} / Σ_{c ∈ C} e^{s(m, a_c)} ]<br>
+L_batch = ½ [ CE(S, I) + CE(Sᵀ, I) ],  S_ij = s(m_i, a₀_j)<br><br>
+L_KoNet = L_shift + 0.5 · L_batch</div>
+      <ol>
+        <li><code>m</code>: 움직임 값 16프레임(265개와 프레임 간 변화), <code>a₀</code>: 같은 자리의 HuBERT 16프레임, <code>f_m</code>·<code>f_a</code>: 두 갈래 인코더.</li>
+        <li><code>C</code>: 제때의 음성 <code>a₀</code>과, 같은 녹화에서 시간을 민 음성들. 엄격한 모델은 ±1~3프레임, ±4~8프레임, ±9~15프레임에서 2개씩과 녹화의 다른 곳 4개(오답 10개). 너그러운 모델은 제때를 ±1프레임 안에서 잡고 ±4프레임 이상만 오답으로 씁니다(오답 8개).</li>
+        <li><code>L_batch</code>: 묶음 192편 사이에서 자기 짝을 고르는 양방향 교차 엔트로피.</li>
+      </ol></div>
+    <div class="card"><span class="n">L_MOTIONDIT</span><h3>MotionDiT의 학습 손실</h3>
+      <div class="formula">x̂₀ = MotionDiT(x_t, t, c)   (잡음 섞인 x_t에서 원래 움직임을 바로 예측)<br><br>
+L_motion = Σ_{6 부분} [ ‖x̂₀ − x₀‖² + ‖Δx̂₀ − Δx₀‖² + ‖Δ²x̂₀ − Δ²x₀‖² + ‖x̂₀⁽¹⁾ − x_prev‖² ]<br><br>
+L_sync = ¼ Σ_k  Σ_b ᾱ_{t_b} · ¼ Σ_w CE( {s_k(x̂₀[w], a_p)}_{p ∈ P_w}, 정답 p = w ) / Σ_b ᾱ_{t_b}<br><br>
+L = L_motion + λ · L_sync,  λ = 10⁻⁴</div>
+      <ol>
+        <li><code>L_motion</code>: Ditto의 원래 손실. 6 부분(크기 1, 상하·좌우·기울기 각도 66씩, 위치 3, 표정 63)마다 값, 속도(Δ), 가속도(Δ²)의 평균제곱오차와, 첫 프레임이 창 바로 앞 프레임 <code>x_prev</code>와 이어지는지.</li>
+        <li><code>L_sync</code>: 감독 모델 4개(<code>k</code>)의 평균. 묶음 192편 중 음성 조건을 지운 편을 빼고 96편(<code>b</code>)에서 16프레임 창 4개(<code>w</code>)를 뽑아, 같은 편의 음성 창 65개(<code>P_w</code>, 바로 옆 ±1프레임은 제외) 가운데 제때의 것을 고르는 교차 엔트로피입니다.</li>
+        <li><code>ᾱ_t</code>: 확산 단계 <code>t</code>에서 원래 신호가 남은 비율. 잡음이 적은 단계일수록 크게 반영합니다.</li>
+        <li><code>L_sync</code>의 기울기는 <code>x̂₀</code>의 표정 값으로만 흐르고, 머리 각도·위치·크기 값에는 흐르지 않습니다.</li>
+      </ol></div>
   </div>
   <div class="gap"></div>
   <div class="scroll"><table>
