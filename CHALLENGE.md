@@ -47,7 +47,7 @@ GPU에서 돌리기를 권합니다(`--cpu`로도 돌지만 오래 걸립니다)
 ## 5. 제출
 
 1. 영상 60편을 zip으로 묶어 공개 주소(Google Drive 공유 링크, Hugging Face, GitHub Release 등)에 올립니다.
-2. 이 저장소에서 **New issue → 리더보드 제출**을 골라 양식(이름, 영상 주소, 방법 설명, 학습 데이터, 매개변수 수, 규칙 확인)을 채웁니다.
+2. 이 저장소에서 **New issue → 리더보드 제출**을 골라 양식(이름, 영상 주소, 방법 설명, 학습 데이터, 추론·학습 매개변수 수, 규칙 확인)을 채웁니다.
 3. 운영자가 영상을 받아 같은 스크립트(`evaluation/score_submission.py`)로 채점합니다. 결과를 이슈 댓글로 알려 드리고 `leaderboard/entries/`에 추가해 리더보드를 갱신합니다. 제출은 모아서 처리합니다.
 
 리더보드는 `python evaluation/build_leaderboard.py`로 만들며, 결과는 `leaderboard/leaderboard.json`에 있습니다.

@@ -47,8 +47,15 @@ body:
   - type: input
     id: params
     attributes:
-      label: 매개변수 수
+      label: 추론 매개변수 수
       description: 영상 한 편을 만들 때 실행하는 신경망 전체의 매개변수 수(음성 인코더, 렌더러·VAE 등 포함, 얼굴 찾기 같은 보조 모델 제외). 예 "4.9억" 또는 "493,376,001". 모르면 비워 두세요.
+    validations:
+      required: false
+  - type: input
+    id: params_train
+    attributes:
+      label: 학습 매개변수 수
+      description: 학습 한 단계에서 돌리는 신경망 전체의 매개변수 수(학습되는 모델 + 고정한 인코더·디코더·손실용 모델·판별기, 미리 뽑아 둔 특징 제외). 학습하지 않았다면 "없음", 모르면 비워 두세요.
     validations:
       required: false
   - type: checkboxes
