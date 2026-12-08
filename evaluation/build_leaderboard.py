@@ -4,7 +4,7 @@ An entry is the result.json of evaluation/score_submission.py plus a "meta" bloc
   {"meta": {"id": "...", "name": "...", "kind": "official" | "participant" | "reference", "input": "...",
             "verified": true, "date": "YYYY-MM-DD", "link": "...", "notes": "..."},
    "clips": {slug: {...}}}            or  "runs": [{slug: {...}}, ...]  (several training seeds: averaged per clip)
-Aggregation (as on the challenge page): LSE-C@0, LSE-D@0, shift-forgiving LSE-C and closure are means over clips; the
+Aggregation (as on the challenge page): Sync-C@0, Sync-D@0, shift-forgiving Sync-C and closure are means over clips; the
 fixed-offset metrics, follow and range are averaged per speaker first, then over the 5 speakers (equal weight).
 Auxiliary judge (organizer-scored with evaluation/score_stablesyncnet.py, when present in the clips): ss0 (StableSyncNet
 similarity at the true timing), ss_acc (share of windows above 0.5) and ss_at0 (1 when the best audio shift is 0), means
@@ -108,7 +108,7 @@ def main() -> None:
              "reference": args.reference, "built": time.strftime("%Y-%m-%d %H:%M"), "entries": rows}
     (BOARD / "leaderboard.json").write_text(json.dumps(board, ensure_ascii=False, indent=1), "utf-8")
     for row in rows:
-        print(f"{row.get('rank', '-'):>2}  {row['name'][:40]:40s} {row['clips']:3d} clips  LSE-C@0 {row['c0']:.2f}  LSE-D@0 {row['d0']:.2f}  80ms {100 * row.get('win2', float('nan')):.1f}%")
+        print(f"{row.get('rank', '-'):>2}  {row['name'][:40]:40s} {row['clips']:3d} clips  Sync-C@0 {row['c0']:.2f}  Sync-D@0 {row['d0']:.2f}  80ms {100 * row.get('win2', float('nan')):.1f}%")
 
 
 if __name__ == "__main__":

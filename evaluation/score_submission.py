@@ -2,10 +2,10 @@
 
 Judge: the classic SyncNet (syncnet_v2.model, Chung & Zisserman 2016), read WITHOUT shifting the audio.
 Per clip it records
-  c0, d0          LSE-C@0 / LSE-D@0: median minus in-time value / in-time value of the clip's mean lip-audio
+  c0, d0          Sync-C@0 / Sync-D@0: median minus in-time value / in-time value of the clip's mean lip-audio
                   distance over audio shifts -15..+15 frames (shifted audio outside the clip counts as zeros, as in
                   syncnet_python)
-  c_min, offset   the usual shift-forgiving LSE-C and the shift where the distance is smallest (for information)
+  c_min, offset   the usual shift-forgiving Sync-C and the shift where the distance is smallest (for information)
   win1..win3      share of 5-frame windows whose in-time distance beats BOTH the audio shifted by -d and +d frames
                   (d = 1, 2, 3 frames = 40, 80, 120 ms; a tie within 1e-6 counts as a loss)
   margin1..3      mean of min(distance at -d, distance at +d) - in-time distance over those windows
@@ -223,13 +223,13 @@ def main() -> None:
         if aligner is not None:
             row.update(mouth_measures(aligner, frames, reference[slug], loudness(audio, len(reference[slug]))))
         clips[slug] = row
-        print(f"[{number:2d}/{len(cases)}] {slug}  LSE-C@0 {row['c0']:.2f}  LSE-D@0 {row['d0']:.2f}  ({time.time() - started:.0f} s)", flush=True)
+        print(f"[{number:2d}/{len(cases)}] {slug}  Sync-C@0 {row['c0']:.2f}  Sync-D@0 {row['d0']:.2f}  ({time.time() - started:.0f} s)", flush=True)
     result = dict(name=args.name, set="korean60", judge="syncnet_v2.model", scored=time.strftime("%Y-%m-%d"),
                   complete=not problems, problems=problems, clips=clips)
     args.out.write_text(json.dumps(result, ensure_ascii=False), "utf-8")
     if clips:
         mean = lambda key: np.mean([c[key] for c in clips.values() if key in c])  # noqa: E731
-        print(f"== {len(clips)}/{len(cases)} clips  LSE-C@0 {mean('c0'):.3f}  LSE-D@0 {mean('d0'):.3f}  80ms win {100 * mean('win2'):.1f}%  -> {args.out}")
+        print(f"== {len(clips)}/{len(cases)} clips  Sync-C@0 {mean('c0'):.3f}  Sync-D@0 {mean('d0'):.3f}  80ms win {100 * mean('win2'):.1f}%  -> {args.out}")
     for line in problems:
         print("problem:", line)
 

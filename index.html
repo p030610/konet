@@ -198,7 +198,7 @@ footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 0 0
     <div class="card"><span class="n">WHY KOREAN</span><h3>왜 한국어인가</h3><p>공개된 말하는 얼굴 모델은 대부분 영어 영상으로 학습하고 영어로 평가합니다. 한국어 화자에서 같은 모델들이 어떻게 되는지, 한국어를 넣어 학습하면 얼마나 달라지는지를 같은 조건에서 잰 자료가 드뭅니다.</p></div>
     <div class="card"><span class="n">HOW TO ENTER</span><h3>참가 방법</h3><ol><li>평가 목록 60편의 사진과 음성으로 영상을 만듭니다. 평가 화자 5명은 학습에 쓰지 않습니다.</li><li>저장소의 평가 코드로 채점합니다. 영상과 소리를 밀어 맞추지 않습니다.</li><li>편별 점수 파일을 제출하면 리더보드에 같은 방식으로 들어갑니다.</li></ol></div>
   </div>
-  <p class="note">이 페이지의 주장: 한국어 60편에서 우리 방식은 공식 Ditto, VideoReTalking, MuseTalk을 심판 기반 지표 전부에서 앞섭니다. LatentSync 1.5와는 LSE-C와 80ms 이상의 고정 시간차 지표에서 앞서고, LSE-D에서는 차이가 없습니다.</p>
+  <p class="note">이 페이지의 주장: 한국어 60편에서 우리 방식은 공식 Ditto, VideoReTalking, MuseTalk을 심판 기반 지표 전부에서 앞섭니다. LatentSync 1.5와는 Sync-C와 80ms 이상의 고정 시간차 지표에서 앞서고, Sync-D에서는 차이가 없습니다.</p>
 </section>
 
 <section id="method">
@@ -216,18 +216,18 @@ footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 0 0
   <div class="gap"></div>
   <h3 style="text-align:center">설정을 고른 근거</h3>
   <div class="scroll"><table>
-    <thead><tr><th>바꾼 것</th><th class="num">한국어 LSE-C@0 ↑</th><th class="num">한국어 LSE-D@0 ↓</th><th>본 것</th></tr></thead>
+    <thead><tr><th>바꾼 것</th><th class="num">한국어 Sync-C@0 ↑</th><th class="num">한국어 Sync-D@0 ↓</th><th>본 것</th></tr></thead>
     <tbody>
       <tr><td>공식 Ditto (KoNet 손실 없음)</td><td class="num">4.47</td><td class="num">8.23</td><td>출발점 (같은 머리 따라가기 설정)</td></tr>
       <tr><td>KoNet 손실 가중치 1e-5, 4,000번</td><td class="num">5.93</td><td class="num">7.13</td><td>손실을 넣으면 크게 오름</td></tr>
-      <tr><td>같은 설정, 12,000번, 음량 고르기</td><td class="num">6.37</td><td class="num">7.25</td><td>더 오래 학습하면 LSE-C가 오름</td></tr>
-      <tr><td>가중치 1e-4, 12,000번, 입 0.75배</td><td class="num">6.49</td><td class="num">7.54</td><td>가중치를 키우면 입이 커지고 LSE-D가 나빠짐</td></tr>
-      <tr class="ours"><td>가중치 1e-4, 12,000번, 입 0.5배 (제출 설정)</td><td class="num">6.37</td><td class="num">7.15</td><td>움직임 폭이 실제의 0.92배, LSE-D가 가장 낮음</td></tr>
+      <tr><td>같은 설정, 12,000번, 음량 고르기</td><td class="num">6.37</td><td class="num">7.25</td><td>더 오래 학습하면 Sync-C가 오름</td></tr>
+      <tr><td>가중치 1e-4, 12,000번, 입 0.75배</td><td class="num">6.49</td><td class="num">7.54</td><td>가중치를 키우면 입이 커지고 Sync-D가 나빠짐</td></tr>
+      <tr class="ours"><td>가중치 1e-4, 12,000번, 입 0.5배 (제출 설정)</td><td class="num">6.37</td><td class="num">7.15</td><td>움직임 폭이 실제의 0.92배, Sync-D가 가장 낮음</td></tr>
       <tr><td>같은 모델, 입 0.3배</td><td class="num">5.68</td><td class="num">7.22</td><td>더 줄이면 둘 다 나빠짐</td></tr>
       <tr><td>가중치 3e-4, 4,000번, 입 0.5배</td><td class="num">6.22</td><td class="num">7.42</td><td>가중치는 1e-4에서 더 오르지 않음</td></tr>
     </tbody>
   </table></div>
-  <p class="note">이 표는 개발 중의 비교로, 학습 시드 1701 하나를 머리 움직임을 녹화에서 따라가는 설정으로 렌더해 잰 값입니다. 제출 설정은 시드 세 개로 다시 학습하고 챌린지 규칙대로 사진 한 장과 음성만으로 렌더해 리더보드에 평균을 실었습니다(LSE-C@0 6.28, LSE-D@0 7.08).</p>
+  <p class="note">이 표는 개발 중의 비교로, 학습 시드 1701 하나를 머리 움직임을 녹화에서 따라가는 설정으로 렌더해 잰 값입니다. 제출 설정은 시드 세 개로 다시 학습하고 챌린지 규칙대로 사진 한 장과 음성만으로 렌더해 리더보드에 평균을 실었습니다(Sync-C@0 6.28, Sync-D@0 7.08).</p>
   <h3 style="text-align:center; margin-top:40px">비교한 공개 모델</h3>
   <div class="scroll"><table>
     <thead><tr><th>모델</th><th>방식</th><th>실행 조건</th></tr></thead>
@@ -355,10 +355,10 @@ python evaluation/build_leaderboard.py                               # 리더보
   <h2>평가 방법</h2>
   <p class="sub">밀어 맞추지 않고, 구간마다 따져 봅니다</p>
   <div class="two">
-    <div class="card"><span class="n">PRIMARY</span><h3>어긋남 0에서 읽은 LSE-C, LSE-D</h3>
-      <p>심판은 공개된 고전 SyncNet입니다. 입 주변 5프레임과 같은 구간의 소리를 각각 벡터로 바꿔 거리를 잽니다. 흔히 쓰는 LSE 점수는 소리를 앞뒤로 15프레임까지 밀어 보고 가장 잘 맞는 자리의 값을 씁니다. 그러면 입이 일정하게 늦는 영상도 높은 점수를 받습니다. 이 챌린지는 소리를 밀지 않은 자리의 값만 씁니다.</p>
-      <div class="eq">$$ \begin{aligned} \bar d(\delta) &= \tfrac{1}{N} \textstyle\sum_{i} \lVert v_i - u_{i+\delta} \rVert_2 \\ \text{LSE-D@0} &= \bar d(0) \\ \text{LSE-C@0} &= \operatorname*{median}_{|\delta| \le 15}\, \bar d(\delta) - \bar d(0) \end{aligned} $$</div>
-      <p class="where">\(v_i\), \(u_i\)는 \(i\)번째 5프레임 창의 입 특징과 음성 특징, \(\delta\)는 소리를 민 프레임 수입니다. LSE-D@0은 낮을수록, LSE-C@0은 높을수록 좋습니다.</p></div>
+    <div class="card"><span class="n">PRIMARY</span><h3>어긋남 0에서 읽은 Sync-C, Sync-D</h3>
+      <p>심판은 공개된 고전 SyncNet입니다. 입 주변 5프레임과 같은 구간의 소리를 각각 벡터로 바꿔 거리를 잽니다. 논문에서 흔히 쓰는 Sync-C, Sync-D(Wav2Lip 논문의 LSE-C, LSE-D와 같은 값)는 소리를 앞뒤로 15프레임까지 밀어 보고 가장 잘 맞는 자리의 값을 씁니다. 그러면 입이 일정하게 늦는 영상도 높은 점수를 받습니다. 이 챌린지는 소리를 밀지 않은 자리의 값만 씁니다.</p>
+      <div class="eq">$$ \begin{aligned} \bar d(\delta) &= \tfrac{1}{N} \textstyle\sum_{i} \lVert v_i - u_{i+\delta} \rVert_2 \\ \text{Sync-D@0} &= \bar d(0) \\ \text{Sync-C@0} &= \operatorname*{median}_{|\delta| \le 15}\, \bar d(\delta) - \bar d(0) \end{aligned} $$</div>
+      <p class="where">\(v_i\), \(u_i\)는 \(i\)번째 5프레임 창의 입 특징과 음성 특징, \(\delta\)는 소리를 민 프레임 수입니다. Sync-D@0은 낮을수록, Sync-C@0은 높을수록 좋습니다.</p></div>
     <div class="card"><span class="n">FIXED OFFSET</span><h3>고정 시간차 지표</h3>
       <p>10월 제출본에서 감독 모델을 평가하려고 정의한 지표를, 심판을 고정하고 생성 영상에 적용했습니다. 5프레임 창마다 제때 소리의 거리 d₀와 소리를 ±t만큼 민 거리 d₋, d₊를 비교하고, 창 → 편 → 화자 순으로 평균합니다. 한국어는 창이 14,700개입니다.</p>
       <div class="eq">$$ \begin{aligned} \text{Win}_t &= \tfrac{1}{N} \textstyle\sum_{i} \mathbb{1}\big[\, d_i(0) < d_i(\pm t) - \epsilon \,\big] \\ \text{Margin}_t &= \tfrac{1}{N} \textstyle\sum_{i} \big[ \min\{d_i(-t), d_i(t)\} - d_i(0) \big] \\ \text{Random} &= \tfrac{1}{12N} \textstyle\sum_{i} \sum_{\delta \in \Delta} r_i(\delta) \end{aligned} $$</div>
@@ -441,7 +441,7 @@ python evaluation/build_leaderboard.py                               # 리더보
       <li>입력은 그 편의 사진 한 장과 음성뿐입니다. 실제 녹화 영상, 그 영상에서 뽑은 머리 움직임·표정·입 모양은 쓸 수 없습니다.</li>
       <li>평가 화자 5명(C004, C293, C596, C670, C686)의 영상과 음성은 학습과 모델 선택에 쓸 수 없습니다.</li>
       <li>공개 사전학습 모델과 외부 데이터는 쓸 수 있고, 제출할 때 이름·버전·출처를 밝힙니다.</li>
-      <li>순위는 LSE-C@0으로 정하고, 나머지 값은 함께 표시합니다.</li>
+      <li>순위는 Sync-C@0으로 정하고, 나머지 값은 함께 표시합니다.</li>
     </ol></div>
     <div class="card"><span class="n">LINKS</span><h3>바로 가기</h3><p>참가 안내 전문과 채점 코드, 평가 데이터는 저장소에 있습니다.</p>
       <div class="links" style="justify-content:flex-start; margin-top:14px">
@@ -455,15 +455,15 @@ python evaluation/build_leaderboard.py                               # 리더보
 <section id="gallery">
   <p class="kicker">Results</p>
   <h2>결과 영상: 모델 비교</h2>
-  <p class="sub">모든 생성 모델에 같은 사진과 같은 음성을 넣었습니다. 영상 아래 숫자는 그 편의 LSE-C@0 / LSE-D@0입니다.</p>
+  <p class="sub">모든 생성 모델에 같은 사진과 같은 음성을 넣었습니다. 영상 아래 숫자는 그 편의 Sync-C@0 / Sync-D@0입니다.</p>
   <div class="category">
     <h3>잘 나온 편</h3>
-    <p>실제 녹화도 소리와 잘 맞는 편(실제 녹화의 LSE-C@0 5 이상) 가운데, 화자마다 우리 영상의 LSE-C@0이 가장 높은 편을 하나씩 골랐습니다. 가장 좋은 경우를 보여 주는 묶음입니다.</p>
+    <p>실제 녹화도 소리와 잘 맞는 편(실제 녹화의 Sync-C@0 5 이상) 가운데, 화자마다 우리 영상의 Sync-C@0이 가장 높은 편을 하나씩 골랐습니다. 가장 좋은 경우를 보여 주는 묶음입니다.</p>
     <div class="clips" id="clips-best"></div>
   </div>
   <div class="category">
     <h3>고르게 뽑은 편</h3>
-    <p>골라 뽑지 않은 묶음입니다. 60편을 우리와 LatentSync의 LSE-C 차이 순으로 줄 세워 고른 간격으로 뽑았습니다. 1번째가 우리에게 가장 불리한 편입니다.</p>
+    <p>골라 뽑지 않은 묶음입니다. 60편을 우리와 LatentSync의 Sync-C 차이 순으로 줄 세워 고른 간격으로 뽑았습니다. 1번째가 우리에게 가장 불리한 편입니다.</p>
     <div class="clips" id="clips-even"></div>
     <div class="pillbar left"><button type="button" id="clips-more"></button></div>
   </div>
@@ -482,7 +482,7 @@ python evaluation/build_leaderboard.py                               # 리더보
   <div class="scroll"><table id="other-board"></table></div>
   <div class="prose" style="margin-top:22px"><ul>
     <li>LatentSync는 논문에 따르면 VoxCeleb2와 HDTF로 학습했고, 렌더된 화면에 감독 손실을 직접 걸었습니다.</li>
-    <li>실제 녹화에서 뽑은 움직임을 사진 한 장으로 우리 렌더러에 그대로 넣어도 HDTF에서 LSE-C가 7.82로, 녹화(8.86)보다 낮습니다. 움직임이 완벽해도 렌더러를 거치며 점수가 깎이므로, 다음 단계는 렌더된 화면을 직접 감독하는 손실입니다.</li>
+    <li>실제 녹화에서 뽑은 움직임을 사진 한 장으로 우리 렌더러에 그대로 넣어도 HDTF에서 Sync-C가 7.82로, 녹화(8.86)보다 낮습니다. 움직임이 완벽해도 렌더러를 거치며 점수가 깎이므로, 다음 단계는 렌더된 화면을 직접 감독하는 손실입니다.</li>
     <li>MuseTalk의 영어 사진 입력 결과는 아직 다 돌리지 못해 표에서 뺐습니다.</li>
   </ul></div>
 </section>
@@ -494,7 +494,7 @@ python evaluation/build_leaderboard.py                               # 리더보
   <div class="prose"><ul>
     <li>모든 순위는 자동 심판 기준입니다. 사람이 보고 고르는 평가와 화질 비교는 하지 않았습니다.</li>
     <li>한국어 평가 화자는 5명입니다. 화자가 늘면 구간이 달라질 수 있습니다.</li>
-    <li>LatentSync와는 LSE-D@0과 40ms 점수 차이에서 차이가 없습니다.</li>
+    <li>LatentSync와는 Sync-D@0과 40ms 점수 차이에서 차이가 없습니다.</li>
     <li>HDTF에서는 LatentSync가 앞섭니다. 렌더된 화면을 직접 감독하는 손실을 다음 단계로 준비하고 있습니다. 렌더러를 거슬러 입술 값까지 기울기가 흐르는 것을 측정으로 확인했습니다.</li>
   </ul>
 </div>
@@ -556,12 +556,12 @@ const KIND = { organizer: "주최 측", baseline: "공개 모델 (주최 측 실
 const GROUPS = {
   main: {
     sort: "c0",
-    cols: [["LSE-C@0 ↑", e => e.c0, v => fmt(v), 1, e => e.c0_seeds ? "시드별 " + e.c0_seeds.map(v => v.toFixed(2)).join(", ") : ""],
-           ["LSE-D@0 ↓", e => e.d0, v => fmt(v), -1, e => e.d0_seeds ? "시드별 " + e.d0_seeds.map(v => v.toFixed(2)).join(", ") : ""]],
-    extra: ["LSE-C: 우리 − 이 모델", "LSE-D: 우리 − 이 모델", "입이 제때인 편"],
+    cols: [["Sync-C@0 ↑", e => e.c0, v => fmt(v), 1, e => e.c0_seeds ? "시드별 " + e.c0_seeds.map(v => v.toFixed(2)).join(", ") : ""],
+           ["Sync-D@0 ↓", e => e.d0, v => fmt(v), -1, e => e.d0_seeds ? "시드별 " + e.d0_seeds.map(v => v.toFixed(2)).join(", ") : ""]],
+    extra: ["Sync-C: 우리 − 이 모델", "Sync-D: 우리 − 이 모델", "입이 제때인 편"],
     tail: (k, e) => k === REF ? ["–", "–", pct(e.in_time).replace(".0%", "%")] : [verdict(e.diff_c0, true) + `<small>${gap(e.diff_c0)}</small>`, verdict(e.diff_d0, false) + `<small>${gap(e.diff_d0)}</small>`,
       pct(e.in_time).replace(".0%", "%") + (e.late ? `<small>평균 ${fmt(e.late, 1)}프레임 늦음</small>` : "")],
-    note: "차이 열은 편별로 우리 값에서 그 모델 값을 뺀 평균과 95% 구간입니다. LSE-C는 양수가, LSE-D는 음수가 우리에게 좋습니다. 우리 값은 학습 시드 세 개의 평균입니다. 마지막 열은 소리를 밀지 않은 자리에서 가장 잘 맞는 편의 비율입니다."
+    note: "차이 열은 편별로 우리 값에서 그 모델 값을 뺀 평균과 95% 구간입니다. Sync-C는 양수가, Sync-D는 음수가 우리에게 좋습니다. 우리 값은 학습 시드 세 개의 평균입니다. 마지막 열은 소리를 밀지 않은 자리에서 가장 잘 맞는 편의 비율입니다."
   },
   offset: {
     sort: "win2",
@@ -615,7 +615,7 @@ function drawBoard(group) {
 }
 function drawOther() {
   const names = { hdtf: "HDTF 18편", vox: "VoxCeleb2 67편" };
-  let html = '<thead><tr><th>데이터</th><th>모델</th><th class="num">편수</th><th class="num">LSE-C@0 ↑</th><th class="num">LSE-D@0 ↓</th><th class="num">양쪽 다 이김 80ms ↑</th><th class="num">LSE-C: 우리 − 이 모델</th><th class="num">LSE-D: 우리 − 이 모델</th></tr></thead><tbody>';
+  let html = '<thead><tr><th>데이터</th><th>모델</th><th class="num">편수</th><th class="num">Sync-C@0 ↑</th><th class="num">Sync-D@0 ↓</th><th class="num">양쪽 다 이김 80ms ↑</th><th class="num">Sync-C: 우리 − 이 모델</th><th class="num">Sync-D: 우리 − 이 모델</th></tr></thead><tbody>';
   for (const set of ["vox", "hdtf"]) {
     const board = DATA.boards[set], refOf = k => k === "recorded", keys = rowsFor(board, "c0", OTHER_ORDER, refOf), ranked = keys.filter(k => !refOf(k));
     const top = { c0: Math.max(...ranked.map(k => board[k].c0)), d0: Math.min(...ranked.map(k => board[k].d0)), win2: Math.max(...ranked.map(k => board[k].win2 ?? -1)) };
@@ -632,10 +632,10 @@ function drawHero() {
   video.src = MEDIA + h.file;
   video.poster = MEDIA + h.poster;
   document.getElementById("hero-caption").textContent =
-    `실제 녹화도 소리와 잘 맞는 편 가운데 우리 영상의 점수가 가장 높은 편입니다 (${h.slug}). 이 편의 LSE-C@0: 우리 ${fmt(h.ours.c0)}, 실제 녹화 ${fmt(h.rivals.recorded)}, LatentSync ${fmt(h.rivals.latentsync)}, 공식 Ditto ${fmt(h.rivals.ditto)}, VideoReTalking ${fmt(h.rivals.videoretalking)}, MuseTalk ${fmt(h.rivals.musetalk)}.`;
+    `실제 녹화도 소리와 잘 맞는 편 가운데 우리 영상의 점수가 가장 높은 편입니다 (${h.slug}). 이 편의 Sync-C@0: 우리 ${fmt(h.ours.c0)}, 실제 녹화 ${fmt(h.rivals.recorded)}, LatentSync ${fmt(h.rivals.latentsync)}, 공식 Ditto ${fmt(h.rivals.ditto)}, VideoReTalking ${fmt(h.rivals.videoretalking)}, MuseTalk ${fmt(h.rivals.musetalk)}.`;
   const ls = ko.latentsync, o = ko[REF], d = ko.ditto;
   const items = [
-    [`<em>${fmt(o.c0)}</em><i>vs</i>${fmt(ls.c0)}`, "LSE-C@0 ↑", `우리 대 LatentSync 1.5. 60편 중 ${ls.diff_c0[3]}편에서 앞섬`],
+    [`<em>${fmt(o.c0)}</em><i>vs</i>${fmt(ls.c0)}`, "Sync-C@0 ↑", `우리 대 LatentSync 1.5. 60편 중 ${ls.diff_c0[3]}편에서 앞섬`],
     [`<em>${pct(o.win2)}</em><i>vs</i>${pct(ls.win2)}`, "80ms 구별 비율 ↑", "80ms 어긋난 소리를 양쪽 다 이긴 창의 비율"],
     [`<em>${fmt(o.c0)}</em><i>vs</i>${fmt(d.c0)}`, "KoNet 손실의 효과", "같은 모델, 같은 렌더러에서 공식 가중치 대비"]
   ];
@@ -646,10 +646,10 @@ function card(v) {
   const el = document.createElement("article");
   el.className = "clip";
   const total = DATA.boards[v.set].latentsync.paired_clips;
-  const title = v.category === "best" ? `우리 LSE-C@0 ${ours.c0.toFixed(2)}` : `차이 순으로 ${total}편 중 ${Math.round(v.position * (total - 1)) + 1}번째`;
+  const title = v.category === "best" ? `우리 Sync-C@0 ${ours.c0.toFixed(2)}` : `차이 순으로 ${total}편 중 ${Math.round(v.position * (total - 1)) + 1}번째`;
   const head = document.createElement("div");
   head.className = "head";
-  head.innerHTML = `<b>${title}</b><span>우리 − LatentSync, LSE-C ${signed(ours.c0 - ls.c0)}</span><span class="slug">${v.slug}</span>`;
+  head.innerHTML = `<b>${title}</b><span>우리 − LatentSync, Sync-C ${signed(ours.c0 - ls.c0)}</span><span class="slug">${v.slug}</span>`;
   const wrap = document.createElement("div");
   wrap.className = "scrollv";
   const video = document.createElement("video");
