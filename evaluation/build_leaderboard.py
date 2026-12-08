@@ -6,6 +6,9 @@ An entry is the result.json of evaluation/score_submission.py plus a "meta" bloc
    "clips": {slug: {...}}}            or  "runs": [{slug: {...}}, ...]  (several training seeds: averaged per clip)
 Aggregation (as on the challenge page): LSE-C@0, LSE-D@0, shift-forgiving LSE-C and closure are means over clips; the
 fixed-offset metrics, follow and range are averaged per speaker first, then over the 5 speakers (equal weight).
+Auxiliary judge (organizer-scored with evaluation/score_stablesyncnet.py, when present in the clips): ss0 (StableSyncNet
+similarity at the true timing), ss_acc (share of windows above 0.5) and ss_at0 (1 when the best audio shift is 0), means
+over clips; ss0 is also compared with the reference entry.
 Every entry is also compared clip by clip with the reference entry (the organizer's KoNet model): mean of
 (KoNet minus entry) with a bootstrap 95% interval over clips (4,000 draws) and the number of clips ahead / behind.
 Usage: python evaluation/build_leaderboard.py [--reference konet]
@@ -22,9 +25,9 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 BOARD = ROOT / "leaderboard"
-PLAIN = ["c0", "d0", "c_min", "closure"]
+PLAIN = ["c0", "d0", "c_min", "closure", "ss0", "ss_acc", "ss_at0"]
 BY_SPEAKER = ["win1", "win2", "win3", "margin1", "margin2", "margin3", "random", "follow", "range"]
-PAIRED = ["c0", "d0", "win1", "win2", "win3", "margin1", "margin2", "margin3", "random"]
+PAIRED = ["c0", "d0", "win1", "win2", "win3", "margin1", "margin2", "margin3", "random", "ss0"]
 
 
 def clips_of(entry: dict) -> dict[str, dict]:
@@ -92,6 +95,8 @@ def main() -> None:
             row["runs"] = len(entry["runs"])
             row["c0_runs"] = [round(float(np.mean([c["c0"] for c in run.values()])), 3) for run in entry["runs"]]
             row["d0_runs"] = [round(float(np.mean([c["d0"] for c in run.values()])), 3) for run in entry["runs"]]
+            if all("ss0" in c for run in entry["runs"] for c in run.values()):
+                row["ss0_runs"] = [round(float(np.mean([c["ss0"] for c in run.values()])), 4) for run in entry["runs"]]
         if key != args.reference:
             row.update(paired(reference, clips, zlib.crc32(key.encode())))
         rows.append(row)

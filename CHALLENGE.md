@@ -44,6 +44,8 @@ GPU에서 돌리기를 권합니다(`--cpu`로도 돌지만 오래 걸립니다)
 | `random` | ±40~320ms 12개 후보에 대한 평균 승률 |
 | `follow`, `closure`, `range` | 얼굴 특징점으로 잰 입 벌림: 실제 녹화 따라가기, 다물어야 할 때 다문 비율, 움직임 폭 |
 
+보조 지표로 운영자가 StableSyncNet(LatentSync 1.5 공개 가중치) 점수도 잽니다(`evaluation/score_stablesyncnet.py`, LatentSync 1.5 코드와 `stable_syncnet.pt` 필요). `ss0`는 소리를 밀지 않은 자리의 영상·음성 코사인 유사도, `ss_acc`는 그 값이 0.5를 넘는 창의 비율, `ss_offset`은 가장 잘 맞는 시간차입니다. LatentSync 1.5와 MuseTalk 1.5가 이 계열의 SyncNet을 학습 손실로 썼으므로 순위에는 쓰지 않습니다.
+
 ## 5. 제출
 
 1. 영상 60편을 zip으로 묶어 공개 주소(Google Drive 공유 링크, Hugging Face, GitHub Release 등)에 올립니다.
