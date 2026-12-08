@@ -2,7 +2,7 @@
  "set": "korean60",
  "judge": "classic SyncNet (syncnet_v2.model), read at audio shift 0",
  "reference": "konet",
- "built": "2026-12-08 21:54",
+ "built": "2026-12-08 22:00",
  "entries": [
   {
    "id": "konet",
@@ -14,6 +14,7 @@
    "notes": "공식 Ditto MotionDiT를 KoNet 손실(가중치 1e-4)로 12,000번 이어 학습. 음량을 고르게 맞춘 음성 입력, 입 움직임 0.5배. 학습 시드 3개(1701, 1702, 1703)의 편별 평균.",
    "params": 493376001,
    "params_core": "MotionDiT 4,779만",
+   "params_train": "KoNet 490만 × 4",
    "clips": 60,
    "c0": 6.2787,
    "d0": 7.0827,
