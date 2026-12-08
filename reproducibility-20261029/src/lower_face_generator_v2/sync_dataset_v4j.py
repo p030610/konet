@@ -63,10 +63,10 @@ class StableSyncSequenceDatasetV4J(Dataset):
         cross_negative_count: int = 3,
         mel_cache_dir: str | Path,
         hdtf_audio_roots: tuple[str | Path, ...] = (
-            r"C:\LipSyncAnim_HDTF_Cache\raw\audio",
-            r"D:\LipSyncAnim_HDTF\raw\audio",
+            r"data\hdtf_cache\raw\audio",
+            r"data\hdtf\raw\audio",
         ),
-        voxceleb2_audio_root: str | Path = r"C:\LipSyncAnim_VoxCeleb2_Work\audio_16k",
+        voxceleb2_audio_root: str | Path = r"data\voxceleb2\audio_16k",
         mel_memory_cache_size: int = 8,
         **kwargs,
     ) -> None:

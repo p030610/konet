@@ -17,7 +17,7 @@ from .timing import MEL_COLUMNS, WaveformWindow, extract_waveform_window
 
 MelFunction = Callable[[np.ndarray], np.ndarray]
 SETUPTOOLS_COMPAT_SITE = Path(
-    r"C:\Users\allen\AppData\Local\Programs\Python\Python310\Lib\site-packages"
+    r"python310\Lib\site-packages"
 )
 
 

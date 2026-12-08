@@ -19,13 +19,13 @@ from .windows import FRAME_COUNT, MEL_COLUMNS, SYNC_FPS, mel_bounds
 
 
 PREPROCESS_NAME: Final = "latentsync_official_insightface106_cpu_provider_v1"
-DEFAULT_NATIVE_ROOT: Final = Path(r"D:\LipSyncAnim_NativeCompare_20261007\runtime\LatentSync")
+DEFAULT_NATIVE_ROOT: Final = Path(r"third_party\LatentSync")
 INSIGHTFACE_MODEL_ASSETS: Final = {
     "det_10g.onnx": 16_923_827,
     "2d106det.onnx": 5_030_888,
 }
 SETUPTOOLS_COMPAT_SITE: Final = Path(
-    r"C:\Users\allen\AppData\Local\Programs\Python\Python310\Lib\site-packages"
+    r"python310\Lib\site-packages"
 )
 
 if importlib.util.find_spec("pkg_resources") is None and SETUPTOOLS_COMPAT_SITE.is_dir():

@@ -12,3 +12,8 @@ local-smoke-output/
 *.safetensors
 *.pem
 *.key
+
+# KoNet challenge: local files of participants
+evaluation/judge/
+dataset/korean60/inputs/
+result.json

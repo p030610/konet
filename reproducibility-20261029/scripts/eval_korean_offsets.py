@@ -24,12 +24,12 @@ from ko_offset_eval.parity import run_parity_probe
 from ko_offset_eval.runner import OffsetScoreRequest, score
 
 
-DEFAULT_SOURCE = Path(r"G:\StableSyncNet_720p_ExpandedHDTF_20261020\cohort\run-final\cohort.jsonl")
-DEFAULT_OLD_RUNTIME = Path(r"G:\StableSyncNet_720p_ExpandedHDTF_20261020\runtime\run-final-720p")
-DEFAULT_OUTPUT = Path(r"G:\StableSyncNet_Korean_Offsets_20261024")
+DEFAULT_SOURCE = Path(r"data\cohort\run-final\cohort.jsonl")
+DEFAULT_OLD_RUNTIME = Path(r"outputs\run-final-720p")
+DEFAULT_OUTPUT = Path(r"outputs\korean_offsets")
 DEFAULT_CHECKPOINT = PROJECT_ROOT / "checkpoints" / "latentsync" / "stable_syncnet.pt"
 DEFAULT_NATIVE_ROOT = PROJECT_ROOT / "vendor" / "LatentSync"
-DEFAULT_SHARED_GPU_OWNER = Path(r"G:\StableSyncNet_shared_gpu.owner")
+DEFAULT_SHARED_GPU_OWNER = Path(r"outputs\run.owner")
 
 
 def _parser() -> argparse.ArgumentParser:

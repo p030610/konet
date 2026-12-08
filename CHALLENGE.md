@@ -1,0 +1,57 @@
+# KoNet 한국어 말하는 얼굴 챌린지: 참가 안내
+
+사진 한 장과 한국어 음성으로 말하는 얼굴 영상을 만들고, 입이 소리와 얼마나 잘 맞는지 겨룹니다.
+운영 웹사이트: https://p030610.github.io/konet/
+
+## 1. 준비
+
+```bash
+git clone https://github.com/p030610/konet.git && cd konet
+pip install -r evaluation/requirements-challenge.txt
+python evaluation/unpack_inputs.py      # dataset/korean60/inputs/<slug>/{source.png, audio.wav} 60편
+python evaluation/download_judge.py     # 심판 SyncNet 가중치 (syncnet_python 배포본)
+```
+
+평가 세트는 AIHub 립리딩(입모양) 음성인식 데이터의 개발 화자 5명(C004, C293, C596, C670, C686), 화자당 12편, 편당 10초(250프레임)입니다.
+`dataset/korean60/cases.json`에 편 이름, 화자, 원본에서의 시작 위치가 있습니다.
+
+## 2. 규칙
+
+- **입력은 그 편의 사진 한 장(`source.png`)과 음성(`audio.wav`)뿐입니다.** 실제 녹화 영상, 그 영상에서 뽑은 머리 움직임·표정·입 모양은 쓸 수 없습니다.
+- **평가 화자 5명의 영상과 음성은 학습과 모델 선택에 쓸 수 없습니다.**
+- 공개된 사전학습 모델과 외부 데이터는 쓸 수 있습니다. 제출할 때 이름, 버전, 출처를 밝혀 주세요.
+- 음성을 모델 안에서 가공하는 것(잡음 제거, 음량 맞추기 등)은 자유입니다. 채점은 원래 `audio.wav`로 합니다.
+
+## 3. 영상 만들기
+
+- 편마다 `<slug>.mp4` 하나. 25fps, 250프레임 이상(250프레임 뒤는 무시), 얼굴 하나.
+- 해상도와 화면 구성은 자유입니다. 영상에 들어 있는 소리는 채점에 쓰지 않습니다.
+
+## 4. 직접 채점하기 (선택)
+
+제출한 영상은 운영자가 채점하므로 이 단계는 필요 없습니다. 미리 확인하고 싶을 때만 씁니다.
+
+```bash
+python evaluation/score_submission.py <영상 폴더> --name "팀 이름 · 방법 이름" --out result.json
+```
+
+GPU에서 돌리기를 권합니다(`--cpu`로도 돌지만 오래 걸립니다). 운영자 채점도 같은 스크립트이며, 편마다 아래 값을 기록합니다.
+
+| 값 | 뜻 |
+|---|---|
+| `c0`, `d0` | LSE-C@0 ↑, LSE-D@0 ↓. 고전 SyncNet을 소리를 밀지 않은 자리에서 읽은 값. **순위는 LSE-C@0** |
+| `win1`~`win3`, `margin1`~`margin3` | 5프레임 창마다 제때 소리가 ±40/80/120ms 민 소리를 양쪽 다 이긴 비율, 그 점수 차이 |
+| `random` | ±40~320ms 12개 후보에 대한 평균 승률 |
+| `follow`, `closure`, `range` | 얼굴 특징점으로 잰 입 벌림: 실제 녹화 따라가기, 다물어야 할 때 다문 비율, 움직임 폭 |
+
+## 5. 제출
+
+1. 영상 60편을 zip으로 묶어 공개 주소(Google Drive 공유 링크, Hugging Face, GitHub Release 등)에 올립니다.
+2. 이 저장소에서 **New issue → 리더보드 제출**을 골라 양식(이름, 영상 주소, 방법 설명, 학습 데이터, 규칙 확인)을 채웁니다.
+3. 운영자가 영상을 받아 같은 스크립트(`evaluation/score_submission.py`)로 채점합니다. 결과를 이슈 댓글로 알려 드리고 `leaderboard/entries/`에 추가해 리더보드를 갱신합니다. 제출은 모아서 처리합니다.
+
+리더보드는 `python evaluation/build_leaderboard.py`로 만들며, 결과는 `leaderboard/leaderboard.json`에 있습니다.
+
+## 6. 출처
+
+심판 SyncNet의 네트워크 정의(`evaluation/third_party/syncnet_model.py`)는 joonson/syncnet_python(MIT)에서 가져왔고, 가중치는 같은 저자의 배포본을 내려받아 씁니다.

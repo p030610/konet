@@ -27,9 +27,9 @@ def _geometry81_path(row: dict) -> Path:
     clip_id = str(row["clip_id"])
     identity = str(row["identity"])
     if row["domain"] == "hdtf":
-        base = Path(r"C:\LipSyncAnim_HDTF_ProbeData\processed\roi_metadata_frontal2d_v2")
+        base = Path(r"data\hdtf\processed\roi_metadata_frontal2d_v2")
     elif row["domain"] == "voxceleb2":
-        base = Path(r"C:\LipSyncAnim_VoxCeleb2_Work\processed\roi_metadata_frontal2d_v3")
+        base = Path(r"data\voxceleb2\processed\roi_metadata_frontal2d_v3")
     else:
         raise ValueError(f"Unsupported domain {row['domain']!r}")
     return base / f"{identity}_roi" / clip_id / "geometry81.npy"

@@ -1,10 +1,28 @@
-# KoNet — 한국어 음성·입모양 정합 판별 개선
+# KoNet 한국어 말하는 얼굴 챌린지
+
+박성재 · 202020814 · 아주대학교 소프트웨어학과
+
+사진 한 장과 한국어 음성으로 말하는 얼굴 영상을 만들 때, 입이 소리와 얼마나 잘 맞는지 겨룹니다.
+얼굴 움직임 값과 음성이 제때 맞는지 판단하는 감독 모델 **KoNet**을 만들고, 그 판단을 Ditto의 움직임 생성 모델(MotionDiT) 학습 손실로 더했습니다.
+
+- 운영 웹사이트 (리더보드·비교 영상·제출 안내): https://p030610.github.io/konet/
+- 참가 방법: [CHALLENGE.md](CHALLENGE.md) · 제출: [리더보드 제출 양식](https://github.com/p030610/konet/issues/new?template=submission.yml)
+- 리더보드 원자료: [leaderboard/leaderboard.json](leaderboard/leaderboard.json)
+
+| 항목 | 위치 |
+|---|---|
+| Baseline 코드 | [motiondit/](motiondit/) (공식 Ditto를 같은 코드에 공식 가중치로 실행), 공개 모델 실행 조건은 웹사이트의 "기준 모델" 절 |
+| Dataset (평가용) | [dataset/korean60/](dataset/korean60/): 평가 60편의 사진·음성, 편 목록, 입 벌림 기준 |
+| Evaluation | [evaluation/score_submission.py](evaluation/score_submission.py) (채점), [evaluation/build_leaderboard.py](evaluation/build_leaderboard.py) (집계) |
+| 감독 모델 | [konet/](konet/) |
+
+## 10월 제출본: 판별 모델 연구 (보존)
 
 박성재 · 202020814 · 아주대학교 소프트웨어학과
 
 사전 학습 StableSyncNet을 **AIHub 한국어 발화 데이터로 적응시켜 한국어 영상·음성 동기화 판단 정확도를 개선**하는 프로젝트입니다. 현재 KoNet Full/LoRA의 학습·평가에 사용한 데이터는 AIHub 538입니다. 애니메이션 영상은 활용을 보여 주는 선택적 예시이며 현재 학습·평가에 사용하지 않았습니다.
 
-## 코드·데이터·평가 바로 찾기
+### 코드·데이터·평가 바로 찾기
 
 | 항목 | 실제 제공 내용과 위치 | 범위 |
 |---|---|---|
@@ -12,13 +30,13 @@
 | 실제 사용 데이터 | [AIHub 학습·평가 데이터 설명](dataset/README.md), [익명화 실제 평가 점수 CSV](reproducibility-20261029/datasets/heldout_scores.csv), [점수 데이터 카드](reproducibility-20261029/datasets/heldout_scores_datacard.md) | 학습 코호트·분할·취득 절차와 실제 점수 제공. AIHub 원본 AV·라벨은 재배포하지 않음 |
 | Evaluation 코드 | [평가 방법·실행 안내](evaluation/README.md), [점수 재계산기](reproducibility-20261029/datasets/recompute_heldout_scores.py), [랜덤 오프셋 코드·테스트](reproducibility-20261029/experiments-20261029/README.md) | 실제 저장 점수의 CPU 재계산 가능. 새 AV 추론에는 별도 데이터·모델 필요 |
 
-## 실제 한국어 학습 데이터
+### 실제 한국어 학습 데이터
 
 AIHub 538 **립리딩(입모양) 음성인식 데이터**의 일부를 사용했습니다. Full과 LoRA 설정이 공유하는 현재 고정 반복 학습 `frozen40000_epoch0` 코호트의 실제 인덱스를 집계한 결과는 **40,000쌍 = 정합 20,000 + 비정합 20,000**, **15명 화자**, **42개 발화 기록 그룹**, **210개 시점별 영상 자산**입니다. 40,000개의 서로 다른 영상이나 전체 AIHub 데이터를 학습했다는 뜻이 아닙니다.
 
 화자 분할은 학습 15명·개발 validation 4명·test 4명입니다. 현재 표의 공통지원 평가 44기록·96창·4화자는 학습 40,000쌍과 별도입니다. 정확한 단위, 코호트 고정 방식과 원본 취득 절차는 [dataset/README.md](dataset/README.md)에 있습니다.
 
-## 결과와 재현
+### 결과와 재현
 
 - [프로젝트 사이트](https://p030610.github.io/konet/)
 - [전체 재현 안내](reproducibility-20261029/README.md)

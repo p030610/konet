@@ -18,7 +18,7 @@
 - `fixtures/synthetic/`: 직접 만든 1기록·1창·13개 점수의 **합성 지표 검증 fixture**. 실제 영상·음성 데이터셋이나 성능 근거가 아닙니다.
 - `verification/synthetic-report/`: 합성 fixture의 보고서 출력. 여기서 보이는 성공률은 알고리즘 동작 확인용입니다.
 - `tests/test_ko_offset_metrics.py`: 기존 CPU 지표 테스트 13개.
-- `SOURCE_MANIFEST.json`: 각 복사본의 원본 상대경로와 SHA-256. 기존 코드를 재작성하지 않았습니다.
+- `SOURCE_MANIFEST.json`: 각 복사본의 원본 상대경로와 SHA-256. 기존 코드를 재작성하지 않았습니다. 2026-12-08에 로컬 경로 기본값 몇 개만 일반 상대경로로 바꿨고, 해당 파일은 매니페스트에 표시했습니다.
 
 ## 바로 실행 가능한 CPU 검증
 

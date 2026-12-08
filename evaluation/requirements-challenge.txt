@@ -1,0 +1,7 @@
+# KoNet challenge scoring (evaluation/score_submission.py); tested with Python 3.10/3.11, torch 2.x
+torch>=2.0
+numpy>=1.24
+scipy>=1.10
+opencv-python>=4.8
+face-alignment==1.3.4
+python_speech_features==0.6

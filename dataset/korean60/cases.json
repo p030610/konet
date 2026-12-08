@@ -1,0 +1,422 @@
+[
+ {
+  "slug": "C004_J_1_F_02_001_A",
+  "speaker": "C004",
+  "frames": 250,
+  "start_frame": 950,
+  "start_sample": 608000
+ },
+ {
+  "slug": "C004_J_1_F_02_002_A",
+  "speaker": "C004",
+  "frames": 250,
+  "start_frame": 5700,
+  "start_sample": 3648000
+ },
+ {
+  "slug": "C004_J_1_F_02_003_A",
+  "speaker": "C004",
+  "frames": 250,
+  "start_frame": 75,
+  "start_sample": 48000
+ },
+ {
+  "slug": "C004_J_1_F_02_004_A",
+  "speaker": "C004",
+  "frames": 250,
+  "start_frame": 5250,
+  "start_sample": 3360000
+ },
+ {
+  "slug": "C004_J_1_F_02_005_A",
+  "speaker": "C004",
+  "frames": 250,
+  "start_frame": 3175,
+  "start_sample": 2032000
+ },
+ {
+  "slug": "C004_J_1_F_02_006_A",
+  "speaker": "C004",
+  "frames": 250,
+  "start_frame": 4725,
+  "start_sample": 3024000
+ },
+ {
+  "slug": "C004_J_1_F_02_007_A",
+  "speaker": "C004",
+  "frames": 250,
+  "start_frame": 4750,
+  "start_sample": 3040000
+ },
+ {
+  "slug": "C004_J_1_F_02_008_A",
+  "speaker": "C004",
+  "frames": 250,
+  "start_frame": 3000,
+  "start_sample": 1920000
+ },
+ {
+  "slug": "C004_J_1_F_02_009_A",
+  "speaker": "C004",
+  "frames": 250,
+  "start_frame": 5075,
+  "start_sample": 3248000
+ },
+ {
+  "slug": "C004_J_1_F_02_010_A",
+  "speaker": "C004",
+  "frames": 250,
+  "start_frame": 5800,
+  "start_sample": 3712000
+ },
+ {
+  "slug": "C004_J_1_F_02_011_A",
+  "speaker": "C004",
+  "frames": 250,
+  "start_frame": 2550,
+  "start_sample": 1632000
+ },
+ {
+  "slug": "C004_J_1_F_02_012_A",
+  "speaker": "C004",
+  "frames": 250,
+  "start_frame": 4250,
+  "start_sample": 2720000
+ },
+ {
+  "slug": "C293_J_1_F_03_001_A",
+  "speaker": "C293",
+  "frames": 250,
+  "start_frame": 5775,
+  "start_sample": 3697280
+ },
+ {
+  "slug": "C293_J_1_F_03_002_A",
+  "speaker": "C293",
+  "frames": 250,
+  "start_frame": 7075,
+  "start_sample": 4529280
+ },
+ {
+  "slug": "C293_J_1_F_03_003_A",
+  "speaker": "C293",
+  "frames": 250,
+  "start_frame": 1075,
+  "start_sample": 689280
+ },
+ {
+  "slug": "C293_J_1_F_03_004_A",
+  "speaker": "C293",
+  "frames": 250,
+  "start_frame": 7000,
+  "start_sample": 4481280
+ },
+ {
+  "slug": "C293_J_1_F_03_005_A",
+  "speaker": "C293",
+  "frames": 250,
+  "start_frame": 5475,
+  "start_sample": 3505280
+ },
+ {
+  "slug": "C293_J_1_F_03_006_A",
+  "speaker": "C293",
+  "frames": 250,
+  "start_frame": 6475,
+  "start_sample": 4145280
+ },
+ {
+  "slug": "C293_J_1_F_03_007_A",
+  "speaker": "C293",
+  "frames": 250,
+  "start_frame": 4125,
+  "start_sample": 2641280
+ },
+ {
+  "slug": "C293_J_1_F_03_008_A",
+  "speaker": "C293",
+  "frames": 250,
+  "start_frame": 6600,
+  "start_sample": 4225280
+ },
+ {
+  "slug": "C293_J_1_F_03_009_A",
+  "speaker": "C293",
+  "frames": 250,
+  "start_frame": 1100,
+  "start_sample": 705280
+ },
+ {
+  "slug": "C293_J_1_F_03_010_A",
+  "speaker": "C293",
+  "frames": 250,
+  "start_frame": 6200,
+  "start_sample": 3969280
+ },
+ {
+  "slug": "C293_J_1_F_03_011_A",
+  "speaker": "C293",
+  "frames": 250,
+  "start_frame": 4750,
+  "start_sample": 3041280
+ },
+ {
+  "slug": "C293_J_1_F_03_012_A",
+  "speaker": "C293",
+  "frames": 250,
+  "start_frame": 4925,
+  "start_sample": 3153280
+ },
+ {
+  "slug": "C596_K_3_F_06_001_A",
+  "speaker": "C596",
+  "frames": 250,
+  "start_frame": 3875,
+  "start_sample": 2480640
+ },
+ {
+  "slug": "C596_K_3_F_06_002_A",
+  "speaker": "C596",
+  "frames": 250,
+  "start_frame": 700,
+  "start_sample": 448640
+ },
+ {
+  "slug": "C596_K_3_F_06_003_A",
+  "speaker": "C596",
+  "frames": 250,
+  "start_frame": 3800,
+  "start_sample": 2432640
+ },
+ {
+  "slug": "C596_K_3_F_06_004_A",
+  "speaker": "C596",
+  "frames": 250,
+  "start_frame": 325,
+  "start_sample": 208640
+ },
+ {
+  "slug": "C596_K_3_F_06_005_A",
+  "speaker": "C596",
+  "frames": 250,
+  "start_frame": 1725,
+  "start_sample": 1104640
+ },
+ {
+  "slug": "C596_K_3_F_06_006_A",
+  "speaker": "C596",
+  "frames": 250,
+  "start_frame": 800,
+  "start_sample": 512640
+ },
+ {
+  "slug": "C596_K_3_F_06_007_A",
+  "speaker": "C596",
+  "frames": 250,
+  "start_frame": 7250,
+  "start_sample": 4640640
+ },
+ {
+  "slug": "C596_K_3_F_06_008_A",
+  "speaker": "C596",
+  "frames": 250,
+  "start_frame": 875,
+  "start_sample": 560640
+ },
+ {
+  "slug": "C596_K_3_F_06_009_A",
+  "speaker": "C596",
+  "frames": 250,
+  "start_frame": 2025,
+  "start_sample": 1296640
+ },
+ {
+  "slug": "C596_K_3_F_06_010_A",
+  "speaker": "C596",
+  "frames": 250,
+  "start_frame": 3150,
+  "start_sample": 2016640
+ },
+ {
+  "slug": "C596_K_3_F_06_011_A",
+  "speaker": "C596",
+  "frames": 250,
+  "start_frame": 7500,
+  "start_sample": 4800640
+ },
+ {
+  "slug": "C596_K_3_F_06_012_A",
+  "speaker": "C596",
+  "frames": 250,
+  "start_frame": 4175,
+  "start_sample": 2672640
+ },
+ {
+  "slug": "C670_K_5_M_04_001_A",
+  "speaker": "C670",
+  "frames": 250,
+  "start_frame": 7275,
+  "start_sample": 4656640
+ },
+ {
+  "slug": "C670_K_5_M_04_002_A",
+  "speaker": "C670",
+  "frames": 250,
+  "start_frame": 5425,
+  "start_sample": 3472640
+ },
+ {
+  "slug": "C670_K_5_M_04_003_A",
+  "speaker": "C670",
+  "frames": 250,
+  "start_frame": 5900,
+  "start_sample": 3776640
+ },
+ {
+  "slug": "C670_K_5_M_04_004_A",
+  "speaker": "C670",
+  "frames": 250,
+  "start_frame": 1800,
+  "start_sample": 1152640
+ },
+ {
+  "slug": "C670_K_5_M_04_005_A",
+  "speaker": "C670",
+  "frames": 250,
+  "start_frame": 5600,
+  "start_sample": 3584640
+ },
+ {
+  "slug": "C670_K_5_M_04_006_A",
+  "speaker": "C670",
+  "frames": 250,
+  "start_frame": 2000,
+  "start_sample": 1280640
+ },
+ {
+  "slug": "C670_K_5_M_04_007_A",
+  "speaker": "C670",
+  "frames": 250,
+  "start_frame": 5725,
+  "start_sample": 3664640
+ },
+ {
+  "slug": "C670_K_5_M_04_008_A",
+  "speaker": "C670",
+  "frames": 250,
+  "start_frame": 1875,
+  "start_sample": 1200640
+ },
+ {
+  "slug": "C670_K_5_M_04_009_A",
+  "speaker": "C670",
+  "frames": 250,
+  "start_frame": 1075,
+  "start_sample": 688640
+ },
+ {
+  "slug": "C670_K_5_M_04_010_A",
+  "speaker": "C670",
+  "frames": 250,
+  "start_frame": 1525,
+  "start_sample": 976640
+ },
+ {
+  "slug": "C670_K_5_M_04_011_A",
+  "speaker": "C670",
+  "frames": 250,
+  "start_frame": 3375,
+  "start_sample": 2160640
+ },
+ {
+  "slug": "C670_K_5_M_04_012_A",
+  "speaker": "C670",
+  "frames": 250,
+  "start_frame": 5800,
+  "start_sample": 3712640
+ },
+ {
+  "slug": "C686_K_3_M_01_001_A",
+  "speaker": "C686",
+  "frames": 250,
+  "start_frame": 3925,
+  "start_sample": 2513920
+ },
+ {
+  "slug": "C686_K_3_M_01_002_A",
+  "speaker": "C686",
+  "frames": 250,
+  "start_frame": 3300,
+  "start_sample": 2113920
+ },
+ {
+  "slug": "C686_K_3_M_01_003_A",
+  "speaker": "C686",
+  "frames": 250,
+  "start_frame": 4675,
+  "start_sample": 2993920
+ },
+ {
+  "slug": "C686_K_3_M_01_004_A",
+  "speaker": "C686",
+  "frames": 250,
+  "start_frame": 1600,
+  "start_sample": 1025920
+ },
+ {
+  "slug": "C686_K_3_M_01_005_A",
+  "speaker": "C686",
+  "frames": 250,
+  "start_frame": 6300,
+  "start_sample": 4033920
+ },
+ {
+  "slug": "C686_K_3_M_01_006_A",
+  "speaker": "C686",
+  "frames": 250,
+  "start_frame": 4800,
+  "start_sample": 3073920
+ },
+ {
+  "slug": "C686_K_3_M_01_007_A",
+  "speaker": "C686",
+  "frames": 250,
+  "start_frame": 7350,
+  "start_sample": 4705920
+ },
+ {
+  "slug": "C686_K_3_M_01_008_A",
+  "speaker": "C686",
+  "frames": 250,
+  "start_frame": 6050,
+  "start_sample": 3873920
+ },
+ {
+  "slug": "C686_K_3_M_01_009_A",
+  "speaker": "C686",
+  "frames": 250,
+  "start_frame": 5550,
+  "start_sample": 3553920
+ },
+ {
+  "slug": "C686_K_3_M_01_010_A",
+  "speaker": "C686",
+  "frames": 250,
+  "start_frame": 5825,
+  "start_sample": 3729920
+ },
+ {
+  "slug": "C686_K_3_M_01_011_A",
+  "speaker": "C686",
+  "frames": 250,
+  "start_frame": 5225,
+  "start_sample": 3345920
+ },
+ {
+  "slug": "C686_K_3_M_01_012_A",
+  "speaker": "C686",
+  "frames": 250,
+  "start_frame": 1150,
+  "start_sample": 737920
+ }
+]

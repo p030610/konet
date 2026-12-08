@@ -1,209 +1,590 @@
-<!doctype html>
-<html lang="ko"><head><link rel="canonical" href="https://p030610.github.io/konet/">
-</head><body>﻿
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KoNet 한국어 말하는 얼굴 챌린지</title>
+<meta name="claude:search" content="KoNet 프로젝트 페이지. 사진 한 장과 한국어 음성으로 만든 말하는 얼굴에서 입이 소리와 얼마나 맞는지 겨루는 챌린지의 대표 데모, 모델 비교 영상, 리더보드, 평가 방법, 방법 설명을 본다. 어두운 바탕의 연구 프로젝트 페이지 형식이며, 리더보드는 지표 묶음을 눌러 바꿔 보고 영상은 여섯 모델을 나란히 재생한다. Speech Recognition Challenge 2026 수업 과제 페이지.">
+<meta name="description" content="사진 한 장과 한국어 음성으로 만든 말하는 얼굴에서 입이 소리와 맞는지 겨루는 챌린지. KoNet 감독 손실로 학습한 MotionDiT와 공개 모델 네 개의 비교.">
+<meta name="theme-color" content="#17181a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* reference: the OmniSync project page (ziqiaopeng.github.io/OmniSync) - dark canvas, centred header with a light-weight
+   title and pill links, one rounded content panel, main demo first, demo cards, dark result tables with the best score lit.
+   single dark theme by choice. */
+:root {
+  color-scheme: dark;
+  --canvas: #17181a; --panel: #121316; --card: #1e1f22; --raise: #26282c; --rule: #2a2b2e;
+  --text: #dddddd; --heading: #f7fcf9; --soft: #cccccc; --muted: #9a9fa3;
+  --mint: #b8edda; --mint-deep: #1f3b2a; --best: #8ff0a8; --warn: #e8cb91; --bad: #f2a097;
+  --sans: "Inter", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 72px; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--canvas); color: var(--text); font-family: var(--sans); font-size: 16px; line-height: 1.7; word-break: keep-all; }
+a { color: inherit; text-underline-offset: 4px; }
+:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.topnav { position: sticky; top: 0; z-index: 9; background: rgba(23, 24, 26, .92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); }
+.topnav .wrap { display: flex; flex-wrap: wrap; gap: 4px 22px; align-items: center; min-height: 54px; }
+.topnav b { font-size: 18px; font-weight: 600; color: var(--heading); margin-right: 10px; }
+.topnav b span { color: var(--mint); }
+.topnav a { color: var(--muted); text-decoration: none; font-size: 14px; padding: 6px 0; }
+.topnav a:hover { color: var(--heading); }
+header.head { text-align: center; padding: 72px 0 44px; }
+.kicker { margin: 0 0 8px; text-align: center; color: var(--mint); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
+.eyebrow { margin: 0; color: var(--muted); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+h1 { margin: 18px 0 14px; font-size: 4.4rem; line-height: 1.05; font-weight: 300; letter-spacing: -.04em; color: var(--heading); }
+h1 span { color: var(--mint); }
+.subtitle { margin: 0 auto; max-width: 780px; font-size: 1.4rem; line-height: 1.55; color: var(--soft); font-weight: 300; text-wrap: balance; }
+.authors { margin: 26px 0 26px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; color: var(--muted); font-size: 1rem; }
+.authors strong { color: var(--heading); font-weight: 500; }
+.links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.links a { display: inline-flex; align-items: center; padding: 11px 24px; background: #333; color: #fff; text-decoration: none; border-radius: 50px; font-size: .95rem; font-weight: 500; box-shadow: 0 4px 15px rgba(0, 0, 0, .4); transition: transform .2s ease; }
+.links a:hover { transform: translateY(-2px); }
+.links a.go { background: var(--mint); color: #10201a; }
+.content { background: var(--panel); border-radius: 20px; box-shadow: 0 10px 40px rgba(0, 0, 0, .4); overflow: hidden; margin: 0 auto 60px; }
+section { padding: 60px 40px; border-bottom: 1px solid var(--rule); }
+section:last-of-type { border-bottom: 0; }
+h2 { margin: 0 0 12px; font-size: 2.3rem; line-height: 1.25; font-weight: 600; text-align: center; color: #fff; letter-spacing: -.02em; text-wrap: balance; }
+.sub { margin: 0 auto 34px; max-width: 760px; text-align: center; color: var(--muted); font-size: 1.05rem; text-wrap: balance; }
+h3 { margin: 0 0 8px; font-size: 1.25rem; font-weight: 600; color: #fff; }
+p { margin: 0 0 12px; }
+.prose { max-width: 820px; margin: 0 auto; font-size: 1.05rem; color: var(--soft); }
+.prose ul, .prose ol { padding-left: 22px; margin: 0 0 12px; display: flex; flex-direction: column; gap: 8px; }
+.main-video { max-width: 980px; margin: 0 auto; }
+.main-video video { display: block; width: 100%; aspect-ratio: 2 / 1; background: #000; border-radius: 15px; box-shadow: 0 8px 30px rgba(0, 0, 0, .5); }
+.main-video figcaption { margin-top: 14px; text-align: center; color: var(--muted); font-size: .95rem; }
+figure { margin: 0; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; max-width: 980px; margin: 34px auto 0; }
+.stats div { background: linear-gradient(135deg, #1c1d20, #17181a); border-radius: 15px; padding: 24px; text-align: center; }
+.stats b { display: block; font-family: var(--mono); font-size: 1.9rem; font-weight: 500; color: var(--heading); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stats b i { font-style: normal; color: var(--muted); font-size: 1rem; margin: 0 6px; }
+.stats b em { font-style: normal; color: var(--mint); }
+.stats strong { display: block; margin: 6px 0 2px; color: #fff; font-weight: 600; }
+.stats span { display: block; color: var(--muted); font-size: .9rem; }
+.category { margin-top: 44px; }
+.category:first-of-type { margin-top: 0; }
+.category h3 { font-size: 1.5rem; }
+.category > p { color: var(--muted); max-width: 820px; }
+.clips { display: flex; flex-direction: column; gap: 22px; margin-top: 18px; }
+.clip { background: var(--card); border-radius: 15px; padding: 18px; min-width: 0; }
+.clip .head { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; margin-bottom: 12px; }
+.clip .head b { color: #fff; font-weight: 600; }
+.clip .head span { color: var(--muted); font-size: .9rem; }
+.clip .head .slug { font-family: var(--mono); font-size: .78rem; }
+.clip .scrollv { overflow-x: auto; }
+.clip video { display: block; width: 100%; min-width: 820px; background: #000; border-radius: 10px; }
+.panels { display: grid; min-width: 820px; margin-top: 8px; font-size: .8rem; }
+.panels div { padding: 0 8px; border-left: 1px solid var(--rule); }
+.panels div:first-child { border-left: 0; }
+.panels b { display: block; font-weight: 500; color: var(--muted); }
+.panels span { font-family: var(--mono); font-variant-numeric: tabular-nums; color: var(--soft); }
+.panels div.us b, .panels div.us span { color: var(--mint); }
+.pillbar { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 0 22px; }
+.pillbar.left { justify-content: flex-start; margin: 18px 0 0; }
+.pillbar button { font: inherit; font-size: .92rem; padding: 9px 20px; border-radius: 50px; border: 0; background: #2b2d31; color: var(--soft); cursor: pointer; }
+.pillbar button:hover { background: #34363b; }
+.pillbar button[aria-pressed="true"] { background: var(--mint); color: #10201a; font-weight: 600; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.cards.four { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.card { background: linear-gradient(135deg, #1c1d20, #17181a); border-radius: 15px; padding: 28px; }
+.card .n { display: block; font-family: var(--mono); color: var(--mint); font-size: .85rem; margin-bottom: 10px; }
+.card p, .card li { color: #aaa; font-size: .98rem; }
+.card ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.card p:last-child { margin-bottom: 0; }
+.scroll { overflow-x: auto; border-radius: 12px; border: 1px solid var(--rule); }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+th, td { padding: 12px 14px; text-align: left; vertical-align: top; }
+thead th { background: #222; color: #fff; font-weight: 600; white-space: nowrap; font-size: .85rem; }
+tbody tr:nth-child(even) td { background: var(--card); }
+td.num, th.num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+td small { display: block; color: var(--muted); font-size: .74rem; font-family: var(--mono); white-space: nowrap; margin-top: 2px; }
+td.best { background: var(--mint-deep) !important; color: var(--best); font-weight: 600; }
+tr.ours td:nth-child(2) { color: var(--mint); font-weight: 600; }
+tr.ref td { color: var(--muted); }
+#board td:nth-child(2), #other-board td:nth-child(2) { min-width: 230px; }
+.tag { display: inline-block; padding: 1px 10px; border-radius: 50px; font-size: .78rem; font-weight: 600; white-space: nowrap; font-family: var(--sans); }
+.tag.win { color: var(--best); background: var(--mint-deep); }
+.tag.tie { color: var(--warn); background: #3a3215; }
+.tag.loss { color: var(--bad); background: #44201c; }
+.note { color: var(--muted); font-size: .92rem; max-width: 900px; margin: 16px auto 0; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.formula { font-family: var(--mono); font-size: .85rem; line-height: 1.9; background: #0d0e10; border-radius: 12px; padding: 16px 18px; overflow-x: auto; white-space: nowrap; color: var(--soft); margin: 12px 0; }
+code { font-family: var(--mono); font-size: .9em; background: #0d0e10; padding: 2px 6px; border-radius: 5px; color: var(--mint); }
+pre { margin: 18px 0 0; padding: 18px; background: #0d0e10; border-radius: 12px; overflow-x: auto; font-family: var(--mono); font-size: .85rem; line-height: 1.7; color: var(--soft); }
+details { background: var(--card); border-radius: 15px; padding: 16px 22px; max-width: 900px; margin: 26px auto 0; }
+summary { cursor: pointer; font-weight: 600; color: #fff; }
+details > div { padding-top: 12px; color: #aaa; }
+.gap { height: 26px; }
+.flow { display: flex; flex-wrap: nowrap; align-items: stretch; justify-content: center; gap: 8px; }
+.flow .node { flex: 1 1 0; min-width: 0; background: var(--card); border: 1px solid var(--rule); border-radius: 12px; padding: 14px 12px; text-align: center; }
+.flow .node b { display: block; color: #fff; font-weight: 600; }
+.flow .node span { display: block; color: var(--muted); font-size: .82rem; margin-top: 4px; }
+.flow .node.accent { border-color: var(--mint); }
+.flow .node.accent b { color: var(--mint); }
+.flow .arrow { align-self: center; color: var(--muted); font-size: 1.3rem; }
+tr.hl td:first-child { color: var(--mint); font-weight: 600; }
+footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 0 0 60px; }
+@media (max-width: 900px) {
+  h1 { font-size: 3rem; } .subtitle { font-size: 1.15rem; } h2 { font-size: 1.8rem; }
+  section { padding: 40px 20px; }
+  .stats, .cards, .cards.four, .two { grid-template-columns: 1fr; }
+  .flow { flex-direction: column; align-items: stretch; }
+  .flow .arrow { text-align: center; transform: rotate(90deg); }
+  header.head { padding: 44px 0 30px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .links a { transition: none; } }
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="목차"><div class="wrap">
+  <b>Ko<span>Net</span></b>
+  <a href="#main-demo">대표 데모</a><a href="#challenge">챌린지</a><a href="#method">방법</a><a href="#architecture">아키텍처</a><a href="#data">데이터·코드</a><a href="#evaluation">평가 방법</a><a href="#leaderboard">리더보드</a><a href="#submit">제출하기</a><a href="#gallery">비교 영상</a><a href="#other">다른 언어</a><a href="#limits">한계</a><a href="#references">참고 문헌</a>
+</div></nav>
 
+<header class="head"><div class="wrap">
+  <p class="eyebrow">Speech Recognition Challenge 2026 · Team 1</p>
+  <h1>Ko<span>Net</span></h1>
+  <p class="subtitle">사진 한 장과 한국어 음성으로 만드는 말하는 얼굴.<br>입이 소리와 맞는지를 겨루는 챌린지</p>
+  <div class="authors"><strong>박성재</strong><span>202020814</span><span>아주대학교 소프트웨어학과</span></div>
+  <div class="links"><a class="go" href="#leaderboard">리더보드</a><a href="#submit">참가·제출</a><a href="#gallery">비교 영상</a><a href="https://github.com/p030610/konet">GitHub ↗</a></div>
+</div></header>
 
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>KoNet · 한국어 음성–입 모양 정합 판별 성능 개선</title>
-  <meta name="description" content="StableSyncNet의 한국어 적응과 음성–입 모양 정합 판별 성능 개선 연구. AIHub 한국어 입력으로 원본·Full·LoRA의 랜덤 및 고정 오프셋 결과를 비교합니다.">
-  <meta name="theme-color" content="#17181a"><meta property="og:title" content="KoNet · 한국어 음성–입 모양 정합 판별 성능 개선"><meta property="og:description" content="StableSyncNet의 한국어 적응과 음성–입 모양 정합 판별 성능 개선 연구. AIHub 한국어 입력으로 원본·Full·LoRA의 랜덤 및 고정 오프셋 결과를 비교합니다."><meta property="og:type" content="website">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
-  <script type="module" src="app.js"></script>
+<div class="wrap"><main class="content">
 
+<section id="main-demo">
+  <p class="kicker">Main Demo</p>
+  <h2>대표 데모</h2>
+  <p class="sub">왼쪽 사진 한 장과 한국어 음성만으로 오른쪽 영상을 만들었습니다. 소리를 켜고 보세요.</p>
+  <figure class="main-video">
+    <video id="hero-video" controls playsinline preload="metadata"></video>
+    <figcaption id="hero-caption"></figcaption>
+  </figure>
+  <div class="stats" id="stats"></div>
+</section>
 
-<a class="skip-link" href="#main">본문으로 바로가기</a>
-<header class="site-nav"><nav class="container nav-inner" aria-label="프로젝트 목차"><a class="wordmark" href="#top">Ko<span>Net</span></a><div class="nav-links"><a href="#generation-demos">데모</a><a href="#problem">문제</a><a href="#baseline">비교 모델</a><a href="#evaluation">지표</a><a href="#architecture">구조</a><a href="#method">해결 방법</a><a href="#leaderboard">리더보드</a><a href="#resources">코드·데이터</a></div></nav></header>
-<main id="main">
-  <section class="hero presentation-hero container" id="top" aria-labelledby="project-title">
-    <p class="eyebrow">Speech Recognition Challenge 2026 · KoNet</p>
-    <h1 id="project-title">Ko<span>Net</span></h1>
-    <p class="hero-title">한국어 음성–입 모양<br>정합 판별 성능 개선</p>
-    <p class="hero-korean reading">KoNet은 StableSyncNet을 한국어에 적응시켜 음성과 입 모양의 시간 정합 판별 성능을 개선하는 연구입니다. AIHub 한국어 입력에서 원본·Full·LoRA를 비교하며, 생성 영상은 별도 시연 예시로 제시합니다.</p>
-    <div class="hero-meta" aria-label="학생 정보"><span>박성재</span><span>202020814</span><span>소프트웨어학과</span></div>
-    <div class="actions"><a class="pill primary" href="#challenge">Challenge 소개</a><a class="pill" href="https://github.com/p030610/konet">Project GitHub ↗</a><a class="pill" href="#leaderboard">Leaderboard</a></div><div class="talk-outline"><a href="#generation-demos">01 데모</a><a href="#problem">02 문제</a><a href="#baseline">03 비교 모델</a><a href="#evaluation">04 지표</a><a href="#architecture">05 구조</a><a href="#method">06 한국어 적응</a></div>
-  </section>
-
-
-<section class="section" id="challenge" aria-labelledby="challenge-title"><div class="container"><div class="section-heading"><p class="eyebrow">Challenge description / KoNet</p><h2 id="challenge-title">한국어 발화의 작은 시간차를 구별하기</h2><p>음성과 입 모양의 시간 정합성을 판단하는 audio–visual synchronization challenge</p></div><div class="two-column"><article class="numbered"><p class="eyebrow">Task &amp; pipeline</p><h3>입력 쌍에서 동기화 점수까지</h3><p>같은 발화의 입 주변 영상 16프레임과 음성 mel을 입력받아 하나의 유사도 점수를 출력합니다. 두 인코더가 각각 2048차원 특징을 만들고 cosine similarity로 결합합니다.</p><p>영상·음성 전처리 → 독립 인코더 → 유사도 점수 → 중심과 시간차 비교 순서로 평가합니다. 이번 연구의 목표는 실제 한국어 발화에서 정합과 시간 이동 입력을 구별하는 성능의 개선입니다.</p></article><article class="numbered"><p class="eyebrow">Baseline &amp; target</p><h3>같은 입력에서 세 checkpoint 비교</h3><p>공식 StableSyncNet 원본, 한국어 Full fine-tuning epoch 9, LoRA rank 8·alpha 16 epoch 5를 비교합니다. held-out 공통지원 코호트에서 랜덤 오프셋 승률과 고정 시간차·최소 margin을 함께 비교합니다.</p><p>참가 모델은 고정 split과 입력 전처리를 따르고, 동일한 B-window의 중심·음·양 세 점수를 제출하는 방식으로 비교할 수 있습니다. 현 단계는 완료된 세 모델의 오프라인 평가입니다.</p></article></div></div></section>
-  <section class="section talk-section" id="generation-demos" aria-labelledby="generation-title"><div class="container">
-    <div class="section-heading talk-heading"><div><p class="eyebrow">01A / What talking-face generators do</p><h2 id="generation-title">생성 모델 시연 예시</h2><p>아래 영상은 별도 생성 모델의 활용 예시이며, 이번 한국어 판별 모델의 학습·평가 자료와 구분됩니다.</p></div></div>
-    <div class="stack">
-      <article class="media-stage generator-example" id="generator-hdtf">
-        <div class="media-heading"><h3>MuseTalk 1.5 · HDTF</h3><span class="badge">English · Cross-audio · 30초</span></div>
-        <figure class="reference-recording comparison-footage"><div class="comparison-labels"><span>Original · 왼쪽</span><span>Inferred · 오른쪽</span></div><video controls="" playsinline="" preload="metadata" width="1440" height="720" poster="assets/demos/hdtf-johnthune-cross-johnyarmuth-v1-comparison.jpg" aria-label="HDTF 원본과 다른 음성으로 구동한 MuseTalk 결과 좌우 비교 30초" data-playback-label="HDTF MuseTalk cross-audio 30초 비교"><source src="assets/demos/hdtf-johnthune-cross-johnyarmuth-v1-comparison.mp4" type="video/mp4"></video><figcaption class="small muted">30초 · 얼굴 영역 확대 · 별도 영어 구동 음성</figcaption></figure>
-        <div class="media-heading"><p class="small muted">JohnThune의 영상에 다른 화자인 JohnYarmuth의 영어 음성을 넣어 새로 생성했습니다. 양쪽 영상은 같은 시점을 재생하며, 소리는 구동 음성 한 트랙입니다. 왼쪽 입 움직임은 원래 발화이므로 새 음성의 정답과 구분해 보세요.</p></div>
-        <details class="media-replace"><summary>입력 영상·음성 및 생성 조건</summary><div class="stack">
-          <figure class="reference-recording"><video controls="" playsinline="" preload="metadata" width="1280" height="720" poster="assets/demos/hdtf-johnthune-cross-johnyarmuth-v1-source.jpg" aria-label="HDTF JohnThune 원래 음성이 포함된 전체 얼굴 영상 30초" data-playback-label="HDTF JohnThune 원본 영상"><source src="assets/demos/hdtf-johnthune-cross-johnyarmuth-v1-source.mp4" type="video/mp4"></video><figcaption>원본 입력 · JohnThune의 영상과 원래 영어 음성</figcaption></figure>
-          <figure class="reference-recording"><audio controls="" preload="metadata" aria-label="다른 화자 JohnYarmuth의 실제 영어 구동 음성 30초" data-playback-label="HDTF JohnYarmuth 구동 음성"><source src="assets/demos/hdtf-johnthune-cross-johnyarmuth-v1-audio.wav" type="audio/wav"></audio><figcaption>실제 구동 음성 · JohnYarmuth의 별도 영어 발화</figcaption></figure>
-          <p class="small muted">전체 얼굴과 배경을 포함한 HDTF 원본을 1280×720·25fps로 준비해 MuseTalk 1.5에 입력했습니다. 원본 모델 가중치로 새로 추론한 cross-audio 데모이며, KoNet 연결 실험은 후속 단계입니다.</p>
-          <p class="small muted"><a href="assets/demos/hdtf-johnthune-cross-johnyarmuth-v1-result.mp4">생성 영상 단독 보기 ↗</a> · <a href="data/hdtf-demo.json">입력·생성 조건 ↗</a></p>
-        </div></details>
-      </article>
-      <article class="media-stage generator-example" id="generator-korean">
-        <div class="media-heading"><h3>LatentSync 1.5</h3><span class="badge">한국어 · 애니메이션</span></div>
-        <figure class="reference-recording comparison-footage"><div class="comparison-labels"><span>Original · 왼쪽</span><span>Inferred · 오른쪽</span></div><video controls="" playsinline="" preload="metadata" width="1920" height="540" poster="assets/demos/opening-latentsync-ko-v2-comparison.jpg" aria-label="LatentSync 키리코 원본 왼쪽 생성 오른쪽 비교 7초" data-playback-label="LatentSync 키리코 좌우 비교"><source src="assets/demos/opening-latentsync-ko-v2-comparison.mp4" type="video/mp4"></video><figcaption class="small muted">7초 전체 유효 구간 · 한국어 구동 음성 · 전체 화면 지원</figcaption></figure>
-        <div class="media-heading"><p class="small muted">키리코 · 영어 원본 영상을 한국어 음성으로 재더빙한 기존 결과. 왼쪽 영어 입 모양은 한국어 발화의 정답과 구분됩니다.</p></div>
-        <details class="media-replace"><summary>원본 영상·입력 음성 확인</summary><div class="stack">
-          <figure class="reference-recording"><video controls="" playsinline="" preload="metadata" width="960" height="540" poster="assets/demos/opening-latentsync-ko-v2-source.jpg" aria-label="키리코 데모의 영어 원본 영상" data-playback-label="키리코 영어 원본"><source src="assets/demos/opening-latentsync-ko-v2-source.mp4" type="video/mp4"></video><figcaption>원본 영상 · 영어 입 모양과 영어 음성</figcaption></figure>
-          <figure class="reference-recording"><audio controls="" preload="metadata" aria-label="키리코 데모의 한국어 구동 음성" data-playback-label="키리코 한국어 구동 음성"><source src="assets/demos/opening-latentsync-ko-v2-audio.wav" type="audio/wav"></audio><figcaption>실제 구동 음성 · 기존 분리 한국어 vocal track</figcaption></figure>
-          <p class="small muted">kiriko.front-02.korean · 0–7초, 175프레임의 입력 구간. 입력 밖의 생성 tail 2프레임은 제외했습니다. <a href="assets/demos/opening-latentsync-ko-v2-result.mp4">생성 영상 단독 보기 ↗</a></p>
-        </div></details>
-      </article>
-    </div>
-    <div class="stack section-note" id="heavy-demos">
-      <div><p class="eyebrow">Animation / Cross-language redubbing</p><h3>Meet the Heavy · 한국어 재더빙</h3><p>영어 원본 영상에 한국어 음성을 넣었습니다. 두 모델 모두 같은 24초 구간과 같은 구동 음성을 사용합니다.</p></div>
-      <article class="media-stage generator-example" id="generator-heavy-muse">
-        <div class="media-heading"><h3>MuseTalk 1.5 · Heavy</h3><span class="badge">한국어 · 24초</span></div>
-        <figure class="reference-recording comparison-footage"><div class="comparison-labels"><span>영어 원본 · 왼쪽</span><span>한국어 생성 · 오른쪽</span></div><video controls="" playsinline="" preload="metadata" width="1920" height="588" poster="assets/demos/heavy-musetalk15-comparison.jpg" aria-label="헤비 MuseTalk 영어 원본과 한국어 생성 좌우 비교 24초" data-playback-label="헤비 MuseTalk 한국어 비교"><source src="assets/demos/heavy-musetalk15-comparison.mp4" type="video/mp4"></video><figcaption class="small muted">24초 연속 장면 · 공통 한국어 음성 · 전체 화면 지원</figcaption></figure>
-      </article>
-      <article class="media-stage generator-example" id="generator-heavy-latent">
-        <div class="media-heading"><h3>LatentSync 1.5 · Heavy</h3><span class="badge">한국어 · 24초</span></div>
-        <figure class="reference-recording comparison-footage"><div class="comparison-labels"><span>영어 원본 · 왼쪽</span><span>한국어 생성 · 오른쪽</span></div><video controls="" playsinline="" preload="metadata" width="1920" height="588" poster="assets/demos/heavy-latentsync15-comparison.jpg" aria-label="헤비 LatentSync 영어 원본과 한국어 생성 좌우 비교 24초" data-playback-label="헤비 LatentSync 한국어 비교"><source src="assets/demos/heavy-latentsync15-comparison.mp4" type="video/mp4"></video><figcaption class="small muted">동일한 24초 · 입력 밖의 생성 tail 2프레임 제외</figcaption></figure>
-      </article>
-      <p class="small muted">원본 10–34초 구간 · 한국어 더빙에서 Demucs로 분리한 추정 vocal을 사용했습니다. 왼쪽은 영어 입 모양이며 한국어 정답 영상과 구분됩니다. KoNet 적용 전 생성 모델의 정성 데모입니다.</p>
-      <p class="small muted"><a href="https://www.youtube.com/watch?v=jHgZh4GV9G0" target="_blank" rel="noopener noreferrer">영어 원본 · Valve ↗</a> · <a href="https://www.youtube.com/watch?v=p13JMWdrreY" target="_blank" rel="noopener noreferrer">한국어 더빙 출처 ↗</a> · <a href="data/heavy-demos.json">실행 조건·영상 정보 ↗</a></p>
-    </div>
-    <details class="section-note" id="anime-demos"><summary>긴 애니메이션 비교 보기 · 모델별 38.4초</summary><div class="stack">
-      <p>기존 영어 애니메이션 4개 × 9.6초를 연결했습니다. 두 모델에 같은 원본과 같은 음성을 넣은 same-pair 결과입니다. 한 장면의 연속 38.4초가 아닌 4개 클립 모음입니다.</p>
-      <p class="small muted">구간: 0–9.6초 ENclip05254 → 9.6–19.2초 ENclip05418 → 19.2–28.8초 ENclip07292 → 28.8–38.4초 ENclip09733. 원본은 합성 LongCat 애니메이션 reference이며, 독립 검증된 실제 AV 정답과 구분됩니다.</p>
-      <article class="media-stage generator-example" id="generator-anime-muse"><div class="media-heading"><h3>MuseTalk 1.5 · Anime</h3><span class="badge">English · 4 clips</span></div><figure class="reference-recording comparison-footage"><div class="comparison-labels"><span>Original · 왼쪽</span><span>Inferred · 오른쪽</span></div><video controls="" playsinline="" preload="metadata" width="1536" height="768" poster="assets/demos/opening-anime-musetalk15-v2-comparison.jpg" aria-label="MuseTalk 애니메이션 원본 생성 좌우 비교 38.4초" data-playback-label="MuseTalk 애니메이션 4클립 비교"><source src="assets/demos/opening-anime-musetalk15-v2-comparison.mp4" type="video/mp4"></video><figcaption class="small muted">38.4초 · 원본 padding 유지 · 공통 구동 음성 · 전체 화면 지원</figcaption></figure><div class="media-heading"><p class="small muted"><a href="assets/demos/opening-anime-musetalk15-v2-source.mp4">원본 영상·원음 ↗</a> · <a href="assets/demos/opening-anime-musetalk15-v2-audio.wav">실제 구동 음성 ↗</a> · <a href="assets/demos/opening-anime-musetalk15-v2-result.mp4">생성 영상 단독 ↗</a></p></div></article>
-      <article class="media-stage generator-example" id="generator-anime-latent"><div class="media-heading"><h3>LatentSync 1.5 · Anime</h3><span class="badge">English · 4 clips</span></div><figure class="reference-recording comparison-footage"><div class="comparison-labels"><span>Original · 왼쪽</span><span>Inferred · 오른쪽</span></div><video controls="" playsinline="" preload="metadata" width="1536" height="768" poster="assets/demos/opening-anime-latentsync15-v2-comparison.jpg" aria-label="LatentSync 애니메이션 원본 생성 좌우 비교 38.4초" data-playback-label="LatentSync 애니메이션 4클립 비교"><source src="assets/demos/opening-anime-latentsync15-v2-comparison.mp4" type="video/mp4"></video><figcaption class="small muted">동일한 4개 클립 · 38.4초 · 입력 구간 밖의 생성 tail 제외</figcaption></figure><div class="media-heading"><p class="small muted"><a href="assets/demos/opening-anime-latentsync15-v2-source.mp4">원본 영상·원음 ↗</a> · <a href="assets/demos/opening-anime-latentsync15-v2-audio.wav">실제 구동 음성 ↗</a> · <a href="assets/demos/opening-anime-latentsync15-v2-result.mp4">생성 영상 단독 ↗</a></p></div></article>
-    </div></details>
-    <p class="small muted section-note">HDTF 실사·키리코·헤비·추가 애니메이션은 모델의 활용을 소개하는 정성 데모로, KoNet 적용 결과나 통제된 성능 비교와는 별도입니다. <a href="data/generator-demos.json" target="_blank" rel="noopener noreferrer">키리코·추가 애니메이션 정보 ↗</a></p>
-    <div class="note section-note"><strong>그렇다면, 동기화를 가르치는 모델은?</strong> 생성 모델은 영상과 음성으로 입 모양을 만듭니다. 다음 데모에서는 두 입력이 맞는지 점수를 주는 supervisor를 직접 확인합니다.</div>
-    <div class="actions section-note"><a class="action" href="#demo">다음: 한국어 감독 점수 비교 ↓</a></div>
-  </div></section>
-
-  <section class="section talk-section" id="demo" aria-labelledby="demo-title"><div class="container">
-    <div class="section-heading talk-heading"><div><p class="eyebrow">01B / Recorded supervisor scores</p><h2 id="demo-title">시간 이동에 따라 달라지는 감독 점수.</h2><p>정합 입력 → 같은 한국어 음성 → 의도적으로 시간 이동한 입력</p></div></div>
-    ﻿<div id="c293-local-player" class="stack" data-c293-local-root>
-  <p class="small muted" data-c293-intro>기기의 C293 표시 파일을 선택해 바로 재생합니다. 파일 처리는 브라우저 내부에서 완료됩니다. <a href="https://www.aihub.or.kr/aihubnews/faq/list.do" target="_blank" rel="noopener noreferrer">AIHub FAQ의 재배포 조건</a>에 따라 기기에 보유한 원본 표시 파일을 연결합니다.</p>
-  <div class="two-column">
-    <article class="media-stage" data-c293-stage="0">
-      <div class="media-heading"><h3>정합 입력 · 0ms</h3><span class="badge" data-c293-badge="0">기록 cosine 0.2321</span></div>
-      <div class="media-canvas"><p class="media-heading small" data-c293-empty="0">아래에서 정합 MP4를 선택해 주세요.</p><video id="c293-aligned" hidden controls playsinline preload="metadata" width="960" height="540" aria-label="C293 정합 입력 0ms, 같은 한국어 음성"></video></div>
-      <p class="media-heading small" data-c293-score="0">기록 점수 적용 파일 · 선택 대기</p>
-      <div class="media-replace"><label for="c293-aligned-file">정합 영상 파일<input id="c293-aligned-file" data-c293-pick="0" type="file" accept="video/mp4"></label><p class="small muted">c293-supervisor-v2-source.mp4</p></div>
-    </article>
-    <article class="media-stage" data-c293-stage="1">
-      <div class="media-heading"><h3>영상 이동 · −640ms</h3><span class="badge" data-c293-badge="1">기록 cosine 0.6257</span></div>
-      <div class="media-canvas"><p class="media-heading small" data-c293-empty="1">아래에서 시간 이동 MP4를 선택해 주세요.</p><video id="c293-shifted" hidden controls playsinline preload="metadata" width="960" height="540" aria-label="C293 영상 640ms 이른 구간, 같은 한국어 음성"></video></div>
-      <p class="media-heading small" data-c293-score="1">기록 점수 적용 파일 · 선택 대기</p>
-      <div class="media-replace"><label for="c293-shifted-file">시간 이동 영상 파일<input id="c293-shifted-file" data-c293-pick="1" type="file" accept="video/mp4"></label><p class="small muted">c293-supervisor-v2-shifted.mp4</p></div>
-    </article>
+<section id="challenge">
+  <p class="kicker">Challenge Description</p>
+  <h2>챌린지</h2>
+  <p class="sub">사진 한 장, 한국어 음성, 그리고 맞는 입</p>
+  <div class="cards">
+    <div class="card"><span class="n">TASK</span><h3>과제</h3><p>입력은 인물 사진 한 장과 10초짜리 한국어 음성입니다. 출력은 그 인물이 그 음성을 말하는 25fps 영상입니다. 순위는 만들어진 영상의 입이 소리와 맞는 정도로 매깁니다.</p></div>
+    <div class="card"><span class="n">WHY KOREAN</span><h3>왜 한국어인가</h3><p>공개된 말하는 얼굴 모델은 대부분 영어 영상으로 학습하고 영어로 평가합니다. 한국어 화자에서 같은 모델들이 어떻게 되는지, 한국어를 넣어 학습하면 얼마나 달라지는지를 같은 조건에서 잰 자료가 드뭅니다.</p></div>
+    <div class="card"><span class="n">HOW TO ENTER</span><h3>참가 방법</h3><ol><li>평가 목록 60편의 사진과 음성으로 영상을 만듭니다. 평가 화자 5명은 학습에 쓰지 않습니다.</li><li>저장소의 평가 코드로 채점합니다. 영상과 소리를 밀어 맞추지 않습니다.</li><li>편별 점수 파일을 제출하면 리더보드에 같은 방식으로 들어갑니다.</li></ol></div>
   </div>
-  <div class="demo-playback"><button type="button" class="action primary-action" id="c293-play" disabled>정합 → 시간 이동 연속 재생</button><button type="button" class="action" id="c293-stop">정지 · 처음으로</button><p id="c293-status" role="status" aria-live="polite">두 원본 표시 파일을 선택하면 같은 한국어 음성으로 비교할 수 있습니다.</p></div>
-  <p class="note small" id="c293-window">각 영상 4초 · 기록 점수는 재생 1.28–1.92초의 16프레임 구간에 해당합니다.</p>
+  <p class="note">이 페이지의 주장: 한국어 60편에서 우리 방식은 공식 Ditto, VideoReTalking, MuseTalk을 심판 기반 지표 전부에서 앞섭니다. LatentSync 1.5와는 LSE-C와 80ms 이상의 고정 시간차 지표에서 앞서고, LSE-D에서는 차이가 없습니다.</p>
+</section>
+
+<section id="method">
+  <p class="kicker">Pipeline · Baseline &amp; Method</p>
+  <h2>파이프라인과 방법</h2>
+  <p class="sub">움직임 값을 보는 감독 모델 KoNet을 만들고, 그 판단을 손실로 씁니다</p>
+  <div class="prose"><p>말하는 얼굴 모델 Ditto는 음성에서 얼굴 움직임 값을 만들고(MotionDiT), 그 값을 렌더러가 영상으로 그립니다. 원래의 학습은 움직임 값이 녹화와 가까운지만 봅니다. 값이 조금 틀려도 손실은 작지만, 입이 닫혀야 할 때 안 닫히면 눈에는 크게 보입니다.</p></div>
+  <div class="gap"></div>
+  <div class="cards four">
+    <div class="card"><span class="n">01</span><h3>KoNet 학습</h3><p>Ditto의 움직임 값 16프레임(머리 각도·위치·크기와 얼굴 점 21개의 표정 값, 프레임당 265개)과 같은 구간의 음성 특징을 각각 벡터로 바꾸고, 제때의 쌍은 가깝게, 시간이 어긋난 쌍은 멀게 학습합니다. 한국어와 영어 데이터를 씁니다.</p></div>
+    <div class="card"><span class="n">02</span><h3>손실로 사용</h3><p>MotionDiT가 예측한 움직임에서 창 4개를 뽑아, 같은 편의 음성 창 65개 가운데 제때의 것을 고르게 합니다. 틀리면 손실이 커지고, 기울기는 표정 값으로만 흐릅니다.</p></div>
+    <div class="card"><span class="n">03</span><h3>MotionDiT 학습</h3><p>공식 가중치에서 시작해 원래 손실에 KoNet 손실을 더해 12,000번 갱신합니다. 한국어 35%, 애니메이션 35%, 영어 30% 비율로 뽑습니다.</p></div>
+    <div class="card"><span class="n">04</span><h3>영상 생성</h3><p>음량을 고르게 맞춘 음성으로 입술 움직임을 만들고, 0.5배로 줄여 렌더러에 넣습니다. 머리와 입술 밖 표정은 사진 그대로입니다. 채점은 원래 음성으로 합니다.</p></div>
+  </div>
+  <div class="gap"></div>
+  <h3 style="text-align:center">설정을 고른 근거</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>바꾼 것</th><th class="num">한국어 LSE-C@0 ↑</th><th class="num">한국어 LSE-D@0 ↓</th><th>본 것</th></tr></thead>
+    <tbody>
+      <tr><td>공식 Ditto (KoNet 손실 없음)</td><td class="num">4.47</td><td class="num">8.23</td><td>출발점 (같은 머리 따라가기 설정)</td></tr>
+      <tr><td>KoNet 손실 가중치 1e-5, 4,000번</td><td class="num">5.93</td><td class="num">7.13</td><td>손실을 넣으면 크게 오름</td></tr>
+      <tr><td>같은 설정, 12,000번, 음량 고르기</td><td class="num">6.37</td><td class="num">7.25</td><td>더 오래 학습하면 LSE-C가 오름</td></tr>
+      <tr><td>가중치 1e-4, 12,000번, 입 0.75배</td><td class="num">6.49</td><td class="num">7.54</td><td>가중치를 키우면 입이 커지고 LSE-D가 나빠짐</td></tr>
+      <tr class="ours"><td>가중치 1e-4, 12,000번, 입 0.5배 (제출 설정)</td><td class="num">6.37</td><td class="num">7.15</td><td>움직임 폭이 실제의 0.92배, LSE-D가 가장 낮음</td></tr>
+      <tr><td>같은 모델, 입 0.3배</td><td class="num">5.68</td><td class="num">7.22</td><td>더 줄이면 둘 다 나빠짐</td></tr>
+      <tr><td>가중치 3e-4, 4,000번, 입 0.5배</td><td class="num">6.22</td><td class="num">7.42</td><td>가중치는 1e-4에서 더 오르지 않음</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">이 표는 개발 중의 비교로, 학습 시드 1701 하나를 머리 움직임을 녹화에서 따라가는 설정으로 렌더해 잰 값입니다. 제출 설정은 시드 세 개로 다시 학습하고 챌린지 규칙대로 사진 한 장과 음성만으로 렌더해 리더보드에 평균을 실었습니다(LSE-C@0 6.28, LSE-D@0 7.08).</p>
+  <h3 style="text-align:center; margin-top:40px">비교한 공개 모델</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>모델</th><th>방식</th><th>실행 조건</th></tr></thead>
+    <tbody>
+      <tr><td>Ditto (공식 가중치)</td><td>음성에서 움직임 값을 만들고 렌더러가 그림</td><td>챌린지의 기준 코드. 우리와 같은 렌더러, 같은 설정, 가중치만 다름</td></tr>
+      <tr><td>LatentSync 1.5</td><td>화면 단계의 확산 모델, 화면을 보는 감독 손실로 학습</td><td>공개 가중치. 사진을 정지 영상으로 넣음</td></tr>
+      <tr><td>VideoReTalking</td><td>입 주변을 다시 그리는 여러 단계 모델</td><td>공개 가중치. 사진을 정지 영상으로 넣음</td></tr>
+      <tr><td>MuseTalk 1.5</td><td>입 주변을 한 번에 채워 그리는 모델</td><td>공개 가중치. 사진을 정지 영상으로 넣음</td></tr>
+    </tbody>
+  </table></div>
+  <details>
+    <summary>10월 제출본에서 달라진 점</summary>
+    <div>
+      <p>10월의 KoNet은 화면을 보는 공개 감독 모델 StableSyncNet을 한국어에 맞춰 다시 학습한 것이었습니다. 한국어 96개 창에서 120ms 시간차를 양쪽 다 이긴 비율이 원본 21.4%, 전체 재학습 22.5%, LoRA 25.9%로, 뚜렷한 개선을 얻지 못했습니다.</p>
+      <p>그 뒤 감독 모델을 화면이 아니라 움직임 값을 보는 구조로 다시 만들었습니다. 생성 모델이 내는 값을 바로 볼 수 있어 학습 중에 렌더링이 필요 없고, 손실로 넣었을 때 위 표처럼 생성 영상의 점수가 실제로 올랐습니다. 10월의 지표 정의는 이 페이지의 고정 시간차 지표로 이어 쓰고 있고, 그때의 재현 자료는 저장소의 <code>reproducibility-20261029/</code>에 그대로 있습니다.</p>
+    </div>
+  </details>
+</section>
+
+<section id="architecture">
+  <p class="kicker">Architecture</p>
+  <h2>아키텍처 명세</h2>
+  <p class="sub">KoNet은 학습할 때만 쓰는 감독 모델이고, 영상을 만들 때는 MotionDiT와 렌더러만 씁니다</p>
+  <div class="flow">
+    <div class="node"><b>입력 음성</b><span>16 kHz, 10초</span></div><div class="arrow">→</div>
+    <div class="node"><b>HuBERT 특징</b><span>프레임당 1024차원, 25fps</span></div><div class="arrow">→</div>
+    <div class="node accent"><b>MotionDiT</b><span>확산 트랜스포머, 80프레임 창</span></div><div class="arrow">→</div>
+    <div class="node"><b>움직임 값</b><span>프레임당 265개 중 입술 6점만 사용, 0.5배</span></div><div class="arrow">→</div>
+    <div class="node"><b>렌더러</b><span>사진 + 얼굴 점 21개 → 512×512 영상</span></div>
+  </div>
+  <p class="note" style="text-align:center">학습 때는 MotionDiT가 예측한 움직임 값을 KoNet이 같은 편의 음성과 맞춰 보고, 그 결과를 손실로 되돌립니다.</p>
+  <div class="gap"></div>
+  <div class="scroll"><table>
+    <thead><tr><th>구성 요소</th><th>구조</th><th>입력 → 출력</th><th class="num">매개변수</th><th>이 프로젝트에서</th></tr></thead>
+    <tbody>
+      <tr><td>HuBERT</td><td>공개 사전학습 음성 표현 모델 (Ditto 기본 구성)</td><td>16 kHz 음성 → 프레임당 1024차원 (25fps)</td><td class="num">–</td><td>고정</td></tr>
+      <tr><td>MotionDiT</td><td>트랜스포머 디코더 8층, 폭 512, 피드포워드 1024, 주의 헤드 8. 확산 1,000단계(코사인 일정), 생성은 DDIM 50단계, 분류기 없는 유도 세기 2</td><td>80프레임 창의 조건 1103차원(음성 1024 + 감정 8 + 눈 상태 8 + 기준 얼굴 점 63) → 프레임당 움직임 값 265개</td><td class="num">4,779만</td><td>공식 가중치에서 12,000번 이어 학습</td></tr>
+      <tr class="hl"><td>KoNet</td><td>움직임 갈래와 음성 갈래, 각각 선형 사상 → 1차원 합성곱 잔차 블록 4개(폭 256, 팽창 1·2 교대, GroupNorm·GELU·드롭아웃 0.1) → 256→64 압축 → 완전연결 1024→512→256 → 단위 벡터. 점수는 두 벡터의 코사인에 학습되는 온도(최대 50)를 곱한 값</td><td>16프레임: 움직임 값 265개와 프레임 간 변화(정규화) / HuBERT 1024 → 일치 점수</td><td class="num">490만 × 4</td><td>따로 학습한 뒤 고정해 손실로만 사용</td></tr>
+      <tr><td>렌더러</td><td>LivePortrait 계열: 외형 추출기, 움직임 추출기, 워프 네트워크, 디코더</td><td>사진 1장 + 프레임별 얼굴 점 21개 → 512×512 프레임</td><td class="num">–</td><td>공식 가중치 고정</td></tr>
+    </tbody>
+  </table></div>
+  <div class="gap"></div>
+  <div class="two">
+    <div class="card"><span class="n">KONET TRAINING</span><h3>감독 모델 학습</h3><ol>
+      <li>데이터: 57.9시간, 886명. AIHub 한국어 38.4시간(정면·측면 카메라), HDTF 13.8시간, VoxCeleb2 5.7시간. 한 묶음의 절반을 한국어에서 뽑습니다. 평가 화자 5명은 쓰지 않습니다.</li>
+      <li>목표: 같은 편에서 시간을 민 음성 가운데 제때의 것을 고르는 문제와, 묶음 안 다른 편의 음성 가운데 자기 음성을 고르는 문제를 교차 엔트로피로 함께 풉니다.</li>
+      <li>설정: 묶음 192, 학습률 3e-4(처음 300번 예열), 움직임 값에 잡음 5%. 정확히 제때만 정답인 모델은 12,000번, ±1프레임까지 정답으로 보는 모델은 6,000번 학습. 시드 두 개씩, 모두 4개를 손실에 씁니다.</li>
+    </ol></div>
+    <div class="card"><span class="n">MOTIONDIT TRAINING</span><h3>생성 모델 학습</h3><ol>
+      <li>데이터: 한국어 35%, 애니메이션(TA2.0) 35%, 영어(HDTF·VoxCeleb2) 30% 비율로 뽑습니다.</li>
+      <li>손실: Ditto의 원래 움직임 손실(값·속도·가속도·첫 프레임)에 KoNet 손실을 1e-4 배로 더합니다. KoNet 손실은 묶음 192편 중 96편에서 창 4개를 뽑아, 같은 편의 음성 창 65개 가운데 제때의 것을 고르게 하는 교차 엔트로피이며(±1프레임은 제외), 확산 단계의 잡음이 적을수록 크게 반영합니다. 기울기는 표정 값으로만 흐릅니다.</li>
+      <li>설정: 학습률 1e-4, 음성 조건 20% 제거, 공식 가중치에서 12,000번. 시드 세 개(1701, 1702, 1703)로 각각 학습했습니다.</li>
+    </ol></div>
+  </div>
+  <div class="gap"></div>
+  <div class="scroll"><table>
+    <thead><tr><th>학습 환경</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><td>GPU</td><td>NVIDIA GeForce RTX 5090 (32 GB) 1장</td></tr>
+      <tr><td>KoNet 한 모델</td><td>약 6분(12,000번) / 약 3분(6,000번), 초당 약 35번 갱신</td></tr>
+      <tr><td>MotionDiT 한 시드</td><td>약 50분(12,000번), 초당 약 4.3번 갱신</td></tr>
+      <tr><td>소프트웨어</td><td>PyTorch 2, 공식 Ditto 코드(PyTorch 판)</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="data">
+  <p class="kicker">Dataset · Code</p>
+  <h2>데이터와 코드</h2>
+  <p class="sub">평가 세트, 학습 데이터, 저장소 구성</p>
+  <div class="scroll"><table>
+    <thead><tr><th>용도</th><th>데이터</th><th>규모</th><th>비고</th></tr></thead>
+    <tbody>
+      <tr><td>평가 (주)</td><td>AIHub 립리딩(입모양) 음성인식 데이터, 개발 화자</td><td>5명 × 12편 × 10초 = 60편</td><td>학습에 쓰지 않은 화자. 정면 카메라</td></tr>
+      <tr><td>평가 (보조)</td><td>HDTF, VoxCeleb2 검증 분할</td><td>18편, 67편</td><td>편당 10초 이하</td></tr>
+      <tr><td>학습</td><td>AIHub 한국어, 애니메이션(TA2.0), HDTF·VoxCeleb2 학습 분할</td><td>뽑는 비율 35 / 35 / 30</td><td>감독 모델은 한국어와 영어로, MotionDiT는 세 가지 모두로 학습. 평가 화자는 어느 쪽에도 없음</td></tr>
+    </tbody>
+  </table></div>
+  <div class="gap"></div>
+  <div class="scroll"><table>
+    <thead><tr><th>저장소 폴더</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><td><code>CHALLENGE.md</code></td><td>참가 안내: 준비, 규칙, 영상 형식, 채점, 제출</td></tr>
+      <tr><td><code>dataset/korean60/</code></td><td>평가 60편의 사진과 음성(<code>korean60-inputs.zip</code>), 편 목록(<code>cases.json</code>), 실제 녹화의 입 벌림 기준(<code>reference_mouth.npz</code>)</td></tr>
+      <tr><td><code>evaluation/</code></td><td>채점(<code>score_submission.py</code>), 리더보드 집계(<code>build_leaderboard.py</code>), 입력 풀기·심판 받기 스크립트</td></tr>
+      <tr><td><code>leaderboard/</code></td><td>모델마다 편별 점수(<code>entries/</code>)와 집계 결과(<code>leaderboard.json</code>). 이 페이지의 표가 여기서 나옵니다</td></tr>
+      <tr><td><code>konet/</code></td><td>감독 모델 KoNet의 구조와 학습 코드</td></tr>
+      <tr><td><code>motiondit/</code></td><td>KoNet 손실을 넣은 MotionDiT 학습 코드, 영상 생성 코드(기준 모델 공식 Ditto도 같은 코드에 공식 가중치로 실행)</td></tr>
+      <tr><td><code>reproducibility-20261029/</code></td><td>10월 제출본(판별 모델 연구)의 재현 자료</td></tr>
+    </tbody>
+  </table></div>
+  <pre>python evaluation/unpack_inputs.py                                   # 평가 입력 60편 풀기
+python evaluation/download_judge.py                                  # 심판 SyncNet 받기
+python evaluation/score_submission.py 영상폴더 --name "이름"           # 채점 → result.json
+python evaluation/build_leaderboard.py                               # 리더보드 집계</pre>
+  <div class="links" style="margin-top:26px"><a href="https://github.com/p030610/konet">github.com/p030610/konet ↗</a></div>
+</section>
+
+<section id="evaluation">
+  <p class="kicker">Evaluation Setup</p>
+  <h2>평가 방법</h2>
+  <p class="sub">밀어 맞추지 않고, 구간마다 따져 봅니다</p>
+  <div class="two">
+    <div class="card"><span class="n">PRIMARY</span><h3>어긋남 0에서 읽은 LSE-C, LSE-D</h3>
+      <p>심판은 공개된 고전 SyncNet입니다. 입 주변 5프레임과 같은 구간의 소리를 각각 벡터로 바꿔 거리를 잽니다. 흔히 쓰는 LSE 점수는 소리를 앞뒤로 15프레임까지 밀어 보고 가장 잘 맞는 자리의 값을 씁니다. 그러면 입이 일정하게 늦는 영상도 높은 점수를 받습니다. 이 챌린지는 소리를 밀지 않은 자리의 값만 씁니다.</p>
+      <div class="formula">LSE-D@0 = 제때 소리와의 평균 거리 ↓<br>LSE-C@0 = 31개 자리 거리의 중앙값 − 제때 거리 ↑</div></div>
+    <div class="card"><span class="n">FIXED OFFSET</span><h3>고정 시간차 지표</h3>
+      <p>10월 제출본에서 감독 모델을 평가하려고 정의한 지표를, 심판을 고정하고 생성 영상에 적용했습니다. 5프레임 창마다 제때 소리의 거리 d₀와 소리를 ±t만큼 민 거리 d₋, d₊를 비교하고, 창 → 편 → 화자 순으로 평균합니다. 한국어는 창이 14,700개입니다.</p>
+      <div class="formula">양쪽 다 이김 = (d₀ &lt; d₋ − ε) AND (d₀ &lt; d₊ − ε), 동점은 실패<br>점수 차이 = min(d₋, d₊) − d₀<br>랜덤 오프셋 승률 = ±40~320ms 12개 후보의 평균, 동점 0.5</div></div>
+  </div>
+  <div class="gap"></div>
+  <div class="two">
+    <div class="card"><span class="n">DIRECT</span><h3>입 모양 직접 측정</h3>
+      <p>심판 모델과 무관한 확인입니다. 얼굴 특징점에서 입 벌림 곡선을 뽑아 실제 녹화와 비교합니다. 실제 입 벌림 따라가기(상관), 다물어야 할 때 다문 비율(ㅁ, ㅂ, ㅍ처럼 입이 닫히는 순간), 움직임 폭(실제 = 1.00) 세 가지입니다.</p></div>
+    <div class="card"><span class="n">CONDITIONS</span><h3>비교 조건</h3>
+      <p>모든 모델이 편마다 같은 사진 한 장과 같은 음성만 받습니다. 영상을 받는 모델에는 그 사진을 정지 영상으로 넣었습니다. 우리 모델과 공식 Ditto는 머리와 입술 밖의 표정을 사진 그대로 두고 입술만 음성으로 움직입니다. 참가자에게도 같은 규칙이 적용됩니다. 95% 구간은 편별 차이를 4,000번 다시 뽑아 구했습니다.</p></div>
+  </div>
+</section>
+
+<section id="leaderboard">
+  <p class="kicker">Leaderboard</p>
+  <h2>리더보드</h2>
+  <p class="sub">한국어 60편, 학습에 없던 화자 5명. AIHub 립리딩 데이터의 개발 화자, 화자당 12편, 편당 10초</p>
+  <div class="pillbar" id="board-switch" role="group" aria-label="지표 묶음">
+    <button type="button" data-group="main" aria-pressed="true">주 지표</button>
+    <button type="button" data-group="offset" aria-pressed="false">고정 시간차</button>
+    <button type="button" data-group="mouth" aria-pressed="false">입 모양 직접 측정</button>
+  </div>
+  <div class="scroll"><table id="board"></table></div>
+  <p class="note" id="board-note"></p>
+  <p class="note">초록 칸은 순위에 드는 모델 가운데 그 열의 가장 좋은 값입니다. 실제 녹화 줄은 참고용이며 순위에 넣지 않습니다. 고전 SyncNet은 또렷하게 움직이는 입을 선호해서 생성 영상이 실제 녹화보다 높게 나올 수 있으므로, 실제 녹화 줄은 상한이 아니라 기준점입니다.</p>
+</section>
+
+<section id="submit">
+  <p class="kicker">Submission</p>
+  <h2>리더보드에 제출하기</h2>
+  <p class="sub">누구나 같은 60편으로 영상을 만들어 제출할 수 있습니다. 영상만 올려 주시면 운영자가 같은 채점 코드로 채점해 표에 올립니다.</p>
+  <div class="cards four">
+    <div class="card"><span class="n">01 · 준비</span><h3>입력과 심판 받기</h3><p>저장소를 받고 <code>python evaluation/unpack_inputs.py</code>로 60편의 사진과 음성을, <code>python evaluation/download_judge.py</code>로 심판 SyncNet을 받습니다.</p></div>
+    <div class="card"><span class="n">02 · 생성</span><h3>영상 60편 만들기</h3><p>편마다 <code>source.png</code>와 <code>audio.wav</code>만으로 <code>&lt;slug&gt;.mp4</code>를 만듭니다. 25fps, 250프레임 이상, 해상도는 자유입니다.</p></div>
+    <div class="card"><span class="n">03 · 제출</span><h3>이슈로 제출</h3><p>영상 60편을 zip으로 묶어 공개 주소에 올리고, 제출 양식에 그 주소와 방법 설명, 학습에 쓴 데이터를 적습니다.</p></div>
+    <div class="card"><span class="n">04 · 채점·반영</span><h3>운영자가 채점</h3><p>운영자가 영상을 받아 채점하고, 결과를 이슈 댓글로 알린 뒤 리더보드에 올립니다. 미리 보려면 <code>evaluation/score_submission.py</code>로 직접 채점해 볼 수도 있습니다.</p></div>
+  </div>
+  <div class="gap"></div>
+  <div class="two">
+    <div class="card"><span class="n">RULES</span><h3>규칙</h3><ol>
+      <li>입력은 그 편의 사진 한 장과 음성뿐입니다. 실제 녹화 영상, 그 영상에서 뽑은 머리 움직임·표정·입 모양은 쓸 수 없습니다.</li>
+      <li>평가 화자 5명(C004, C293, C596, C670, C686)의 영상과 음성은 학습과 모델 선택에 쓸 수 없습니다.</li>
+      <li>공개 사전학습 모델과 외부 데이터는 쓸 수 있고, 제출할 때 이름·버전·출처를 밝힙니다.</li>
+      <li>순위는 LSE-C@0으로 정하고, 나머지 값은 함께 표시합니다.</li>
+    </ol></div>
+    <div class="card"><span class="n">LINKS</span><h3>바로 가기</h3><p>참가 안내 전문과 채점 코드, 평가 데이터는 저장소에 있습니다.</p>
+      <div class="links" style="justify-content:flex-start; margin-top:14px">
+        <a class="go" href="https://github.com/p030610/konet/issues/new?template=submission.yml">제출 양식 열기 ↗</a>
+        <a href="https://github.com/p030610/konet/blob/main/CHALLENGE.md">참가 안내 ↗</a>
+        <a href="https://github.com/p030610/konet/blob/main/leaderboard/leaderboard.json">리더보드 원자료 ↗</a>
+      </div></div>
+  </div>
+</section>
+
+<section id="gallery">
+  <p class="kicker">Results</p>
+  <h2>결과 영상: 모델 비교</h2>
+  <p class="sub">모든 생성 모델에 같은 사진과 같은 음성을 넣었습니다. 영상 아래 숫자는 그 편의 LSE-C@0 / LSE-D@0입니다.</p>
+  <div class="category">
+    <h3>잘 나온 편</h3>
+    <p>실제 녹화도 소리와 잘 맞는 편(실제 녹화의 LSE-C@0 5 이상) 가운데, 화자마다 우리 영상의 LSE-C@0이 가장 높은 편을 하나씩 골랐습니다. 가장 좋은 경우를 보여 주는 묶음입니다.</p>
+    <div class="clips" id="clips-best"></div>
+  </div>
+  <div class="category">
+    <h3>고르게 뽑은 편</h3>
+    <p>골라 뽑지 않은 묶음입니다. 60편을 우리와 LatentSync의 LSE-C 차이 순으로 줄 세워 고른 간격으로 뽑았습니다. 1번째가 우리에게 가장 불리한 편입니다.</p>
+    <div class="clips" id="clips-even"></div>
+    <div class="pillbar left"><button type="button" id="clips-more"></button></div>
+  </div>
+  <div class="category">
+    <h3>영어 (HDTF)</h3>
+    <p>보조 평가 세트입니다. 여기서는 LatentSync가 앞섭니다. 같은 방식으로 18편에서 고른 간격으로 뽑았습니다.</p>
+    <div class="clips" id="clips-hdtf"></div>
+  </div>
+  <p class="note">우리 칸은 학습 시드 1701의 영상입니다. VideoReTalking과 MuseTalk은 입이 1~3프레임 늦게 움직이는 것이 눈으로도 보입니다.</p>
+</section>
+
+<section id="other">
+  <p class="kicker">Beyond Korean</p>
+  <h2>다른 언어에서의 결과</h2>
+  <p class="sub">VoxCeleb2는 한국어와 같은 모습이고, HDTF는 남은 과제입니다</p>
+  <div class="scroll"><table id="other-board"></table></div>
+  <div class="prose" style="margin-top:22px"><ul>
+    <li>LatentSync는 논문에 따르면 VoxCeleb2와 HDTF로 학습했고, 렌더된 화면에 감독 손실을 직접 걸었습니다.</li>
+    <li>실제 녹화에서 뽑은 움직임을 사진 한 장으로 우리 렌더러에 그대로 넣어도 HDTF에서 LSE-C가 7.82로, 녹화(8.86)보다 낮습니다. 움직임이 완벽해도 렌더러를 거치며 점수가 깎이므로, 다음 단계는 렌더된 화면을 직접 감독하는 손실입니다.</li>
+    <li>MuseTalk의 영어 사진 입력 결과는 아직 다 돌리지 못해 표에서 뺐습니다.</li>
+  </ul></div>
+</section>
+
+<section id="limits">
+  <p class="kicker">Limitations</p>
+  <h2>한계와 다음 단계</h2>
+  <p class="sub">아직 말할 수 없는 것</p>
+  <div class="prose"><ul>
+    <li>모든 순위는 자동 심판 기준입니다. 사람이 보고 고르는 평가와 화질 비교는 하지 않았습니다.</li>
+    <li>한국어 평가 화자는 5명입니다. 화자가 늘면 구간이 달라질 수 있습니다.</li>
+    <li>LatentSync와는 LSE-D@0과 40ms 점수 차이에서 차이가 없습니다.</li>
+    <li>HDTF에서는 LatentSync가 앞섭니다. 렌더된 화면을 직접 감독하는 손실을 다음 단계로 준비하고 있습니다. 렌더러를 거슬러 입술 값까지 기울기가 흐르는 것을 측정으로 확인했습니다.</li>
+  </ul>
 </div>
+</section>
 
-    <p class="small muted section-note">선정된 감독 점수 비교 사례 1개 · AIHub 538 C293 개발 validation. 동일 음성에 영상 시작점만 바꾼 16프레임·0.64초 평가 창의 점수입니다.</p>
-    <div class="table-wrap compact-table section-note" role="region" aria-label="C293 감독 점수 역전" tabindex="0"><table><caption>원본 StableSyncNet의 기록된 cosine 점수 · 높을수록 정합으로 판단</caption><thead><tr><th scope="col">입력 조건</th><th scope="col">평가 label</th><th scope="col" class="numeric">점수</th></tr></thead><tbody><tr><th scope="row">동일 녹화의 정합 입력 · 0ms</th><td>1 · 정합</td><td class="numeric">0.2321</td></tr><tr><th scope="row">영상만 640ms 이른 구간 · −640ms</th><td>0 · 비정합</td><td class="numeric">0.6257 · 더 높음</td></tr></tbody></table></div>
-    <details id="failure-evidence"><summary>시간 이동의 방향·점수 측정 구간·원점수 근거</summary><div class="stack">
-      <p><strong>실제 평가 입력</strong> — window ID <code>TS10:C293:J:1:F:03:002:noise=1:48</code>. 공통 음성 시작은 30,720sample / 16kHz = 1.92초입니다. 정합 영상은 48/25 = 1.92초, 이동 영상은 32/25 = 1.28초부터 시작합니다. 따라서 Δ = 영상 시작 − 음성 시작 = −640ms이며, 음성이 영상보다 640ms 앞서는 조건입니다.</p>
-      <p><strong>영상과 점수의 범위</strong> — 모델은 정렬된 lower-half RGB와 mel52열을 사용했고, mel에는 기준점−25ms부터 +662.5ms까지의 파형 문맥이 포함됩니다. </p>
-      
-      <p class="small muted">후보 C032는 음량이 매우 작아(mean −49.5dBFS) 무음의 영향이 섞일 수 있으므로 제외했습니다. C293는 입의 발화 움직임과 음량(mean −21.0dBFS)을 확인했으나 음소별 정답 검증은 별도입니다. 원본 녹화의 label 1은 평가 데이터의 정합 가정이며, 절대 A/V offset의 독립 인증과 구분합니다.</p>
-      
-    </div></details>
-    <div class="note section-note"><strong>기록된 점수의 해석</strong> 원본 녹화 기준점보다 −640ms 입력의 cosine 점수가 높았습니다. 녹화 자체의 A/V offset도 영향을 줄 수 있으므로, 다음 집계에서는 A-fold로 중심을 선택한 뒤 별도 B-fold를 비교합니다.</div>
-  </div></section>
+<section id="references">
+  <p class="kicker">References</p>
+  <h2>참고 문헌</h2>
+  <p class="sub">이 챌린지가 기대고 있는 연구와 공개 구현</p>
+  <div class="prose"><ul>
+    <li>Ditto: Motion-Space Diffusion for Controllable Realtime Talking Head Synthesis. 기준 모델과 MotionDiT의 출처</li>
+    <li>LivePortrait: Efficient Portrait Animation with Stitching and Retargeting Control. 렌더러가 쓰는 움직임 표현</li>
+    <li>Out of Time: Automated Lip Sync in the Wild. 심판으로 쓴 SyncNet</li>
+    <li>LatentSync: Taming Audio-Conditioned Latent Diffusion Models for Lip Sync with SyncNet Supervision</li>
+    <li>VideoReTalking: Audio-based Lip Synchronization for Talking Head Video Editing In the Wild</li>
+    <li>MuseTalk: Real-Time High Quality Lip Synchronization with Latent Space Inpainting</li>
+    <li>AIHub 립리딩(입모양) 음성인식 데이터, HDTF, VoxCeleb2, TA2.0 애니메이션 데이터</li>
+  </ul>
+  <p style="margin-top:18px; color:var(--muted); font-size:.92rem">페이지 구성은 OmniSync 프로젝트 페이지를 참고했습니다.</p></div>
+</section>
 
-  <section class="section talk-section" id="problem" aria-labelledby="problem-title"><div class="container">
-    <div class="section-heading talk-heading"><div><p class="eyebrow">02 / Domain gap &amp; data</p><h2 id="problem-title">한국어 발화에 맞는 정합 판별로.</h2><p>한국어 추가 학습이 음성–입 모양의 시간차 구별에 미치는 영향을 확인합니다.</p></div></div>
-    <div class="two-column">
-      <article class="numbered"><p class="eyebrow">Published evidence</p><h3>공개 감독 모델을 출발점으로</h3><p>StableSyncNet은 영상과 음성을 각각 인코딩해 유사도 점수를 계산합니다. 공개 원본 모델을 기준으로 한국어 적응 후의 점수 판별 능력을 같은 입력에서 비교합니다.</p><p><a href="https://github.com/Rudrabha/Wav2Lip#training-on-datasets-other-than-lrs2" target="_blank" rel="noopener noreferrer">Wav2Lip 학습 안내 ↗</a> · <a href="https://arxiv.org/html/2412.09262v1#S3.SS3" target="_blank" rel="noopener noreferrer">LatentSync의 SyncNet 학습 ↗</a></p></article>
-      <article class="numbered"><p class="eyebrow">Our research question</p><h3>한국어 정합 판별을 개선할 수 있을까?</h3><p>AIHub의 한국어 음성과 입 모양을 이용해 Full fine-tuning과 LoRA 적응을 비교합니다. 원본 중심을 고정하고 분리된 평가 창에서 시간차 입력에 대한 점수를 확인합니다.</p><p>랜덤 오프셋 승률과 고정 오프셋 비교를 함께 제시하며, 제한된 화자 표본에서의 결과를 일반적인 성능 우위와 구분합니다.</p></article>
-    </div>
-    <div class="section-note" id="dataset-strategy">
-      <h3>한국어 학습·평가 데이터와 별도 시연 자료</h3>
-      <p>이번 학습·평가는 AIHub 한국어 발화 데이터로 진행했습니다. Hugging Face 애니메이션 자료는 생성 모델 시연과 추후 연구용 공개 예시입니다.</p>
-      <div class="two-column section-note">
-        <article class="numbered" id="dataset-animation"><p class="eyebrow">Visual domain / Animation</p><h3>Hugging Face · 캐릭터 영상</h3><span class="badge">시연·추후 연구용 예시</span><p><a href="https://huggingface.co/datasets/neosapience/TA2.0_animation_dataset" target="_blank" rel="noopener noreferrer">TA2.0 Animation Dataset ↗</a>은 별도 생성 모델의 시연 자료와 추후 연구용 공개 예시로 제공합니다.</p><p>애니메이션 데이터로 KoNet을 학습하거나 평가한 결과는 이번 연구에 포함되지 않습니다.</p></article>
-        <article class="numbered" id="dataset-korean"><p class="eyebrow">Language domain / Korean</p><h3>AIHub · 한국어 발화</h3><span class="badge">한국어 감독 적응 · 활용 중</span><p><a href="https://www.aihub.or.kr/aihubdata/data/view.do?aihubDataSe=&amp;currMenu=115&amp;dataSetSn=538&amp;topMenu=100" target="_blank" rel="noopener noreferrer">AIHub 538 립리딩 데이터 ↗</a>의 실제 한국어 음성·입 모양을 활용합니다. 현재 KoNet의 40,000쌍 학습을 바탕으로 추가 한국어 적응·평가에 활용할 계획입니다.</p><p>한국어 발화의 개폐·시작·종료 타이밍과 작은 시간차를 구별하는 감독 신호를 학습합니다. 이 실사 한국어 데이터는 애니메이션 시각 적응을 보완하는 언어 데이터 축입니다.</p></article>
-      </div>
-      <p class="note section-note"><strong>이번 실험의 데이터 범위:</strong> 한국어 판별 모델의 학습·평가에는 AIHub를 사용했습니다. 애니메이션 영상은 별도 시연·추후 연구용 예시입니다.</p>
-    </div>
-<div class="section-note" id="evaluation-dataset"><h3>Evaluation dataset · 실제 점수 수준 평가 데이터</h3><p class="section-note">완료된 held-out 실행에서 공통지원 B-window의 실제 cosine 점수를 비식별화해 제공합니다. 96개 창 × 3개 모델 = 288행이며, 각 행은 중심 점수와 6개 거리의 음·양 점수를 담습니다. 기록·화자 그룹을 보존하여 본 리더보드의 집계 규칙을 재계산할 수 있습니다.</p><div class="two-column section-note"><article class="numbered"><p class="eyebrow">Download &amp; evaluate</p><h3>점수 데이터와 재계산 코드</h3><p><a href="reproducibility-20261029/datasets/heldout_scores.csv">실제 held-out score dataset CSV ↓</a><br><a href="reproducibility-20261029/datasets/heldout_scores_datacard.md">데이터 구성·집계 단위·접근 안내 ↗</a><br><a href="reproducibility-20261029/datasets/recompute_heldout_scores.py">CPU 지표 재계산 코드 ↗</a></p></article><article class="numbered"><p class="eyebrow">Two evaluation levels</p><h3>집계 재현과 모델 추론 재평가</h3><p>공개 점수 데이터로 strict both-win과 margin의 집계를 재현합니다. 새 모델의 점수를 얻는 AV 추론 재평가는 AIHub 원본을 공식 경로로 확보하고 baseline·평가 코드와 모델 가중치를 준비하여 수행합니다.</p><p class="small muted">점수 데이터는 실제 평가의 중간 산출물입니다. 영상·음성 입력 및 합성 코드 검증 fixture와 구분됩니다.</p></article></div></div>
-<div class="note section-note" id="public-animation-eval"><p class="eyebrow">Public demonstration samples / 별도 공개 예시</p><h3>공개 애니메이션 예시 영상 4개</h3><p class="section-note">TA2.0 Animation Dataset의 한국어 발화 영상 4개를 시연·추후 연구용 공개 예시로 제공합니다. 원본 MP4, manifest, 출처와 Apache 2.0 라이선스를 함께 담았습니다. 이번 KoNet 학습·평가에는 사용하지 않았으며, 한국어 44기록 결과의 입력 데이터도 아닙니다.</p><p class="section-note"><a href="reproducibility-20261029/public_animation_eval/public_animation_eval.zip">영상 4개·manifest·라이선스 ZIP ↓</a> · <a href="reproducibility-20261029/public_animation_eval/README.md">데이터 카드 ↗</a> · <a href="reproducibility-20261029/public_animation_eval/manifest.json">Manifest JSON ↗</a> · <a href="https://huggingface.co/datasets/neosapience/TA2.0_animation_dataset">공식 원본 ↗</a></p></div>
-    <p class="note warning section-note"><strong>연구 가설과 성과를 구분합니다.</strong> 도메인 적응의 효과는 실사·애니메이션과 언어별 평가로 확인할 대상입니다. 공개 자료의 한국어 명시 부재와 한국어 학습 데이터의 완전한 부재도 구분합니다.</p>
-  </div></section>
+</main></div>
+<footer>KoNet · 박성재 · 202020814 · Speech Recognition Challenge 2026 · 2026년 12월 8일 기준</footer>
 
-  <section class="section talk-section" id="baseline" aria-labelledby="baseline-title"><div class="container"><div class="section-heading talk-heading"><div><p class="eyebrow">03 / Compared models</p><h2 id="baseline-title">같은 입력에서 세 모델을 비교합니다.</h2><p>Original StableSyncNet · KoNet Full · KoNet LoRA</p></div></div><div class="claim-strip"><div><strong>Original StableSyncNet</strong><p>한국어 추가 학습 전 원본 checkpoint.</p></div><div><strong>KoNet Full · epoch 9</strong><p>한국어 전체 파인튜닝 checkpoint.</p></div><div><strong>KoNet LoRA · epoch 5</strong><p>rank 8 · alpha 16 attention adapter.</p></div></div><p class="small muted section-note">동일한 원본 A-fold 중심과 B-window에서 랜덤 오프셋 점수 승률 및 고정 오프셋 비교를 수행합니다.</p></div></section>
-
-  <section class="section talk-section" id="evaluation" aria-labelledby="evaluation-title"><div class="container">
-    <div class="section-heading talk-heading"><div><p class="eyebrow">04 / What the metrics mean</p><h2 id="evaluation-title">랜덤 오프셋과 고정 오프셋을 나누어 봅니다.</h2><p>↑ 높을수록 좋음 · ↓ 낮을수록 좋음</p></div></div>
-    <div class="metric-grid"><article class="metric-item"><p class="eyebrow">Random offset</p><h3>정합 점수 승률 ↑</h3><p>고정 중심과 시간 이동 후보 하나의 점수를 비교합니다. 동점은 0.5승이며, 12개 후보의 균등 기대값과 동일 seed의 고정 추출을 함께 보고합니다.</p><p class="formula mono">rank win = mean(win(s₀, sδ))</p></article><article class="metric-item"><p class="eyebrow">Fixed offset</p><h3>Strict both-win ↑</h3><p>지정 거리의 음·양 방향 점수를 중심이 모두 이겨야 성공입니다. 동점은 실패로 처리합니다.</p><p class="formula mono">(s₀ &gt; s₋ + ε) AND (s₀ &gt; s₊ + ε)</p></article><article class="metric-item"><p class="eyebrow">Score margin</p><h3>점수 차이 ↑</h3><p>랜덤 비교는 중심−후보의 평균, 고정 비교는 중심−max(음·양 후보)의 평균을 봅니다. 승률과 점수 차이를 함께 해석합니다.</p><p class="formula mono">ε = 1e−6</p></article></div>
-    <details class="section-note"><summary>집계와 해석</summary><div class="stack"><p class="small muted">window → 녹화 → 화자 순서로 평균하며 화자는 동일가중합니다. 이 지표는 점수 순서의 비교입니다. 실제 동기화 정답과 생성 품질은 독립적인 검증 대상입니다.</p></div></details>
-
-<div class="section-note" id="heldout-protocol"><h3>Held-out 평가 · strict both-win</h3><div class="two-column section-note"><article class="metric-item"><p class="eyebrow">Frozen center / matched inputs</p><h3>A-fold 선택 → B-fold 평가</h3><p>원본 A-fold 평균 cosine 점수로 선택한 중심을 고정하고 모든 모델에 같은 B-window를 사용합니다. 원본과 두 적응 모델 모두 같은 1280×720 정규화 입력 정책을 적용했습니다.</p><p>48개 held-out 기록 중 44개가 valid 중심이며 4개 boundary 기록은 제외했습니다. 4명 화자·96개 B-window가 보존된 전체 후보에서 공통지원됩니다.</p></article><article class="metric-item"><p class="eyebrow">Strict paired score comparison</p><h3>양쪽 시간차를 모두 이겨야 성공</h3><p class="formula mono">win = (s₀ &gt; s₋ + 1e−6) AND (s₀ &gt; s₊ + 1e−6)<br>margin = s₀ − max(s₋, s₊)</p><p>동점은 실패입니다. 유효한 3점 triplet을 창 → 기록 → 화자 순서로 평균하여 화자를 동일가중 집계합니다. </p></article></div></div>  </div></section>
-
-  <section class="section talk-section" id="architecture" aria-labelledby="architecture-title"><div class="container">
-    <div class="section-heading talk-heading"><div><p class="eyebrow">05 / StableSyncNet architecture</p><h2 id="architecture-title">입과 소리에서, 하나의 동기화 점수로.</h2><p>두 encoder가 각각 특징을 만들고, 마지막에 얼마나 닮았는지 비교합니다.</p></div></div>
-    <figure class="wide-figure sync-figure" aria-labelledby="sync-figure-title">
-      <div class="figure-top"><strong id="sync-figure-title">StableSyncNet → KoNet</strong><span class="small muted">입력 2개 · encoder 2개 · 동기화 점수 1개</span></div>
-      <div class="sync-legend"><span><i class="visual-key" aria-hidden="true"></i> 영상 경로</span><span><i class="audio-key" aria-hidden="true"></i> 음성 경로</span><span class="badge">원본 가중치 고정 + LoRA 학습</span></div>
-      <div class="sync-diagram">
-        <div class="sync-lane visual-lane" aria-label="영상 입력에서 영상 벡터까지">
-          <div class="sync-input"><span class="eyebrow">01 · Video input</span><h3>입 모양 16프레임</h3><svg class="frame-stack" viewBox="0 0 200 74" aria-hidden="true"><g fill="var(--panel)" stroke="currentColor"><rect x="3" y="12" width="72" height="58" rx="8"></rect><rect x="54" y="7" width="72" height="58" rx="8"></rect><rect x="105" y="2" width="72" height="58" rx="8"></rect></g><g fill="none" stroke="currentColor" stroke-width="2"><path d="M17 47q22 9 44 0M68 40q22-15 44 0q-22 16-44 0M119 34q22-26 44 0q-22 27-44 0"></path></g><text x="183" y="62" fill="currentColor" font-size="18">…</text></svg><p>25fps의 하관 RGB<br>같은 시간의 16장을 쌓기</p><code>48 × 128 × 256</code><span class="small muted">48 = 16 frames × 3 RGB</span></div>
-          <span class="flow-arrow" aria-hidden="true">→</span>
-          <div class="sync-encoder"><span class="eyebrow">02 · Visual encoder</span><h3>입 움직임을 특징으로</h3><div class="encoder-stages"><span>2D ResNet<br>특징 추출</span><span>Downsample<br>공간 축소</span><span class="attention-stage">Self-attention<br>특징 관계</span></div><span class="lora-tag">KoNet: attention의 Q / K / V / out에 LoRA</span></div>
-          <span class="flow-arrow" aria-hidden="true">→</span>
-          <div class="sync-vector"><span class="eyebrow">03 · Embedding</span><strong>v</strong><div class="vector-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>2048차원<br>L2 정규화</p></div>
-        </div>
-        <div class="sync-lane audio-lane" aria-label="음성 입력에서 음성 벡터까지">
-          <div class="sync-input"><span class="eyebrow">01 · Audio input</span><h3>같은 구간의 음성</h3><svg class="mel-drawing" viewBox="0 0 200 74" aria-hidden="true"><defs><pattern id="mel-cells" width="19" height="12" patternUnits="userSpaceOnUse"><rect width="15" height="8" rx="2" fill="currentColor" opacity=".3"></rect></pattern></defs><rect x="2" y="2" width="196" height="68" fill="url(#mel-cells)"></rect><g fill="currentColor"><path d="M23 6h15v54H23zM80 18h15v42H80zM137 6h15v30h-15z" opacity=".5"></path><path d="M42 30h15v18H42zM99 6h15v42H99zM156 42h15v18h-15z" opacity=".8"></path></g></svg><p>16kHz → mel spectrogram<br>음성을 시간·주파수 지도로</p><code>1 × 80 × 52</code><span class="small muted">채널 × mel bins × time steps</span></div>
-          <span class="flow-arrow" aria-hidden="true">→</span>
-          <div class="sync-encoder"><span class="eyebrow">02 · Audio encoder</span><h3>소리를 특징으로</h3><div class="encoder-stages"><span>2D ResNet<br>특징 추출</span><span>Downsample<br>지도 축소</span><span class="attention-stage">Self-attention<br>특징 관계</span></div><span class="lora-tag">KoNet: attention의 Q / K / V / out에 LoRA</span></div>
-          <span class="flow-arrow" aria-hidden="true">→</span>
-          <div class="sync-vector"><span class="eyebrow">03 · Embedding</span><strong>a</strong><div class="vector-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>2048차원<br>L2 정규화</p></div>
-        </div>
-        <div class="sync-score"><span class="merge-arrow" aria-hidden="true">↘<br>↗</span><span class="eyebrow">04 · Compare</span><h3>두 벡터 비교</h3><p class="score-equation">s = v · a</p><strong>Cosine similarity</strong><p>같은 발화·시간 구간인지 점수로 판단합니다.</p><div class="score-targets"><span>정합 쌍 <b>y = 1</b></span><span>시간차 쌍 <b>y = 0</b></span></div><p class="small muted">학습: cosine-BCE<br>평가: 랜덤 승률 · 고정 시간차</p></div>
-      </div>
-      <figcaption class="figure-caption">읽는 순서: 입력 → 각자의 encoder → 2048-D 벡터 → cosine 점수. 두 경로는 독립적으로 특징을 만들고 마지막에 비교합니다. 프레임·mel·벡터 그림은 구조 설명용 도식입니다.</figcaption>
-    </figure>
-    <details class="architecture-details"><summary>논문 근거와 실제 layer 구성 보기</summary><div class="stack"><p>LatentSync 논문 §3.3의 SD 계열 encoder 설계와 실제 사용 중인 attention 설정을 기준으로 다시 그렸습니다. 논문은 attention 제거 실험도 다루지만, 여기서는 LoRA가 연결된 attention 포함 checkpoint의 구성을 표시합니다.</p><p class="small mono">Visual channels: 64 → 128 → 256 → 256 → 512* → 1024* → 2048 → 2048<br>Audio channels: 32 → 64 → 128 → 256* → 512* → 1024 → 2048<br>* self-attention 포함 stage · 각 stage에 residual/downsampling 구성</p><p>KoNet은 이 두 encoder의 attention projection 16곳에 rank-8 LoRA를 추가합니다. 원본 401,306,080개는 고정하고 147,456개 adapter 파라미터를 학습합니다. 2D encoder의 입력에서 16프레임은 RGB 채널 축으로 쌓이며, 3D convolution과는 구분됩니다.</p><p><a href="https://arxiv.org/html/2412.09262v1#S3.SS3" target="_blank" rel="noopener noreferrer">논문 §3.3 ↗</a> · <a href="https://github.com/bytedance/LatentSync/blob/main/configs/syncnet/syncnet_16_pixel_attn.yaml" target="_blank" rel="noopener noreferrer">실제 attention 설정 ↗</a> · <a href="https://github.com/bytedance/LatentSync/blob/main/latentsync/models/stable_syncnet.py" target="_blank" rel="noopener noreferrer">두 encoder·L2 정규화 코드 ↗</a></p></div></details>
-    <p class="note section-note"><strong>한국어 정합 판별 모델</strong> 위 두 인코더는 영상과 음성의 특징을 비교해 동기화 점수를 계산합니다. 이번 연구에서는 한국어 적응이 이 점수의 판별 능력에 미치는 영향을 평가합니다.</p>
-  </div></section>
-
-  <section class="section talk-section" id="method" aria-labelledby="method-title"><div class="container">
-    <div class="section-heading talk-heading"><div><p class="eyebrow">06 / Adaptation roadmap</p><h2 id="method-title">데이터로 도메인 차이를 줄입니다.</h2><p>한국어 paired input으로 적응한 뒤, 같은 held-out 입력에서 세 모델을 비교합니다.</p></div></div>
-    <div class="method-steps"><article class="method-step"><span class="step-index mono">01 / DATA</span><h3>한국어 paired input</h3><p>AIHub 538 기반 고정 40,000쌍을 사용합니다. 같은 구간의 정합 쌍과 시간차 비정합 쌍을 균형 구성하고, 별도 validation으로 성능을 확인합니다.</p></article><article class="method-step"><span class="step-index mono">02 / ADAPT</span><h3>두 encoder의 LoRA</h3><p>기존 401,306,080개 파라미터는 고정합니다. 양쪽 self-attention의 16개 Q/K/V/output projection에 rank 8·alpha 16 어댑터를 넣어 147,456개만 학습합니다.</p></article><article class="method-step"><span class="step-index mono">03 / COMPARE</span><h3>동일 입력, 고정 가중치</h3><p>원본과 학습 checkpoint를 같은 held-out 입력에서 비교합니다. 원본 A-fold에서 중심을 고정하고 별도 B-fold에서 랜덤 오프셋 승률과 고정 시간차를 확인합니다.</p></article></div>
-    <div class="facts"><span class="fact">LoRA · r8 / α16</span><span class="fact">Trainable · 147,456</span><span class="fact">원본 파라미터 대비 · 0.0367%</span><span class="fact">Effective batch · 128</span><span class="fact">40,000 pairs / epoch</span></div>
-    
-    
-    <p class="note section-note"><strong>다음 검증 목표:</strong> 한국어 평가 화자와 창을 확대하고, 원본 시간 오프셋과 독립적인 정합 정답을 확인해 판별 성능을 검증합니다.</p>
-    <details class="section-note"><summary>발표 후 질문용: 실험 범위와 다음 검증</summary><div class="stack"><p class="small muted">학습 초기 10epoch LR 1e-4, 이후 LR 2e-5. 원본 base를 고정하고 attention 어댑터만 학습한 LoRA 실험입니다. 이전 full fine-tuning 실험과 설정·학습 이력이 달라 단일 요인 ablation으로 해석할 수 없습니다.</p><p class="small muted">검증 화자 4명은 작은 평가 집합입니다. 정밀 offset·화자별 변동과 독립적인 실제 timing 정답을 확대 검증할 계획입니다.</p></div></details>
-  </div></section>
-
-  <section class="section" id="leaderboard" aria-labelledby="leaderboard-title"><div class="container">
-<div class="section-heading"><p class="eyebrow">07 / Completed held-out comparison</p><h2 id="leaderboard-title">Korean Sync Leaderboard</h2><p>Original · Full fine-tuning · LoRA / 한국어 공통지원 코호트</p></div>
-<div class="board-top"><div class="segmented" role="group" aria-label="평가 시간차"><button type="button" aria-pressed="false" data-distance="40">±40ms</button><button type="button" aria-pressed="true" data-distance="120">±120ms</button><button type="button" aria-pressed="false" data-distance="160">±160ms</button><button type="button" aria-pressed="false" data-distance="240">±240ms</button><button type="button" aria-pressed="false" data-distance="320">±320ms</button></div><label class="select-wrap" for="model-filter">표시<select id="model-filter"><option value="all">전체 모델</option><option value="ours">KoNet</option><option value="baseline">공개 기준 모델</option></select></label></div>
-<div class="table-wrap" role="region" aria-label="held-out 동기화 점수 비교, 좁은 화면에서 가로 스크롤" tabindex="0"><table id="results-table"><caption id="board-caption">44 records / 4 speakers / 96 B-windows · 120ms strict both-win</caption><thead><tr><th scope="col">관측 순서</th><th scope="col">모델</th><th scope="col" class="numeric" id="primary-column">Both-win120 ↑</th><th scope="col" class="numeric">Δ vs. Original</th><th scope="col" class="numeric">Min margin ↑</th></tr></thead><tbody id="leaderboard-rows"><tr class="our-row"><td>1</td><th scope="row">KoNet LoRA r8 a16 epoch 5</th><td class="numeric">25.93%</td><td class="numeric">4.56 pp</td><td class="numeric">-0.0868</td></tr><tr class="our-row"><td>2</td><th scope="row">KoNet Full epoch 9</th><td class="numeric">22.52%</td><td class="numeric">1.15 pp</td><td class="numeric">-0.1132</td></tr><tr><td>3</td><th scope="row">Original StableSyncNet</th><td class="numeric">21.37%</td><td class="numeric">—</td><td class="numeric">-0.0809</td></tr></tbody></table></div>
-<div class="board-note"><p id="board-status" role="status" aria-live="polite">완료된 paired common-support 비교 · 3개 모델</p><button type="button" class="action" id="download-results">현재 표 CSV ↓</button><button type="button" class="action" id="download-metrics">전체 지표 JSON ↓</button></div>
-<p class="small muted">좁은 화면에서 표를 좌우로 스크롤할 수 있습니다. pp는 퍼센트포인트입니다. min margin은 중심 − max(음·양 시간차 점수)의 평균입니다.</p>
-<div class="note section-note" id="claim-status"><strong>고정 시간차에 따라 관측 순서가 달라집니다.</strong><p>120ms에서는 LoRA 25.93%, Full 22.52%, Original 21.37%입니다. 거리 전반의 일관된 우위와 독립적인 실제 동기화 정확도는 추가 검증 대상입니다.</p></div>
-<details class="section-note" open=""><summary>고정 시간차 5개 비교</summary><div class="table-wrap compact-table" role="region" aria-label="고정 시간차 strict both-win 표" tabindex="0"><table><caption>동일 44기록·4화자·96창 · strict both-win (%) ↑</caption><thead><tr><th scope="col">거리</th><th scope="col" class="numeric">Original</th><th scope="col" class="numeric">Full ep9</th><th scope="col" class="numeric">LoRA ep5</th></tr></thead><tbody><tr><th scope="row">40ms</th><td class="numeric">19.10%</td><td class="numeric">12.90%</td><td class="numeric">16.79%</td></tr><tr><th scope="row">120ms</th><td class="numeric">21.37%</td><td class="numeric">22.52%</td><td class="numeric">25.93%</td></tr><tr><th scope="row">160ms</th><td class="numeric">24.21%</td><td class="numeric">23.92%</td><td class="numeric">25.83%</td></tr><tr><th scope="row">240ms</th><td class="numeric">26.24%</td><td class="numeric">27.72%</td><td class="numeric">26.10%</td></tr><tr><th scope="row">320ms</th><td class="numeric">32.38%</td><td class="numeric">23.16%</td><td class="numeric">26.72%</td></tr></tbody></table></div></details>
-<details class="section-note" open="" id="directional-results"><summary>보조 지표 · 방향별 승리 평균</summary><div class="stack"><p class="small muted">같은 held-out 44기록·4화자·96창에서 음·양 방향의 승리를 각각 평균합니다. 동점(1e−6 이내)은 0.5승입니다. 양쪽을 동시에 이겨야 하는 strict both-win과 다른 지표입니다.</p><div class="table-wrap" role="region" aria-label="held-out 방향별 승리 평균, 좁은 화면에서 가로 스크롤" tabindex="0"><table><caption>Directional win ↑ · ½ × [win(−d) + win(+d)] · 동일 원본 A-fold 중심</caption><thead><tr><th scope="col">거리</th><th scope="col" class="numeric">Original</th><th scope="col" class="numeric">Full ep9</th><th scope="col" class="numeric">LoRA ep5</th><th scope="col" class="numeric">LoRA − Original</th></tr></thead><tbody><tr><th scope="row">40ms</th><td class="numeric">48.28%</td><td class="numeric">45.61%</td><td class="numeric">48.75%</td><td class="numeric">+0.46 pp</td></tr><tr><th scope="row">120ms</th><td class="numeric">45.21%</td><td class="numeric">47.23%</td><td class="numeric">50.88%</td><td class="numeric">+5.67 pp</td></tr><tr><th scope="row">160ms</th><td class="numeric">43.23%</td><td class="numeric">46.28%</td><td class="numeric">50.18%</td><td class="numeric">+6.95 pp</td></tr><tr><th scope="row">240ms</th><td class="numeric">44.61%</td><td class="numeric">43.54%</td><td class="numeric">45.24%</td><td class="numeric">+0.63 pp</td></tr><tr><th scope="row">320ms</th><td class="numeric">44.41%</td><td class="numeric">38.34%</td><td class="numeric">40.31%</td><td class="numeric">-4.10 pp</td></tr></tbody></table></div><p class="small muted">모든 거리를 함께 공개한 보조 비교입니다. LoRA는 일부 거리에서 높고 320ms에서는 원본보다 낮았습니다. 차이는 반올림 전 집계값으로 계산했습니다.</p></div></details>
-<div class="section-note" id="random-offset-results"><h3>랜덤 오프셋 · 정합 점수 승률</h3><p class="section-note">같은 B-window에서 원본 A-fold가 선택한 고정 중심 점수를 시간 이동 후보 한 개의 점수와 비교합니다. 후보는 40–320ms 범위의 양방향 12개이며, 점수 차이 1e−6 이내 동점은 0.5승입니다. 창 → 기록 → 화자 순서로 평균합니다.</p><p class="small muted section-note">12개 후보를 같은 확률로 뽑는 경우의 기대값을 전부 계산한 결과와, seed 1701로 창마다 하나씩 뽑은 결과를 함께 제공합니다. 세 모델에 동일한 96개 추출을 적용했습니다. 정합 점수 승률은 두 점수의 순위 비교이며 이진 동기화 정확도와 구분됩니다.</p><div class="table-wrap section-note" role="region" aria-label="세 모델의 랜덤 오프셋 점수 승률 비교" tabindex="0"><table><caption>동일 96창 / 44기록 / 4화자 · 정합 점수 승률 ↑ · 50%는 무작위 순위 선택의 참고 수준</caption><thead><tr><th scope="col">방법</th><th scope="col" class="numeric">12후보 기대값</th><th scope="col" class="numeric">Δ vs. Original</th><th scope="col" class="numeric">고정 추출 · 1701</th><th scope="col" class="numeric">평균 점수 차이 ↑</th></tr></thead><tbody><tr><th scope="row">Original StableSyncNet</th><td class="numeric">45.67%</td><td class="numeric">0.00 pp</td><td class="numeric">49.32%</td><td class="numeric">-0.0016</td></tr><tr><th scope="row">KoNet Full epoch 9</th><td class="numeric">44.59%</td><td class="numeric">-1.08 pp</td><td class="numeric">40.98%</td><td class="numeric">-0.0199</td></tr><tr><th scope="row">KoNet LoRA epoch 5</th><td class="numeric">47.07%</td><td class="numeric">+1.39 pp</td><td class="numeric">47.76%</td><td class="numeric">-0.0062</td></tr></tbody></table></div><p class="note section-note"><strong>결과는 혼합적입니다.</strong> 12후보 기대값에서 LoRA는 47.07%로 원본 45.67%보다 +1.39 pp 높았지만, 평균 점수 차이는 더 낮았습니다. 고정 추출에서는 원본 49.32%, LoRA 47.76%로 순서가 바뀌었습니다. 고정 오프셋 비교 결과와 함께 해석합니다.</p><p class="small muted section-note">한 번의 추출은 seed에 따라 달라질 수 있어 12후보 기대값을 주 비교로 둡니다. 4명 화자에 한정된 조건부 탐색 비교이며 독립적인 동기화 정답이나 통계적 유의성을 입증하는 결과는 아닙니다. <a href="data/random-offset-20261029.json">근거리·원거리·고정 추출 상세 JSON ↗</a></p></div>
-<details class="section-note"><summary>평가 분모·제외 기준·집계 출처</summary><div class="stack"><p>Held-out 화자: C282, C371, C580, C613. 48개 기록에는 104개 B-window가 선언되어 있으며, 유효 중심 44개 기록의 96개 창을 사용했습니다. 여섯 거리 모두 같은 공통지원 코호트입니다.</p><p class="small muted">Boundary 제외: <code>TS101:C371:K:3:M:02:011:A</code>, <code>TS101:C580:K:3:M:02:001:A</code>, <code>TS10:C282:J:1:F:03:003:A</code>, <code>TS10:C282:J:1:F:03:009:A</code>.</p><p class="small muted">출처: 완료된 fresh-v1 reports/combined의 paired_common_support 행. 원본의 별도 전체 진단 276기록·23화자와는 분모가 다릅니다. 내려받는 JSON은 반올림된 표 집계값과 모든 margin을 포함합니다.</p></div></details>
-<p class="small muted section-note"><strong>해석 범위.</strong> 4명 화자의 조건부 점수 비교이며 중심은 원본 모델이 선택했습니다. 독립적인 물리적 동기화 정답, 언어 간 우열과 생성 품질은 후속 검증 대상입니다. 다중 데이터셋 전체 벤치마크(canonical-v2)는 진행 중입니다.</p>
-<script type="application/json" id="heldout-data">{"schema":"konet-course-summary-v1","status":"completed_heldout_score_comparison","source":"completed Korean fresh-v1 reports/combined paired_common_support rows","values":"rounded presentation aggregates, not raw observations","cohort":{"intended_records":48,"valid_records":44,"boundary_excluded_records":4,"speakers":4,"b_windows":96,"speaker_ids":["C282","C371","C580","C613"]},"protocol":{"center":"original A-fold selected, frozen for all models on B-fold","strict_both_win":"center > negative + 1e-6 AND center > positive + 1e-6; ties fail","margin":"center - max(negative, positive)","aggregation":"window to recording to equally weighted speaker","conditional":true,"physical_ground_truth":false},"distance_ms":[40,120,160,240,320],"models":[{"name":"Original StableSyncNet","strict_both_win_pct":[19.1,21.37,24.21,26.24,32.38],"mean_min_margin":[-0.05,-0.0809,-0.0913,-0.1246,-0.1277],"id":"stablesyncnet","family":"baseline"},{"name":"KoNet Full epoch 9","strict_both_win_pct":[12.9,22.52,23.92,27.72,23.16],"mean_min_margin":[-0.0558,-0.1132,-0.1173,-0.1571,-0.2066],"id":"konet-full","family":"ours"},{"name":"KoNet LoRA r8 a16 epoch 5","strict_both_win_pct":[16.79,25.93,25.83,26.1,26.72],"mean_min_margin":[-0.059,-0.0868,-0.099,-0.1535,-0.1515],"id":"konet-lora","family":"ours"}],"canonical_v2_full_benchmark":"incomplete; no result claim","secondary_directional":{"label":"Held-out directional mean; ties within epsilon 1e-6 receive 0.5","distance_ms":[40,120,160,240,320],"models":{"konet_full_epoch9":[0.4561079545454546,0.47234848484848485,0.4627840909090909,0.4353693181818182,0.3834280303030303],"konet_lora_r8a16_epoch5":[0.4874526515151515,0.5088068181818182,0.5018465909090909,0.4523674242424242,0.403125],"original":[0.4828125,0.45213068181818183,0.4323390151515151,0.4460700757575758,0.4440814393939394]}}}</script>
-</div></section>
-
-  <section class="section" id="examples" aria-labelledby="examples-title"><div class="container">
-    <div class="section-heading"><p class="eyebrow">07 / Conceptual examples</p><h2 id="examples-title">시간차가 만드는 대응의 변화</h2><p>오디오를 옮기면, 같은 시각의 영상과 다른 구간이 대응합니다.</p></div>
-    <div class="wide-figure"><div class="figure-top"><span>Alignment playground</span><span class="badge">개념도 · 실제 추론 아님</span></div><div class="figure-body"><svg id="alignment-demo" viewBox="0 0 1000 250" role="img" aria-labelledby="demo-svg-title demo-svg-desc"><title id="demo-svg-title">영상·음성 타임라인 정렬 개념도</title><desc id="demo-svg-desc">위쪽은 입 모양을 표현한 도식 여섯 개, 아래쪽은 오디오 파형입니다. 슬라이더는 아래 파형을 좌우로 이동합니다.</desc><defs><clipPath id="timeline-clip"><rect x="150" y="20" width="810" height="210" rx="8"></rect></clipPath></defs><text x="0" y="79" fill="var(--muted)" font-size="18">Visual</text><text x="0" y="191" fill="var(--muted)" font-size="18">Audio</text><g fill="var(--panel)" stroke="var(--border)"><rect x="160" y="28" width="110" height="85" rx="8"></rect><rect x="295" y="28" width="110" height="85" rx="8"></rect><rect x="430" y="28" width="110" height="85" rx="8"></rect><rect x="565" y="28" width="110" height="85" rx="8"></rect><rect x="700" y="28" width="110" height="85" rx="8"></rect><rect x="835" y="28" width="110" height="85" rx="8"></rect></g><g stroke="var(--visual)" stroke-width="3" fill="none"><path d="M183 71q32 18 64 0M318 68q32-15 64 0q-32 22-64 0M453 70q32-27 64 0q-32 28-64 0M588 68q32-15 64 0q-32 22-64 0M723 71q32 18 64 0M858 71q32 12 64 0"></path></g><path d="M150 176H960" stroke="var(--border)"></path><g clip-path="url(#timeline-clip)"><g id="audio-track" stroke="var(--accent)" stroke-width="3" fill="none"><path d="M150 176h20l5-4 6 9 7-15 7 20 8-10h15l6-8 7 19 7-31 7 38 7-18h15l7-30 7 54 7-43 7 35 7-16h16l7-40 7 70 7-92 7 112 7-78 7 48 7-20h15l7-20 7 35 7-60 7 85 7-54 7 25 7-11h15l7-7 7 17 7-27 7 20 7-3h15l7-10 7 19 7-43 7 63 7-42 7 24 7-11h15l7-28 7 53 7-74 7 95 7-71 7 41 7-16h15l7-24 7 35 7-50 7 63 7-35 7 15 7-4h15l7-7 7 12 7-18 7 23 7-15 7 5h32"></path></g></g><path d="M550 10v220" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 6"></path><text x="550" y="248" fill="var(--muted)" text-anchor="middle" font-size="14">같은 시각 / same timestamp</text></svg>
-    <div class="demo-controls"><div class="range-group"><div class="range-label"><label for="audio-offset">오디오 오프셋</label><output id="offset-output" for="audio-offset" class="mono">0 ms</output></div><input id="audio-offset" type="range" min="-200" max="200" step="40" value="0" aria-describedby="demo-help"><div class="range-ticks"><span>−200 ms · 왼쪽</span><span>0</span><span>+200 ms · 오른쪽</span></div></div><button class="action" type="button" id="reset-offset">정렬 초기화</button></div><p class="demo-status" id="demo-status" role="status">0ms · 두 타임라인이 같은 기준 시각에 놓여 있습니다.</p></div><p class="figure-caption" id="demo-help">시간차를 설명하는 개념도입니다. 위 감독 점수 예시와 함께 정합·시간 이동의 관계를 살펴볼 수 있습니다.</p></div>
-  </div></section>
-
-  <section class="section" id="resources" aria-labelledby="resources-title"><div class="container">
-    <div class="section-heading"><p class="eyebrow">Appendix / Code &amp; references</p><h2 id="resources-title">재현 가능성이 결과의 일부입니다.</h2><p>원저자의 구현, 데이터 출처, 그리고 프로젝트 코드.</p></div>
-    <div class="resources"><a class="resource" href="https://github.com/p030610/konet" target="_blank" rel="noopener noreferrer"><span class="eyebrow">Project repository</span><strong>KoNet GitHub ↗</strong><p>KoNet baseline adapter, 평가 코드, 데이터 접근 안내와 결과 보고서.</p></a><a class="resource" href="https://github.com/bytedance/LatentSync" target="_blank" rel="noopener noreferrer"><span class="eyebrow">Baseline implementation</span><strong>LatentSync / StableSyncNet ↗</strong><p>KoNet이 출발하는 사전 학습 모델과 원본 구현.</p></a><a class="resource" href="https://www.aihub.or.kr/aihubdata/data/view.do?aihubDataSe=&amp;currMenu=115&amp;dataSetSn=538&amp;topMenu=100" target="_blank" rel="noopener noreferrer"><span class="eyebrow">Korean language data</span><strong>AIHub Dataset 538 ↗</strong><p>한국어 음성·입 모양의 학습과 평가 데이터. 공식 이용 조건을 확인하고 신청·승인을 거쳐 확보합니다.</p></a><a class="resource" href="https://huggingface.co/datasets/neosapience/TA2.0_animation_dataset" target="_blank" rel="noopener noreferrer"><span class="eyebrow">Animation domain data</span><strong>TA2.0 Animation Dataset ↗</strong><p>별도 생성 모델의 시연·추후 연구용 공개 예시. 이번 KoNet 학습·평가에는 사용하지 않았습니다.</p></a></div>
-    <p class="small muted section-note"><a href="data/heldout-summary-20261029.json" target="_blank" rel="noopener noreferrer">Held-out 집계 JSON ↗</a> · <a href="reproducibility-20261029/konet-reproducibility-20261029.zip">Baseline·평가 코드·집계 보고서 ZIP ↓</a> · <a href="reproducibility-20261029/README.md">데이터 접근·재현 안내 ↗</a></p>
-    <p class="small muted section-note"><strong>재현 자료:</strong> <a href="https://github.com/p030610/konet/blob/main/reproducibility-20261029/scripts/eval_korean_offsets.py">Baseline·평가 CLI</a> · <a href="https://github.com/p030610/konet/tree/main/reproducibility-20261029/src/ko_offset_eval">평가 구현</a> · <a href="https://github.com/p030610/konet/blob/main/reproducibility-20261029/README.md">데이터 확보·실행 안내</a>. 실제 held-out score-level 평가 데이터와 CPU 재계산 코드를 함께 제공합니다. AV 추론 입력은 AIHub 공식 경로로 별도 확보합니다.</p><div class="reading stack" style="margin-top:var(--s12)"><h3>References</h3><ol class="reference-list"><li><a href="https://arxiv.org/abs/2412.09262" target="_blank" rel="noopener noreferrer">LatentSync: Audio Conditioned Latent Diffusion Models for Lip Sync</a> — 감독 모델의 기반 연구.</li><li><a href="https://github.com/Rudrabha/Wav2Lip" target="_blank" rel="noopener noreferrer">A Lip Sync Expert Is All You Need for Speech to Lip Generation In the Wild</a> — 추가 supervisor 비교 후보.</li><li><a href="https://github.com/joonson/syncnet_python" target="_blank" rel="noopener noreferrer">Out of Time: Automated Lip Sync in the Wild</a> — 원본 SyncNet 계열 기준 구현.</li></ol><p class="small muted">디자인 레퍼런스: <a href="https://ziqiaopeng.github.io/OmniSync/" target="_blank" rel="noopener noreferrer">OmniSync project page</a>. 발표 구성 레퍼런스: <a href="https://lsh-ajou.github.io/Speech-Recognition-Challenge-2026/submission/Team_sample_202624123.html#/method" target="_blank" rel="noopener noreferrer">Speech Recognition Challenge 2026 sample</a>.</p></div>
-  </div></section>
-</main>
-<footer class="footer"><div class="container footer-inner"><div><a class="wordmark" href="#top">Ko<span>Net</span></a><p>한국어 음성–입 모양 정합 판별 성능 개선 연구.</p></div><p>박성재 · 202020814 · 소프트웨어학과<br>Speech recognition course project · 2026</p></div></footer>
-
-
-</body></html>
+<script>
+const DATA = {"boards": {"korean": {"ours": {"text": "KoNet 손실로 학습한 MotionDiT (우리)", "input": "사진 1장 + 음성", "clips": 60, "c0": 6.2788, "d0": 7.0826, "win1": 0.4958, "win2": 0.6928, "win3": 0.7603, "margin1": 0.3108, "margin2": 3.1998, "margin3": 4.6901, "random": 0.8185, "c0_seeds": [6.303, 6.14, 6.393], "d0_seeds": [7.065, 7.186, 6.997], "win2_seeds": [0.692, 0.69, 0.696], "margin2_seeds": [3.143, 3.188, 3.269], "mouth": {"follow": 0.52, "closure": 0.73, "range": 0.86}}, "latentsync": {"text": "LatentSync 1.5", "input": "사진 1장 + 음성", "clips": 60, "c0": 5.5214, "d0": 7.1025, "win1": 0.4898, "win2": 0.6495, "win3": 0.6995, "margin1": 0.3651, "margin2": 2.602, "margin3": 3.6421, "random": 0.7886, "paired_clips": 60, "diff_c0": [0.7574, 0.557, 0.9569, 47, 13], "diff_d0": [-0.0199, -0.2177, 0.1692, 31, 29], "diff_win1": [0.006, -0.0071, 0.018, 34, 26], "diff_win2": [0.0432, 0.0306, 0.0555, 44, 15], "diff_win3": [0.0607, 0.0485, 0.0733, 52, 8], "diff_margin1": [-0.0543, -0.1328, 0.0286, 30, 30], "diff_margin2": [0.5978, 0.4396, 0.7602, 49, 11], "diff_margin3": [1.048, 0.8489, 1.2473, 56, 4], "diff_random": [0.0299, 0.0232, 0.0366, 52, 8], "late": 0.0, "in_time": 1.0, "mouth": {"follow": 0.55, "closure": 0.72, "range": 0.44}}, "ditto": {"text": "Ditto (공식 가중치)", "input": "사진 1장 + 음성", "clips": 60, "c0": 4.255, "d0": 8.382, "win1": 0.4278, "win2": 0.5858, "win3": 0.6386, "margin1": -0.1154, "margin2": 1.7555, "margin3": 2.6848, "random": 0.7425, "paired_clips": 60, "diff_c0": [2.0238, 1.7974, 2.2771, 60, 0], "diff_d0": [-1.2995, -1.567, -1.0475, 6, 54], "diff_win1": [0.068, 0.0515, 0.0846, 50, 10], "diff_win2": [0.107, 0.0905, 0.1249, 59, 1], "diff_win3": [0.1216, 0.1058, 0.1388, 60, 0], "diff_margin1": [0.4262, 0.3025, 0.5496, 46, 14], "diff_margin2": [1.4443, 1.212, 1.6809, 59, 1], "diff_margin3": [2.0052, 1.7542, 2.2749, 60, 0], "diff_random": [0.076, 0.0665, 0.0863, 60, 0], "late": 0.15, "in_time": 0.85, "mouth": {"follow": 0.4, "closure": 0.61, "range": 0.85}}, "videoretalking": {"text": "VideoReTalking", "input": "사진 1장 + 음성", "clips": 60, "c0": 2.6267, "d0": 10.5915, "win1": 0.1357, "win2": 0.2065, "win3": 0.4314, "margin1": -3.4016, "margin2": -3.2482, "margin3": -0.4029, "random": 0.6292, "paired_clips": 60, "diff_c0": [3.6521, 3.4173, 3.8867, 60, 0], "diff_d0": [-3.5089, -3.8181, -3.1944, 0, 60], "diff_win1": [0.3601, 0.3353, 0.386, 60, 0], "diff_win2": [0.4863, 0.4571, 0.5147, 60, 0], "diff_win3": [0.3289, 0.3086, 0.3478, 60, 0], "diff_margin1": [3.7124, 3.4256, 4.0084, 60, 0], "diff_margin2": [6.448, 6.0081, 6.9166, 60, 0], "diff_margin3": [5.093, 4.7634, 5.4336, 60, 0], "diff_random": [0.1893, 0.178, 0.2009, 60, 0], "late": 1.27, "in_time": 0.0, "mouth": {"follow": 0.53, "closure": 0.7, "range": 0.74}}, "musetalk": {"text": "MuseTalk 1.5", "input": "사진 1장 + 음성", "clips": 60, "c0": 1.6947, "d0": 10.9973, "win1": 0.1971, "win2": 0.2663, "win3": 0.3394, "margin1": -1.8715, "margin2": -2.5491, "margin3": -1.9608, "random": 0.5564, "paired_clips": 60, "diff_c0": [4.5841, 4.1411, 5.0176, 60, 0], "diff_d0": [-3.9147, -4.4565, -3.3668, 2, 58], "diff_win1": [0.2988, 0.2724, 0.324, 60, 0], "diff_win2": [0.4265, 0.3871, 0.4636, 60, 0], "diff_win3": [0.4209, 0.3786, 0.4641, 60, 0], "diff_margin1": [2.1823, 1.9738, 2.3886, 60, 0], "diff_margin2": [5.7489, 5.1745, 6.2987, 60, 0], "diff_margin3": [6.6509, 5.9703, 7.3622, 60, 0], "diff_random": [0.2621, 0.2354, 0.2885, 60, 0], "late": 1.6, "in_time": 0.067, "mouth": {"follow": 0.52, "closure": 0.56, "range": 0.81}}, "recorded": {"text": "참고: 실제 녹화", "input": "실제 영상", "clips": 60, "c0": 5.1944, "d0": 7.9878, "win1": 0.4302, "win2": 0.6019, "win3": 0.6709, "margin1": -0.1888, "margin2": 2.0838, "margin3": 3.4188, "random": 0.7643, "paired_clips": 60, "diff_c0": [1.0844, 0.7804, 1.4319, 54, 6], "diff_d0": [-0.9052, -1.2682, -0.6099, 11, 49], "diff_win1": [0.0656, 0.0395, 0.0962, 51, 9], "diff_win2": [0.0908, 0.0611, 0.1292, 54, 5], "diff_win3": [0.0893, 0.0626, 0.1247, 54, 6], "diff_margin1": [0.4996, 0.2304, 0.8056, 42, 18], "diff_margin2": [1.116, 0.6499, 1.7182, 53, 7], "diff_margin3": [1.2713, 0.8431, 1.8106, 55, 5], "diff_random": [0.0542, 0.0401, 0.0717, 54, 6], "late": -0.12, "in_time": 0.9}}, "hdtf": {"ours": {"text": "KoNet 손실로 학습한 MotionDiT (우리)", "input": "사진 1장 + 음성", "clips": 18, "c0": 9.0391, "d0": 7.0101, "win1": 0.6212, "win2": 0.8384, "win3": 0.8994, "margin1": 1.0751, "margin2": 5.1865, "margin3": 7.4205, "random": 0.9138, "c0_seeds": [9.014, 9.005, 9.098], "d0_seeds": [7.053, 7.027, 6.951], "win2_seeds": [0.845, 0.839, 0.843], "margin2_seeds": [5.214, 5.318, 5.258]}, "latentsync": {"text": "LatentSync 1.5", "input": "사진 1장 + 음성", "clips": 18, "c0": 9.7107, "d0": 5.8444, "win1": 0.7025, "win2": 0.8672, "win3": 0.9135, "margin1": 1.7231, "margin2": 5.8567, "margin3": 7.8859, "random": 0.9334, "paired_clips": 18, "diff_c0": [-0.6716, -1.1627, -0.2215, 5, 13], "diff_d0": [1.1657, 0.729, 1.5948, 15, 3], "diff_win1": [-0.079, -0.102, -0.0581, 0, 18], "diff_win2": [-0.0263, -0.0459, -0.0087, 6, 12], "diff_win3": [-0.0132, -0.0332, 0.0062, 7, 11], "diff_margin1": [-0.6286, -0.8398, -0.4381, 1, 17], "diff_margin2": [-0.6179, -1.0148, -0.246, 5, 13], "diff_margin3": [-0.4073, -0.8963, 0.0136, 7, 11], "diff_random": [-0.019, -0.0287, -0.0106, 3, 15], "late": 0.0, "in_time": 1.0}, "ditto": {"text": "Ditto (공식 가중치)", "input": "사진 1장 + 음성", "clips": 18, "c0": 6.1063, "d0": 9.2937, "win1": 0.3951, "win2": 0.6566, "win3": 0.7619, "margin1": -0.5657, "margin2": 2.3205, "margin3": 4.3015, "random": 0.8177, "paired_clips": 18, "diff_c0": [2.9328, 2.5611, 3.3274, 18, 0], "diff_d0": [-2.2836, -2.6541, -1.9423, 0, 18], "diff_win1": [0.2235, 0.171, 0.2784, 18, 0], "diff_win2": [0.1793, 0.1461, 0.2168, 18, 0], "diff_win3": [0.1347, 0.111, 0.1634, 18, 0], "diff_margin1": [1.6214, 1.1818, 2.0856, 18, 0], "diff_margin2": [2.8378, 2.31, 3.4244, 18, 0], "diff_margin3": [3.0876, 2.6146, 3.5717, 18, 0], "diff_random": [0.0946, 0.0769, 0.115, 18, 0], "late": 0.5, "in_time": 0.5}, "videoretalking": {"text": "VideoReTalking", "input": "사진 1장 + 음성", "clips": 18, "c0": 3.607, "d0": 12.0622, "win1": 0.0506, "win2": 0.1008, "win3": 0.4011, "margin1": -4.9987, "margin2": -5.3618, "margin3": -0.8263, "random": 0.6628, "paired_clips": 18, "diff_c0": [5.432, 4.9127, 5.9007, 18, 0], "diff_d0": [-5.0522, -5.4569, -4.6206, 0, 18], "diff_win1": [0.5761, 0.5391, 0.6136, 18, 0], "diff_win2": [0.7425, 0.7075, 0.775, 18, 0], "diff_win3": [0.4989, 0.4712, 0.5232, 18, 0], "diff_margin1": [6.1593, 5.6984, 6.6206, 18, 0], "diff_margin2": [10.6655, 9.9192, 11.3889, 18, 0], "diff_margin3": [8.3276, 7.6652, 8.9325, 18, 0], "diff_random": [0.2524, 0.2396, 0.2646, 18, 0], "late": 1.78, "in_time": 0.0}, "recorded": {"text": "참고: 실제 녹화", "input": "실제 영상", "clips": 18, "c0": 8.8597, "d0": 6.8407, "win1": 0.5386, "win2": 0.8086, "win3": 0.8808, "margin1": 0.361, "margin2": 4.5654, "margin3": 6.998, "random": 0.8998, "paired_clips": 18, "diff_c0": [0.1794, -0.3842, 0.6605, 13, 5], "diff_d0": [0.1693, -0.2724, 0.6513, 8, 10], "diff_win1": [0.0909, 0.0366, 0.1429, 16, 2], "diff_win2": [0.032, 0.0006, 0.0623, 13, 5], "diff_win3": [0.0177, -0.0057, 0.0401, 11, 7], "diff_margin1": [0.7881, 0.3059, 1.2084, 16, 2], "diff_margin2": [0.6874, 0.0396, 1.3189, 14, 4], "diff_margin3": [0.4642, -0.186, 1.0546, 14, 4], "diff_random": [0.0148, 0.0013, 0.0277, 14, 4], "late": -0.11, "in_time": 0.889}}, "vox": {"ours": {"text": "KoNet 손실로 학습한 MotionDiT (우리)", "input": "사진 1장 + 음성", "clips": 67, "c0": 7.6522, "d0": 7.5642, "win1": 0.5789, "win2": 0.8079, "win3": 0.874, "margin1": 0.7641, "margin2": 4.5475, "margin3": 6.4408, "random": 0.8933, "c0_seeds": [7.681, 7.607, 7.668], "d0_seeds": [7.531, 7.61, 7.551], "win2_seeds": [0.806, 0.808, 0.802], "margin2_seeds": [4.491, 4.531, 4.493]}, "latentsync": {"text": "LatentSync 1.5", "input": "사진 1장 + 음성", "clips": 67, "c0": 6.8256, "d0": 7.5719, "win1": 0.585, "win2": 0.7636, "win3": 0.8221, "margin1": 0.8225, "margin2": 3.8811, "margin3": 5.331, "random": 0.8745, "paired_clips": 67, "diff_c0": [0.8266, 0.4415, 1.1995, 53, 14], "diff_d0": [-0.0078, -0.3867, 0.3771, 34, 33], "diff_win1": [-0.0052, -0.0251, 0.014, 31, 36], "diff_win2": [0.0442, 0.025, 0.0621, 56, 11], "diff_win3": [0.0531, 0.0372, 0.0687, 57, 10], "diff_margin1": [-0.0503, -0.2102, 0.097, 31, 36], "diff_margin2": [0.6825, 0.3621, 0.9913, 52, 15], "diff_margin3": [1.1332, 0.7431, 1.5075, 57, 10], "diff_random": [0.0194, 0.0093, 0.0294, 48, 19], "late": 0.0, "in_time": 1.0}, "ditto": {"text": "Ditto (공식 가중치)", "input": "사진 1장 + 음성", "clips": 67, "c0": 5.3363, "d0": 9.3236, "win1": 0.455, "win2": 0.6789, "win3": 0.752, "margin1": -0.1605, "margin2": 2.5848, "margin3": 4.1022, "random": 0.814, "paired_clips": 67, "diff_c0": [2.3159, 2.041, 2.5954, 66, 1], "diff_d0": [-1.7595, -2.0919, -1.4511, 4, 63], "diff_win1": [0.1217, 0.0977, 0.1464, 61, 6], "diff_win2": [0.1282, 0.106, 0.1496, 65, 2], "diff_win3": [0.1233, 0.1028, 0.1443, 64, 3], "diff_margin1": [0.8994, 0.7192, 1.0875, 61, 6], "diff_margin2": [1.9431, 1.6394, 2.2341, 63, 4], "diff_margin3": [2.3371, 2.011, 2.6728, 63, 4], "diff_random": [0.0795, 0.0672, 0.0924, 66, 1], "late": 0.19, "in_time": 0.806}, "videoretalking": {"text": "VideoReTalking", "input": "사진 1장 + 음성", "clips": 64, "c0": 2.8757, "d0": 11.9131, "win1": 0.0688, "win2": 0.1357, "win3": 0.4092, "margin1": -4.6061, "margin2": -4.8302, "margin3": -0.8379, "random": 0.6374, "paired_clips": 64, "diff_c0": [4.9045, 4.6115, 5.1898, 64, 0], "diff_d0": [-4.4266, -4.7317, -4.1133, 0, 64], "diff_win1": [0.5144, 0.4936, 0.5341, 64, 0], "diff_win2": [0.6745, 0.6503, 0.6984, 64, 0], "diff_win3": [0.4679, 0.4477, 0.4878, 64, 0], "diff_margin1": [5.3888, 5.1038, 5.6656, 64, 0], "diff_margin2": [9.4253, 8.9739, 9.8528, 64, 0], "diff_margin3": [7.3654, 7.0174, 7.7057, 64, 0], "diff_random": [0.2573, 0.2454, 0.2697, 64, 0], "late": 1.64, "in_time": 0.0}, "recorded": {"text": "참고: 실제 녹화", "input": "실제 영상", "clips": 67, "c0": 6.2069, "d0": 8.4147, "win1": 0.4496, "win2": 0.6846, "win3": 0.7669, "margin1": -0.1711, "margin2": 2.8267, "margin3": 4.464, "random": 0.8238, "paired_clips": 67, "diff_c0": [1.4453, 0.9962, 1.9272, 59, 8], "diff_d0": [-0.8505, -1.3969, -0.3918, 16, 51], "diff_win1": [0.1241, 0.096, 0.1537, 57, 10], "diff_win2": [0.1157, 0.0874, 0.1474, 63, 4], "diff_win3": [0.1006, 0.0721, 0.1326, 60, 7], "diff_margin1": [0.9079, 0.701, 1.1084, 60, 7], "diff_margin2": [1.6412, 1.2559, 2.0388, 59, 8], "diff_margin3": [1.8779, 1.3804, 2.3834, 61, 6], "diff_random": [0.0645, 0.0462, 0.0846, 61, 6], "late": 0.39, "in_time": 0.746}}}, "videos": [{"set": "korean", "slug": "C596_K_3_F_06_007_A", "file": "ko-01.mp4", "position": 0.05, "panels": [{"key": "recorded", "text": "실제 녹화", "c0": 5.18, "d0": 8.51}, {"key": "ours", "text": "우리 (KoNet 손실)", "c0": 6.37, "d0": 7.0}, {"key": "latentsync", "text": "LatentSync 1.5", "c0": 6.61, "d0": 6.6}, {"key": "ditto", "text": "Ditto 공식", "c0": 1.74, "d0": 11.23}, {"key": "videoretalking", "text": "VideoReTalking", "c0": 2.48, "d0": 11.68}, {"key": "musetalk", "text": "MuseTalk 1.5", "c0": -0.64, "d0": 14.8}], "category": "even"}, {"set": "korean", "slug": "C686_K_3_M_01_009_A", "file": "ko-02.mp4", "position": 0.15, "panels": [{"key": "recorded", "text": "실제 녹화", "c0": 4.35, "d0": 7.24}, {"key": "ours", "text": "우리 (KoNet 손실)", "c0": 4.24, "d0": 7.29}, {"key": "latentsync", "text": "LatentSync 1.5", "c0": 4.48, "d0": 6.68}, {"key": "ditto", "text": "Ditto 공식", "c0": 3.07, "d0": 7.3}, {"key": "videoretalking", "text": "VideoReTalking", "c0": 2.57, "d0": 7.99}, {"key": "musetalk", "text": "MuseTalk 1.5", "c0": 2.9, "d0": 7.72}], "category": "even"}, {"set": "korean", "slug": "C686_K_3_M_01_006_A", "file": "ko-03.mp4", "position": 0.25, "panels": [{"key": "recorded", "text": "실제 녹화", "c0": 5.37, "d0": 7.81}, {"key": "ours", "text": "우리 (KoNet 손실)", "c0": 6.43, "d0": 7.0}, {"key": "latentsync", "text": "LatentSync 1.5", "c0": 6.38, "d0": 6.06}, {"key": "ditto", "text": "Ditto 공식", "c0": 4.68, "d0": 7.88}, {"key": "videoretalking", "text": "VideoReTalking", "c0": 3.56, "d0": 9.17}, {"key": "musetalk", "text": "MuseTalk 1.5", "c0": 3.15, "d0": 9.02}], "category": "even"}, {"set": "korean", "slug": "C686_K_3_M_01_008_A", "file": "ko-04.mp4", "position": 0.35, "panels": [{"key": "recorded", "text": "실제 녹화", "c0": 4.96, "d0": 7.55}, {"key": "ours", "text": "우리 (KoNet 손실)", "c0": 5.41, "d0": 7.34}, {"key": "latentsync", "text": "LatentSync 1.5", "c0": 5.03, "d0": 7.17}, {"key": "ditto", "text": "Ditto 공식", "c0": 3.12, "d0": 8.73}, {"key": "videoretalking", "text": "VideoReTalking", "c0": 2.97, "d0": 9.28}, {"key": "musetalk", "text": "MuseTalk 1.5", "c0": 4.2, "d0": 7.98}], "category": "even"}, {"set": "korean", "slug": "C596_K_3_F_06_010_A", "file": "ko-05.mp4", "position": 0.45, "panels": [{"key": "recorded", "text": "실제 녹화", "c0": 4.82, "d0": 8.51}, {"key": "ours", "text": "우리 (KoNet 손실)", "c0": 6.33, "d0": 5.96}, {"key": "latentsync", "text": "LatentSync 1.5", "c0": 5.5, "d0": 6.69}, {"key": "ditto", "text": "Ditto 공식", "c0": 3.94, "d0": 7.92}, {"key": "videoretalking", "text": "VideoReTalking", "c0": 2.38, "d0": 11.46}, {"key": "musetalk", "text": "MuseTalk 1.5", "c0": -0.38, "d0": 13.68}], "category": "even"}, {"set": "korean", "slug": "C670_K_5_M_04_006_A", "file": "ko-06.mp4", "position": 0.55, "panels": [{"key": "recorded", "text": "실제 녹화", "c0": 4.42, "d0": 6.9}, {"key": "ours", "text": "우리 (KoNet 손실)", "c0": 5.12, "d0": 6.6}, {"key": "latentsync", "text": "LatentSync 1.5", "c0": 4.24, "d0": 6.17}, {"key": "ditto", "text": "Ditto 공식", "c0": 3.28, "d0": 7.3}, {"key": "videoretalking", "text": "VideoReTalking", "c0": 1.72, "d0": 10.31}, {"key": "musetalk", "text": "MuseTalk 1.5", "c0": 0.0, "d0": 11.4}], "category": "even"}, {"set": "korean", "slug": "C686_K_3_M_01_002_A", "file": "ko-07.mp4", "position": 0.65, "panels": [{"key": "recorded", "text": "실제 녹화", "c0": 4.58, "d0": 8.08}, {"key": "ours", "text": "우리 (KoNet 손실)", "c0": 6.72, "d0": 6.62}, {"key": "latentsync", "text": "LatentSync 1.5", "c0": 5.4, "d0": 6.87}, {"key": "ditto", "text": "Ditto 공식", "c0": 4.57, "d0": 7.54}, {"key": "videoretalking", "text": "VideoReTalking", "c0": 3.02, "d0": 8.52}, {"key": "musetalk", "text": "MuseTalk 1.5", "c0": 4.01, "d0": 7.87}], "category": "even"}, {"set": "korean", "slug": "C670_K_5_M_04_009_A", "file": "ko-08.mp4", "position": 0.75, "panels": [{"key": "recorded", "text": "실제 녹화", "c0": 4.89, "d0": 7.03}, {"key": "ours", "text": "우리 (KoNet 손실)", "c0": 5.15, "d0": 6.73}, {"key": "latentsync", "text": "LatentSync 1.5", "c0": 3.89, "d0": 7.11}, {"key": "ditto", "text": "Ditto 공식", "c0": 3.61, "d0": 8.09}, {"key": "videoretalking", "text": "VideoReTalking", "c0": 2.2, "d0": 9.86}, {"key": "musetalk", "text": "MuseTalk 1.5", "c0": 0.96, "d0": 11.03}], "category": "even"}, {"set": "korean", "slug": "C596_K_3_F_06_001_A", "file": "ko-09.mp4", "position": 0.85, "panels": [{"key": "recorded", "text": "실제 녹화", "c0": 5.66, "d0": 8.76}, {"key": "ours", "text": "우리 (KoNet 손실)", "c0": 7.02, "d0": 7.6}, {"key": "latentsync", "text": "LatentSync 1.5", "c0": 5.6, "d0": 8.31}, {"key": "ditto", "text": "Ditto 공식", "c0": 3.17, "d0": 10.41}, {"key": "videoretalking", "text": "VideoReTalking", "c0": 2.55, "d0": 12.06}, {"key": "musetalk", "text": "MuseTalk 1.5", "c0": 2.21, "d0": 11.62}], "category": "even"}, {"set": "korean", "slug": "C670_K_5_M_04_010_A", "file": "ko-10.mp4", "position": 0.95, "panels": [{"key": "recorded", "text": "실제 녹화", "c0": 4.88, "d0": 6.95}, {"key": "ours", "text": "우리 (KoNet 손실)", "c0": 5.62, "d0": 6.07}, {"key": "latentsync", "text": "LatentSync 1.5", "c0": 3.64, "d0": 7.0}, {"key": "ditto", "text": "Ditto 공식", "c0": 3.7, "d0": 7.73}, {"key": "videoretalking", "text": "VideoReTalking", "c0": 2.06, "d0": 9.77}, {"key": "musetalk", "text": "MuseTalk 1.5", "c0": 0.96, "d0": 10.58}], "category": "even"}, {"set": "hdtf", "slug": "hdtf_BillPascrell_0", "file": "hdtf-01.mp4", "position": 0.1, "panels": [{"key": "recorded", "text": "실제 녹화", "c0": 8.88, "d0": 6.82}, {"key": "ours", "text": "우리 (KoNet 손실)", "c0": 8.3, "d0": 7.89}, {"key": "latentsync", "text": "LatentSync 1.5", "c0": 10.25, "d0": 5.21}, {"key": "ditto", "text": "Ditto 공식", "c0": 4.14, "d0": 11.28}, {"key": "videoretalking", "text": "VideoReTalking", "c0": 3.15, "d0": 12.26}], "category": "hdtf"}, {"set": "hdtf", "slug": "hdtf_MittRomney_0", "file": "hdtf-02.mp4", "position": 0.5, "panels": [{"key": "recorded", "text": "실제 녹화", "c0": 8.57, "d0": 7.15}, {"key": "ours", "text": "우리 (KoNet 손실)", "c0": 9.41, "d0": 6.56}, {"key": "latentsync", "text": "LatentSync 1.5", "c0": 10.04, "d0": 5.81}, {"key": "ditto", "text": "Ditto 공식", "c0": 6.38, "d0": 9.02}, {"key": "videoretalking", "text": "VideoReTalking", "c0": 3.51, "d0": 12.02}], "category": "hdtf"}, {"set": "hdtf", "slug": "hdtf_MichaelSteele_0", "file": "hdtf-03.mp4", "position": 0.9, "panels": [{"key": "recorded", "text": "실제 녹화", "c0": 8.45, "d0": 7.44}, {"key": "ours", "text": "우리 (KoNet 손실)", "c0": 9.41, "d0": 6.89}, {"key": "latentsync", "text": "LatentSync 1.5", "c0": 8.64, "d0": 7.18}, {"key": "ditto", "text": "Ditto 공식", "c0": 6.95, "d0": 8.72}, {"key": "videoretalking", "text": "VideoReTalking", "c0": 3.42, "d0": 12.42}], "category": "hdtf"}, {"set": "korean", "category": "best", "slug": "C293_J_1_F_03_006_A", "file": "best-01.mp4", "position": null, "panels": [{"key": "recorded", "text": "실제 녹화", "c0": 7.11, "d0": 7.98}, {"key": "ours", "text": "우리 (KoNet 손실)", "c0": 8.93, "d0": 6.52}, {"key": "latentsync", "text": "LatentSync 1.5", "c0": 6.65, "d0": 8.0}, {"key": "ditto", "text": "Ditto 공식", "c0": 7.22, "d0": 7.63}, {"key": "videoretalking", "text": "VideoReTalking", "c0": 3.77, "d0": 11.04}, {"key": "musetalk", "text": "MuseTalk 1.5", "c0": 2.9, "d0": 10.97}]}, {"set": "korean", "category": "best", "slug": "C596_K_3_F_06_012_A", "file": "best-02.mp4", "position": null, "panels": [{"key": "recorded", "text": "실제 녹화", "c0": 6.79, "d0": 7.86}, {"key": "ours", "text": "우리 (KoNet 손실)", "c0": 8.06, "d0": 7.19}, {"key": "latentsync", "text": "LatentSync 1.5", "c0": 7.99, "d0": 6.58}, {"key": "ditto", "text": "Ditto 공식", "c0": 3.37, "d0": 11.19}, {"key": "videoretalking", "text": "VideoReTalking", "c0": 3.73, "d0": 10.83}, {"key": "musetalk", "text": "MuseTalk 1.5", "c0": 0.0, "d0": 15.24}]}, {"set": "korean", "category": "best", "slug": "C670_K_5_M_04_011_A", "file": "best-03.mp4", "position": null, "panels": [{"key": "recorded", "text": "실제 녹화", "c0": 5.81, "d0": 7.48}, {"key": "ours", "text": "우리 (KoNet 손실)", "c0": 6.83, "d0": 7.28}, {"key": "latentsync", "text": "LatentSync 1.5", "c0": 5.05, "d0": 7.33}, {"key": "ditto", "text": "Ditto 공식", "c0": 5.21, "d0": 7.51}, {"key": "videoretalking", "text": "VideoReTalking", "c0": 3.04, "d0": 10.59}, {"key": "musetalk", "text": "MuseTalk 1.5", "c0": 1.3, "d0": 11.78}]}], "speakers": {"korean": 5, "hdtf": 17, "vox": 35}, "hero": {"slug": "C293_J_1_F_03_006_A", "file": "main-demo.mp4", "poster": "main-demo.jpg", "ours": {"c0": 8.93, "d0": 6.52}, "rivals": {"latentsync": 6.65, "ditto": 7.22, "videoretalking": 3.77, "musetalk": 2.9, "recorded": 7.11}}, "leaderboard": {"set": "korean60", "judge": "classic SyncNet (syncnet_v2.model), read at audio shift 0", "reference": "konet", "built": "2026-12-08 13:46", "entries": [{"id": "konet", "name": "KoNet 손실로 학습한 MotionDiT", "kind": "organizer", "input": "사진 1장 + 음성", "verified": true, "date": "2026-12-08", "notes": "공식 Ditto MotionDiT를 KoNet 손실(가중치 1e-4)로 12,000번 이어 학습. 음량을 고르게 맞춘 음성 입력, 입 움직임 0.5배. 학습 시드 3개(1701, 1702, 1703)의 편별 평균.", "clips": 60, "c0": 6.2787, "d0": 7.0827, "c_min": 6.2787, "closure": 0.7495, "win1": 0.4962, "win2": 0.693, "win3": 0.7605, "margin1": 0.3108, "margin2": 3.1997, "margin3": 4.69, "random": 0.8185, "follow": 0.5372, "range": 0.8482, "in_time": 1.0, "late": 0.0, "runs": 3, "c0_runs": [6.303, 6.141, 6.393], "d0_runs": [7.065, 7.186, 6.997], "rank": 1}, {"id": "latentsync", "name": "LatentSync 1.5", "kind": "baseline", "input": "사진 1장 + 음성", "verified": true, "date": "2026-12-08", "notes": "공개 가중치. 사진을 250프레임 정지 영상으로 넣음.", "clips": 60, "c0": 5.5206, "d0": 7.1028, "c_min": 5.5206, "closure": 0.7158, "win1": 0.4912, "win2": 0.6503, "win3": 0.6997, "margin1": 0.3661, "margin2": 2.6032, "margin3": 3.6433, "random": 0.7887, "follow": 0.5511, "range": 0.4426, "in_time": 1.0, "late": 0.0, "paired_clips": 60, "diff_c0": [0.7581, 0.556, 0.9618, 47, 13], "diff_d0": [-0.02, -0.2183, 0.1752, 31, 29], "diff_win1": [0.0051, -0.007, 0.017, 34, 26], "diff_win2": [0.0427, 0.0305, 0.0548, 44, 15], "diff_win3": [0.0608, 0.0489, 0.0736, 52, 8], "diff_margin1": [-0.0553, -0.1373, 0.0235, 30, 30], "diff_margin2": [0.5966, 0.44, 0.7568, 49, 11], "diff_margin3": [1.0468, 0.8462, 1.2441, 56, 4], "diff_random": [0.0298, 0.0233, 0.0366, 52, 8], "rank": 2}, {"id": "ditto", "name": "Ditto (공식 가중치)", "kind": "baseline", "input": "사진 1장 + 음성", "verified": true, "date": "2026-12-08", "notes": "챌린지 기준 코드. 우리 모델과 같은 렌더러·설정, 가중치만 공식 것.", "clips": 60, "c0": 4.2546, "d0": 8.3817, "c_min": 4.3223, "closure": 0.5924, "win1": 0.4285, "win2": 0.5864, "win3": 0.6389, "margin1": -0.1155, "margin2": 1.7555, "margin3": 2.6848, "random": 0.7425, "follow": 0.3753, "range": 0.8227, "in_time": 0.85, "late": 0.15, "paired_clips": 60, "diff_c0": [2.024, 1.7916, 2.2635, 60, 0], "diff_d0": [-1.299, -1.5666, -1.0344, 6, 54], "diff_win1": [0.0677, 0.0519, 0.0849, 49, 10], "diff_win2": [0.1066, 0.0897, 0.125, 59, 1], "diff_win3": [0.1216, 0.1055, 0.1378, 60, 0], "diff_margin1": [0.4262, 0.3037, 0.5508, 46, 14], "diff_margin2": [1.4442, 1.2167, 1.6701, 59, 1], "diff_margin3": [2.0052, 1.748, 2.2731, 60, 0], "diff_random": [0.076, 0.0664, 0.0862, 60, 0], "rank": 3}, {"id": "videoretalking", "name": "VideoReTalking", "kind": "baseline", "input": "사진 1장 + 음성", "verified": true, "date": "2026-12-08", "notes": "공개 가중치. 사진을 정지 영상으로 넣음.", "clips": 60, "c0": 2.6265, "d0": 10.5911, "c_min": 5.8873, "closure": 0.6983, "win1": 0.1363, "win2": 0.2066, "win3": 0.4317, "margin1": -3.4019, "margin2": -3.2483, "margin3": -0.4029, "random": 0.6291, "follow": 0.5283, "range": 0.7374, "in_time": 0.0, "late": 1.27, "paired_clips": 60, "diff_c0": [3.6522, 3.4163, 3.8813, 60, 0], "diff_d0": [-3.5083, -3.8082, -3.2035, 0, 60], "diff_win1": [0.3599, 0.3339, 0.3845, 60, 0], "diff_win2": [0.4864, 0.4574, 0.5147, 60, 0], "diff_win3": [0.3288, 0.3102, 0.3485, 60, 0], "diff_margin1": [3.7126, 3.4233, 4.0184, 60, 0], "diff_margin2": [6.4481, 6.0116, 6.9108, 60, 0], "diff_margin3": [5.093, 4.7509, 5.4385, 60, 0], "diff_random": [0.1894, 0.1779, 0.2, 60, 0], "rank": 4}, {"id": "musetalk", "name": "MuseTalk 1.5", "kind": "baseline", "input": "사진 1장 + 음성", "verified": true, "date": "2026-12-08", "notes": "공개 가중치. 사진을 정지 영상으로 넣음.", "clips": 60, "c0": 1.6948, "d0": 10.9974, "c_min": 3.9744, "closure": 0.5603, "win1": 0.1977, "win2": 0.2669, "win3": 0.34, "margin1": -1.8715, "margin2": -2.5491, "margin3": -1.9608, "random": 0.5565, "follow": 0.5177, "range": 0.8106, "in_time": 0.067, "late": 1.58, "paired_clips": 60, "diff_c0": [4.5839, 4.1338, 5.0084, 60, 0], "diff_d0": [-3.9147, -4.4291, -3.3682, 2, 58], "diff_win1": [0.2985, 0.2719, 0.3246, 60, 0], "diff_win2": [0.4261, 0.3884, 0.4626, 60, 0], "diff_win3": [0.4205, 0.3791, 0.4621, 60, 0], "diff_margin1": [2.1823, 1.9723, 2.3878, 60, 0], "diff_margin2": [5.7488, 5.1886, 6.2981, 60, 0], "diff_margin3": [6.6509, 5.9372, 7.3283, 60, 0], "diff_random": [0.262, 0.235, 0.2888, 60, 0], "rank": 5}, {"id": "recorded", "name": "실제 녹화", "kind": "reference", "input": "실제 영상", "verified": true, "date": "2026-12-08", "notes": "평가 편의 원래 영상. 순위에 넣지 않는 기준점.", "clips": 60, "c0": 5.1936, "d0": 7.9884, "c_min": 5.5316, "closure": 1.0, "win1": 0.4307, "win2": 0.6026, "win3": 0.6713, "margin1": -0.1883, "margin2": 2.0851, "margin3": 3.4196, "random": 0.7643, "follow": 0.9996, "range": 1.0006, "in_time": 0.9, "late": -0.12, "paired_clips": 60, "diff_c0": [1.0851, 0.7819, 1.4226, 54, 6], "diff_d0": [-0.9057, -1.2528, -0.6111, 11, 49], "diff_win1": [0.0655, 0.0392, 0.0963, 51, 9], "diff_win2": [0.0905, 0.0612, 0.1269, 54, 5], "diff_win3": [0.0892, 0.0616, 0.1238, 54, 6], "diff_margin1": [0.4991, 0.2398, 0.8006, 43, 17], "diff_margin2": [1.1146, 0.648, 1.7358, 53, 7], "diff_margin3": [1.2704, 0.8334, 1.8095, 55, 5], "diff_random": [0.0542, 0.0403, 0.0723, 54, 6]}]}};
+const MEDIA = "media/";
+const LIVE = "leaderboard/leaderboard.json";
+function toBoard(lb) {
+  const board = {};
+  for (const e of lb.entries) board[e.id] = { ...e, text: e.name, c0_seeds: e.c0_runs, d0_seeds: e.d0_runs,
+    mouth: e.follow === undefined ? undefined : { follow: e.follow, closure: e.closure, range: e.range } };
+  return board;
+}
+let LB = DATA.leaderboard, ko = toBoard(LB), REF = LB.reference;
+const fmt = (v, n = 2) => v === undefined || v === null ? "–" : v.toFixed(n);
+const pct = v => v === undefined || v === null ? "–" : (100 * v).toFixed(1) + "%";
+const signed = (v, n = 2) => (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(n);
+function gap(diff, scale = 1, unit = "", digits = 2) {
+  if (!diff) return "";
+  return `${signed(scale * diff[0], digits)}${unit} [${signed(scale * diff[1], digits)}, ${signed(scale * diff[2], digits)}]`;
+}
+function verdict(diff, higherIsBetter) {
+  if (!diff) return "";
+  const low = higherIsBetter ? diff[1] : -diff[2], high = higherIsBetter ? diff[2] : -diff[1];
+  if (low > 0) return '<span class="tag win">우리가 앞섬</span>';
+  if (high < 0) return '<span class="tag loss">우리가 뒤짐</span>';
+  return '<span class="tag tie">차이 없음</span>';
+}
+const OTHER_ORDER = ["ours", "latentsync", "ditto", "videoretalking", "musetalk", "recorded"];
+function rowsFor(board, key, order = Object.keys(board), isRef = k => board[k].kind === "reference") {
+  const main = order.filter(k => board[k] && !isRef(k)).sort((a, b) => (board[b][key] ?? -99) - (board[a][key] ?? -99));
+  return [...main, ...order.filter(k => board[k] && isRef(k))];
+}
+const KIND = { organizer: "주최 측", baseline: "공개 모델 (주최 측 실행)", participant: "참가 제출", reference: "참고" };
+// column: [header, value getter (number or null), formatter, +1 higher is better / -1 lower / 0 not ranked, small text getter]
+const GROUPS = {
+  main: {
+    sort: "c0",
+    cols: [["LSE-C@0 ↑", e => e.c0, v => fmt(v), 1, e => e.c0_seeds ? "시드별 " + e.c0_seeds.map(v => v.toFixed(2)).join(", ") : ""],
+           ["LSE-D@0 ↓", e => e.d0, v => fmt(v), -1, e => e.d0_seeds ? "시드별 " + e.d0_seeds.map(v => v.toFixed(2)).join(", ") : ""]],
+    extra: ["LSE-C: 우리 − 이 모델", "LSE-D: 우리 − 이 모델", "입이 제때인 편"],
+    tail: (k, e) => k === REF ? ["–", "–", pct(e.in_time).replace(".0%", "%")] : [verdict(e.diff_c0, true) + `<small>${gap(e.diff_c0)}</small>`, verdict(e.diff_d0, false) + `<small>${gap(e.diff_d0)}</small>`,
+      pct(e.in_time).replace(".0%", "%") + (e.late ? `<small>평균 ${fmt(e.late, 1)}프레임 늦음</small>` : "")],
+    note: "차이 열은 편별로 우리 값에서 그 모델 값을 뺀 평균과 95% 구간입니다. LSE-C는 양수가, LSE-D는 음수가 우리에게 좋습니다. 우리 값은 학습 시드 세 개의 평균입니다. 마지막 열은 소리를 밀지 않은 자리에서 가장 잘 맞는 편의 비율입니다."
+  },
+  offset: {
+    sort: "win2",
+    cols: [["양쪽 다 이김 40ms ↑", e => e.win1, pct, 1], ["80ms ↑", e => e.win2, pct, 1], ["120ms ↑", e => e.win3, pct, 1],
+           ["점수 차이 80ms ↑", e => e.margin2, v => signed(v), 1], ["랜덤 오프셋 승률 ↑", e => e.random, pct, 1]],
+    extra: ["80ms 비율: 우리 − 이 모델"],
+    tail: (k, e) => k === REF ? ["–"] : [verdict(e.diff_win2, true) + `<small>${gap(e.diff_win2, 100, "%p", 1)}</small>`],
+    note: "5프레임 창 14,700개를 창 → 편 → 화자 순으로 평균했습니다. 40ms(1프레임)는 창 하나로 가리기 어려워 모든 모델이 50% 안팎이고, 80ms부터 차이가 벌어집니다. 점수 차이가 음수이면 민 소리가 제때 소리보다 더 잘 맞는다는 뜻입니다."
+  },
+  mouth: {
+    sort: "c0",
+    cols: [["실제 입 벌림 따라가기 ↑", e => e.mouth?.follow, v => fmt(v), 1], ["다물어야 할 때 다문 비율 ↑", e => e.mouth?.closure, v => fmt(v), 1],
+           ["움직임 폭 (실제 = 1.00)", e => e.mouth?.range, v => fmt(v), 0]],
+    extra: [], tail: () => [],
+    note: "얼굴 특징점으로 잰 값이며 심판 모델을 쓰지 않습니다. 따라가기는 어긋남을 봐주고 잰 상관이라 입이 늦는 모델도 낮아지지 않습니다. 움직임 폭은 1.00에 가까울수록 자연스럽고, 순위는 매기지 않습니다. 순서는 주 지표와 같습니다."
+  }
+};
+function drawBoard(group) {
+  const g = GROUPS[group], keys = rowsFor(ko, g.sort), isRef = k => ko[k].kind === "reference", ranked = keys.filter(k => !isRef(k));
+  const best = g.cols.map(([, get, , dir]) => {
+    if (!dir) return null;
+    const values = ranked.map(k => get(ko[k])).filter(v => v !== undefined && v !== null);
+    return values.length ? (dir > 0 ? Math.max(...values) : Math.min(...values)) : null;
+  });
+  let html = '<thead><tr><th class="num">순위</th><th>모델</th>' + [...g.cols.map(c => c[0]), ...g.extra].map(h => `<th class="num">${h}</th>`).join("") + "</tr></thead><tbody>";
+  let rank = 0;
+  for (const k of keys) {
+    const e = ko[k], ref = isRef(k);
+    html += `<tr class="${k === REF ? "ours" : ref ? "ref" : ""}"><td class="num">${ref ? "참고" : ++rank}</td><td>${e.text}<small>${KIND[e.kind] || ""}${e.verified ? " · 재채점 확인" : ""}${e.date ? " · " + e.date : ""}</small></td>`;
+    g.cols.forEach(([, get, show, , small], i) => {
+      const v = get(e), has = v !== undefined && v !== null;
+      const note = small ? small(e) : "";
+      html += `<td class="num${has && !ref && best[i] !== null && v === best[i] ? " best" : ""}">${has ? show(v) : "–"}${note ? `<small>${note}</small>` : ""}</td>`;
+    });
+    html += g.tail(k, e).map(c => `<td class="num">${c}</td>`).join("") + "</tr>";
+  }
+  document.getElementById("board").innerHTML = html + "</tbody>";
+  document.getElementById("board-note").textContent = g.note + ` 리더보드 갱신: ${LB.built}.`;
+}
+function drawOther() {
+  const names = { hdtf: "HDTF 18편", vox: "VoxCeleb2 67편" };
+  let html = '<thead><tr><th>데이터</th><th>모델</th><th class="num">편수</th><th class="num">LSE-C@0 ↑</th><th class="num">LSE-D@0 ↓</th><th class="num">양쪽 다 이김 80ms ↑</th><th class="num">LSE-C: 우리 − 이 모델</th><th class="num">LSE-D: 우리 − 이 모델</th></tr></thead><tbody>';
+  for (const set of ["vox", "hdtf"]) {
+    const board = DATA.boards[set], refOf = k => k === "recorded", keys = rowsFor(board, "c0", OTHER_ORDER, refOf), ranked = keys.filter(k => !refOf(k));
+    const top = { c0: Math.max(...ranked.map(k => board[k].c0)), d0: Math.min(...ranked.map(k => board[k].d0)), win2: Math.max(...ranked.map(k => board[k].win2 ?? -1)) };
+    for (const k of keys) {
+      const e = board[k], isRef = refOf(k), lit = f => !isRef && e[f] === top[f] ? " best" : "";
+      html += `<tr class="${k === "ours" ? "ours" : isRef ? "ref" : ""}"><td>${names[set]}</td><td>${e.text}</td><td class="num">${e.clips}</td><td class="num${lit("c0")}">${fmt(e.c0)}</td><td class="num${lit("d0")}">${fmt(e.d0)}</td><td class="num${lit("win2")}">${pct(e.win2)}</td>`
+        + (k === "ours" ? '<td class="num">–</td><td class="num">–</td>' : `<td class="num">${verdict(e.diff_c0, true)}<small>${gap(e.diff_c0)}</small></td><td class="num">${verdict(e.diff_d0, false)}<small>${gap(e.diff_d0)}</small></td>`) + "</tr>";
+    }
+  }
+  document.getElementById("other-board").innerHTML = html + "</tbody>";
+}
+function drawHero() {
+  const h = DATA.hero, video = document.getElementById("hero-video");
+  video.src = MEDIA + h.file;
+  video.poster = MEDIA + h.poster;
+  document.getElementById("hero-caption").textContent =
+    `실제 녹화도 소리와 잘 맞는 편 가운데 우리 영상의 점수가 가장 높은 편입니다 (${h.slug}). 이 편의 LSE-C@0: 우리 ${fmt(h.ours.c0)}, 실제 녹화 ${fmt(h.rivals.recorded)}, LatentSync ${fmt(h.rivals.latentsync)}, 공식 Ditto ${fmt(h.rivals.ditto)}, VideoReTalking ${fmt(h.rivals.videoretalking)}, MuseTalk ${fmt(h.rivals.musetalk)}.`;
+  const ls = ko.latentsync, o = ko[REF], d = ko.ditto;
+  const items = [
+    [`<em>${fmt(o.c0)}</em><i>vs</i>${fmt(ls.c0)}`, "LSE-C@0 ↑", `우리 대 LatentSync 1.5. 60편 중 ${ls.diff_c0[3]}편에서 앞섬`],
+    [`<em>${pct(o.win2)}</em><i>vs</i>${pct(ls.win2)}`, "80ms 구별 비율 ↑", "80ms 어긋난 소리를 양쪽 다 이긴 창의 비율"],
+    [`<em>${fmt(o.c0)}</em><i>vs</i>${fmt(d.c0)}`, "KoNet 손실의 효과", "같은 모델, 같은 렌더러에서 공식 가중치 대비"]
+  ];
+  document.getElementById("stats").innerHTML = items.map(([big, title, small]) => `<div><b>${big}</b><strong>${title}</strong><span>${small}</span></div>`).join("");
+}
+function card(v) {
+  const ours = v.panels.find(p => p.key === "ours"), ls = v.panels.find(p => p.key === "latentsync");
+  const el = document.createElement("article");
+  el.className = "clip";
+  const total = DATA.boards[v.set].latentsync.paired_clips;
+  const title = v.category === "best" ? `우리 LSE-C@0 ${ours.c0.toFixed(2)}` : `차이 순으로 ${total}편 중 ${Math.round(v.position * (total - 1)) + 1}번째`;
+  const head = document.createElement("div");
+  head.className = "head";
+  head.innerHTML = `<b>${title}</b><span>우리 − LatentSync, LSE-C ${signed(ours.c0 - ls.c0)}</span><span class="slug">${v.slug}</span>`;
+  const wrap = document.createElement("div");
+  wrap.className = "scrollv";
+  const video = document.createElement("video");
+  video.controls = true; video.preload = "metadata"; video.playsInline = true; video.loop = true;
+  video.src = MEDIA + v.file;
+  video.style.aspectRatio = `${v.panels.length} / 1`;
+  const panels = document.createElement("div");
+  panels.className = "panels";
+  panels.style.gridTemplateColumns = `repeat(${v.panels.length}, minmax(0, 1fr))`;
+  panels.innerHTML = v.panels.map(p => `<div${p.key === "ours" ? ' class="us"' : ""}><b>${p.text}</b><span>${p.c0.toFixed(2)} / ${p.d0.toFixed(2)}</span></div>`).join("");
+  wrap.append(video, panels);
+  el.append(head, wrap);
+  return el;
+}
+let expanded = false;
+function drawClips() {
+  const of = c => DATA.videos.filter(v => v.category === c);
+  const fill = (id, list) => { const box = document.getElementById(id); box.textContent = ""; list.forEach(v => box.append(card(v))); };
+  fill("clips-best", of("best"));
+  fill("clips-hdtf", of("hdtf"));
+  const even = of("even"), first = [0, 3, 6, 9].map(i => even[i]).filter(Boolean);
+  fill("clips-even", expanded ? even : first);
+  document.getElementById("clips-more").textContent = expanded ? "네 편만 보기" : `나머지 ${even.length - first.length}편도 보기`;
+}
+document.getElementById("clips-more").addEventListener("click", () => { expanded = !expanded; drawClips(); });
+const buttons = [...document.querySelectorAll("#board-switch button")];
+for (const b of buttons) b.addEventListener("click", () => { buttons.forEach(o => o.setAttribute("aria-pressed", String(o === b))); drawBoard(b.dataset.group); });
+drawHero(); drawBoard("main"); drawOther(); drawClips();
+let shownGroup = "main";
+for (const b of buttons) b.addEventListener("click", () => { shownGroup = b.dataset.group; });
+// the operating site keeps the leaderboard in leaderboard/leaderboard.json: show the newest copy when it can be reached
+if (LIVE) fetch(LIVE, { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(lb => {
+  if (!lb || !lb.entries || lb.built === LB.built) return;
+  LB = lb; ko = toBoard(lb); REF = lb.reference;
+  drawBoard(shownGroup); drawHero();
+}).catch(() => {});
+</script>
+</body>
+</html>
