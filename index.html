@@ -257,10 +257,10 @@ footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 0 0
   <div class="scroll"><table>
     <thead><tr><th>구성 요소</th><th>구조</th><th>입력 → 출력</th><th class="num">매개변수</th><th>이 프로젝트에서</th></tr></thead>
     <tbody>
-      <tr><td>HuBERT</td><td>공개 사전학습 음성 표현 모델 (Ditto 기본 구성)</td><td>16 kHz 음성 → 프레임당 1024차원 (25fps)</td><td class="num">–</td><td>고정</td></tr>
+      <tr><td>HuBERT</td><td>공개 사전학습 음성 표현 모델 (Ditto 기본 구성)</td><td>16 kHz 음성 → 프레임당 1024차원 (25fps)</td><td class="num">3억 1,543만</td><td>고정</td></tr>
       <tr><td>MotionDiT</td><td>트랜스포머 디코더 8층, 폭 512, 피드포워드 1024, 주의 헤드 8. 확산 1,000단계(코사인 일정), 생성은 DDIM 50단계, 분류기 없는 유도 세기 2</td><td>80프레임 창의 조건 1103차원(음성 1024 + 감정 8 + 눈 상태 8 + 기준 얼굴 점 63) → 프레임당 움직임 값 265개</td><td class="num">4,779만</td><td>공식 가중치에서 12,000번 이어 학습</td></tr>
       <tr class="hl"><td>KoNet</td><td>움직임 갈래와 음성 갈래, 각각 선형 사상 → 1차원 합성곱 잔차 블록 4개(폭 256, 팽창 1·2 교대, GroupNorm·GELU·드롭아웃 0.1) → 256→64 압축 → 완전연결 1024→512→256 → 단위 벡터. 점수는 두 벡터의 코사인에 학습되는 온도(최대 50)를 곱한 값</td><td>16프레임: 움직임 값 265개와 프레임 간 변화(정규화) / HuBERT 1024 → 일치 점수</td><td class="num">490만 × 4</td><td>따로 학습한 뒤 고정해 손실로만 사용</td></tr>
-      <tr><td>렌더러</td><td>LivePortrait 계열: 외형 추출기, 움직임 추출기, 워프 네트워크, 디코더</td><td>사진 1장 + 프레임별 얼굴 점 21개 → 512×512 프레임</td><td class="num">–</td><td>공식 가중치 고정</td></tr>
+      <tr><td>렌더러</td><td>LivePortrait 계열: 외형 추출기, 움직임 추출기, 워프 네트워크, 디코더</td><td>사진 1장 + 프레임별 얼굴 점 21개 → 512×512 프레임</td><td class="num">1억 3,015만</td><td>공식 가중치 고정</td></tr>
     </tbody>
   </table></div>
   <div class="gap"></div>
@@ -379,6 +379,20 @@ python evaluation/build_leaderboard.py                               # 리더보
   <div class="scroll"><table id="board"></table></div>
   <p class="note" id="board-note"></p>
   <p class="note">초록 칸은 순위에 드는 모델 가운데 그 열의 가장 좋은 값입니다. 실제 녹화 줄은 참고용이며 순위에 넣지 않습니다. 고전 SyncNet은 또렷하게 움직이는 입을 선호해서 생성 영상이 실제 녹화보다 높게 나올 수 있으므로, 실제 녹화 줄은 상한이 아니라 기준점입니다.</p>
+  <div class="gap"></div>
+  <h3 id="model-size" style="text-align:center">모델별 매개변수</h3>
+  <p class="sub" style="margin-bottom:14px">영상 한 편을 만들 때 실행하는 신경망의 매개변수 수입니다. 우리 모델은 LatentSync 1.5의 약 36% 크기이고, 입 움직임을 만드는 부분(MotionDiT 4,779만)은 LatentSync U-Net의 약 27분의 1입니다.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>모델</th><th>입 움직임을 만드는 부분</th><th>음성 인코더</th><th>영상 생성·향상</th><th class="num">합계</th></tr></thead>
+    <tbody>
+      <tr class="hl"><td>KoNet 손실로 학습한 MotionDiT (우리)</td><td>MotionDiT 4,779만</td><td>HuBERT 3억 1,543만</td><td>렌더러 1억 3,015만</td><td class="num">4억 9,338만</td></tr>
+      <tr><td>LatentSync 1.5</td><td>U-Net (잠재 확산) 12억 6,794만</td><td>Whisper tiny 인코더 821만</td><td>VAE 8,365만</td><td class="num">13억 5,981만</td></tr>
+      <tr><td>Ditto (공식)</td><td>MotionDiT 4,779만</td><td>HuBERT 3억 1,543만</td><td>렌더러 1억 3,015만</td><td class="num">4억 9,338만</td></tr>
+      <tr><td>VideoReTalking</td><td>L-Net 1억 2,776만 + D-Net 4,504만 + 3D 얼굴 복원 2,403만</td><td>L-Net 안에 포함</td><td>E-Net 8,061만 + GPEN 7,101만 + GFPGAN 8,714만</td><td class="num">4억 3,560만</td></tr>
+      <tr><td>MuseTalk 1.5</td><td>U-Net 8억 4,995만</td><td>Whisper tiny 인코더 821만</td><td>VAE 8,365만</td><td class="num">9억 4,181만</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">각 모델을 돌릴 때 쓴 가중치 파일에서 직접 셌습니다(BatchNorm 이동 통계 제외). Whisper는 음성 인코더 부분만 씁니다. 얼굴 위치를 찾거나 영상에 다시 붙이는 데만 쓰는 보조 모델(얼굴 찾기, 얼굴 점, 얼굴 파싱)은 넣지 않았습니다. 우리 모델은 Ditto 공식과 구조가 같고 MotionDiT 가중치만 다릅니다. KoNet(490만 × 4)은 학습 때 손실로만 쓰고 영상을 만들 때는 쓰지 않아 합계에 넣지 않았습니다.</p>
 </section>
 
 <section id="submit">
