@@ -8,7 +8,11 @@
 <meta name="description" content="사진 한 장과 한국어 음성으로 만든 말하는 얼굴에서 입이 소리와 맞는지 겨루는 챌린지. KoNet 감독 손실로 학습한 MotionDiT와 공개 모델 네 개의 비교.">
 <meta name="theme-color" content="#17181a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '\\(', right: '\\)', display: false}], throwOnError: false});"></script>
 <style>
 /* reference: the OmniSync project page (ziqiaopeng.github.io/OmniSync) - dark canvas, centred header with a light-weight
    title and pill links, one rounded content panel, main demo first, demo cards, dark result tables with the best score lit.
@@ -122,6 +126,16 @@ details { background: var(--card); border-radius: 15px; padding: 16px 22px; max-
 summary { cursor: pointer; font-weight: 600; color: #fff; }
 details > div { padding-top: 12px; color: #aaa; }
 .gap { height: 26px; }
+.paper { max-width: 900px; margin: 0 auto; background: #f7f7f4; color: #1c1d1f; border-radius: 14px; padding: 30px 36px; font-family: "Noto Serif KR", "Times New Roman", serif; line-height: 1.75; }
+.paper h4 { margin: 18px 0 8px; font-size: 1.12rem; color: #111; font-family: var(--sans); }
+.paper h4:first-child { margin-top: 0; }
+.paper p { color: #2a2b2e; }
+.paper .where { font-size: .95rem; color: #3a3b3e; }
+.eq { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+.eq .katex-display { margin: .7em 0; }
+.card .eq { color: var(--text); }
+.card .where { font-size: .9rem; color: #aaa; }
+.card .eq .katex-display { font-size: .95em; }
 .flow { display: flex; flex-wrap: nowrap; align-items: stretch; justify-content: center; gap: 8px; }
 .flow .node { flex: 1 1 0; min-width: 0; background: var(--card); border: 1px solid var(--rule); border-radius: 12px; padding: 14px 12px; text-align: center; }
 .flow .node b { display: block; color: #fff; font-weight: 600; }
@@ -253,40 +267,38 @@ footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 0 0
   <div class="two">
     <div class="card"><span class="n">KONET TRAINING</span><h3>감독 모델 학습</h3><ol>
       <li>데이터: 57.9시간, 886명. AIHub 한국어 38.4시간(정면·측면 카메라), HDTF 13.8시간, VoxCeleb2 5.7시간. 한 묶음의 절반을 한국어에서 뽑습니다. 평가 화자 5명은 쓰지 않습니다.</li>
-      <li>손실: 아래 <code>L_KoNet</code>. 같은 편에서 시간을 민 음성 가운데 제때의 것을 고르는 문제와, 묶음 안 다른 편의 음성 가운데 자기 음성을 고르는 문제를 함께 풉니다.</li>
+      <li>손실: 아래 식 (4). 같은 편에서 시간을 민 음성 가운데 제때의 것을 고르는 문제와, 묶음 안 다른 편의 음성 가운데 자기 음성을 고르는 문제를 함께 풉니다.</li>
       <li>설정: 묶음 192, 학습률 3e-4(처음 300번 예열), 움직임 값에 잡음 5%. 정확히 제때만 정답인 모델은 12,000번, ±1프레임까지 정답으로 보는 모델은 6,000번 학습. 시드 두 개씩, 모두 4개를 손실에 씁니다.</li>
     </ol></div>
     <div class="card"><span class="n">MOTIONDIT TRAINING</span><h3>생성 모델 학습</h3><ol>
       <li>데이터: 한국어 35%, 애니메이션(TA2.0) 35%, 영어(HDTF·VoxCeleb2) 30% 비율로 뽑습니다.</li>
-      <li>손실: 아래 <code>L = L_motion + λ·L_sync</code>, λ = 1e-4. Ditto의 원래 움직임 손실에 KoNet 손실을 더합니다.</li>
+      <li>손실: 아래 식 (10), λ = 10<sup>−4</sup>. Ditto의 원래 움직임 손실에 KoNet 손실을 더합니다.</li>
       <li>설정: 학습률 1e-4, 음성 조건 20% 제거, 공식 가중치에서 12,000번. 시드 세 개(1701, 1702, 1703)로 각각 학습했습니다.</li>
     </ol></div>
   </div>
   <div class="gap"></div>
   <h3 style="text-align:center">손실 함수</h3>
   <p class="note" style="text-align:center; margin-top:0">채점에 쓰는 고전 SyncNet은 어느 손실에도 쓰지 않았습니다. 학습의 감독은 KoNet만 합니다.</p>
-  <div class="stack-cards">
-    <div class="card"><span class="n">L_KONET</span><h3>감독 모델 KoNet의 학습 손실</h3>
-      <div class="formula">s(m, a) = τ · cos( f_m(m), f_a(a) ),  τ = e^θ ≤ 50 (학습됨, 처음 10)<br><br>
-L_shift = − log [ e^{s(m, a₀)} / Σ_{c ∈ C} e^{s(m, a_c)} ]<br>
-L_batch = ½ [ CE(S, I) + CE(Sᵀ, I) ],  S_ij = s(m_i, a₀_j)<br><br>
-L_KoNet = L_shift + 0.5 · L_batch</div>
-      <ol>
-        <li><code>m</code>: 움직임 값 16프레임(265개와 프레임 간 변화), <code>a₀</code>: 같은 자리의 HuBERT 16프레임, <code>f_m</code>·<code>f_a</code>: 두 갈래 인코더.</li>
-        <li><code>C</code>: 제때의 음성 <code>a₀</code>과, 같은 녹화에서 시간을 민 음성들. 엄격한 모델은 ±1~3프레임, ±4~8프레임, ±9~15프레임에서 2개씩과 녹화의 다른 곳 4개(오답 10개). 너그러운 모델은 제때를 ±1프레임 안에서 잡고 ±4프레임 이상만 오답으로 씁니다(오답 8개).</li>
-        <li><code>L_batch</code>: 묶음 192편 사이에서 자기 짝을 고르는 양방향 교차 엔트로피.</li>
-      </ol></div>
-    <div class="card"><span class="n">L_MOTIONDIT</span><h3>MotionDiT의 학습 손실</h3>
-      <div class="formula">x̂₀ = MotionDiT(x_t, t, c)   (잡음 섞인 x_t에서 원래 움직임을 바로 예측)<br><br>
-L_motion = Σ_{6 부분} [ ‖x̂₀ − x₀‖² + ‖Δx̂₀ − Δx₀‖² + ‖Δ²x̂₀ − Δ²x₀‖² + ‖x̂₀⁽¹⁾ − x_prev‖² ]<br><br>
-L_sync = ¼ Σ_k  Σ_b ᾱ_{t_b} · ¼ Σ_w CE( {s_k(x̂₀[w], a_p)}_{p ∈ P_w}, 정답 p = w ) / Σ_b ᾱ_{t_b}<br><br>
-L = L_motion + λ · L_sync,  λ = 10⁻⁴</div>
-      <ol>
-        <li><code>L_motion</code>: Ditto의 원래 손실. 6 부분(크기 1, 상하·좌우·기울기 각도 66씩, 위치 3, 표정 63)마다 값, 속도(Δ), 가속도(Δ²)의 평균제곱오차와, 첫 프레임이 창 바로 앞 프레임 <code>x_prev</code>와 이어지는지.</li>
-        <li><code>L_sync</code>: 감독 모델 4개(<code>k</code>)의 평균. 묶음 192편 중 음성 조건을 지운 편을 빼고 96편(<code>b</code>)에서 16프레임 창 4개(<code>w</code>)를 뽑아, 같은 편의 음성 창 65개(<code>P_w</code>, 바로 옆 ±1프레임은 제외) 가운데 제때의 것을 고르는 교차 엔트로피입니다.</li>
-        <li><code>ᾱ_t</code>: 확산 단계 <code>t</code>에서 원래 신호가 남은 비율. 잡음이 적은 단계일수록 크게 반영합니다.</li>
-        <li><code>L_sync</code>의 기울기는 <code>x̂₀</code>의 표정 값으로만 흐르고, 머리 각도·위치·크기 값에는 흐르지 않습니다.</li>
-      </ol></div>
+  <div class="paper">
+    <h4>감독 모델 KoNet의 학습 손실</h4>
+    <p>움직임 창 \(\mathbf{m}\)과 음성 창 \(\mathbf{a}\)의 일치 점수를 두 갈래 인코더 \(f_m, f_a\)가 만든 벡터의 코사인으로 정의합니다.</p>
+    <div class="eq">$$ s(\mathbf{m}, \mathbf{a}) = \tau \cdot \cos\!\big(f_m(\mathbf{m}),\, f_a(\mathbf{a})\big), \qquad \tau = e^{\theta} \le 50 \tag{1} $$</div>
+    <p>같은 녹화에서 시간을 민 음성들 사이에서 제때의 음성 \(\mathbf{a}_0\)를 고르는 손실과, 묶음 안 다른 편들 사이에서 자기 짝을 고르는 손실을 함께 씁니다.</p>
+    <div class="eq">$$ \mathcal{L}_{\text{shift}} = -\log \frac{\exp s(\mathbf{m}, \mathbf{a}_0)}{\sum_{c \in \mathcal{C}} \exp s(\mathbf{m}, \mathbf{a}_c)} \tag{2} $$</div>
+    <div class="eq">$$ \mathcal{L}_{\text{batch}} = \tfrac{1}{2}\big[\,\mathrm{CE}(S, I) + \mathrm{CE}(S^{\top}, I)\,\big], \qquad S_{ij} = s(\mathbf{m}_i, \mathbf{a}_{0,j}) \tag{3} $$</div>
+    <div class="eq">$$ \mathcal{L}_{\text{KoNet}} = \mathcal{L}_{\text{shift}} + 0.5\,\mathcal{L}_{\text{batch}} \tag{4} $$</div>
+    <p class="where">여기서 \(\mathbf{m}\)은 움직임 값 16프레임(프레임당 265개)과 프레임 간 변화를 정규화한 것, \(\mathbf{a}\)는 같은 구간의 HuBERT 특징(16 × 1024)입니다. \(\theta\)는 학습되는 온도 매개변수(처음 \(\tau = 10\))입니다. \(\mathcal{C}\)는 \(\mathbf{a}_0\)와 오답 후보의 집합으로, 엄격한 모델은 ±1–3, ±4–8, ±9–15프레임 민 음성에서 2개씩과 같은 녹화의 다른 곳 4개(오답 10개)를, 너그러운 모델은 제때를 ±1프레임 안에서 잡고 ±4프레임 이상 민 음성 4개와 다른 곳 4개(오답 8개)를 씁니다. \(S\)는 묶음 192편의 점수 행렬, \(I\)는 각 행의 정답 번호, \(\mathrm{CE}\)는 교차 엔트로피입니다.</p>
+
+    <h4>MotionDiT의 학습 손실</h4>
+    <p>MotionDiT \(G_\phi\)는 잡음을 섞은 움직임 \(\mathbf{x}_t\)와 조건 \(\mathbf{c}\)(음성, 감정, 눈 상태, 기준 얼굴 점)에서 원래 움직임 \(\hat{\mathbf{x}}_0\)를 바로 예측합니다. Ditto의 원래 손실은 움직임 값을 6 부분 \(g\)로 나누어 값, 속도, 가속도, 첫 프레임의 이어짐을 맞춥니다.</p>
+    <div class="eq">$$ \hat{\mathbf{x}}_0 = G_\phi(\mathbf{x}_t,\, t,\, \mathbf{c}) \tag{5} $$</div>
+    <div class="eq">$$ \mathcal{L}_{\text{motion}} = \sum_{g=1}^{6} \Big[ \mathrm{MSE}\big(\hat{\mathbf{x}}^{g}_0, \mathbf{x}^{g}_0\big) + \mathrm{MSE}\big(\Delta\hat{\mathbf{x}}^{g}_0, \Delta\mathbf{x}^{g}_0\big) + \mathrm{MSE}\big(\Delta^{2}\hat{\mathbf{x}}^{g}_0, \Delta^{2}\mathbf{x}^{g}_0\big) + \mathrm{MSE}\big(\hat{\mathbf{x}}^{g}_{0,1}, \mathbf{x}^{g}_{\text{prev}}\big) \Big] \tag{6} $$</div>
+    <p>KoNet 손실은 예측한 움직임의 16프레임 창이 같은 편의 음성 창 가운데 제때의 것과 가장 잘 맞도록 합니다. 머리 값에는 기울기를 막아(\(\mathrm{sg}\)) 표정 값만 고칩니다.</p>
+    <div class="eq">$$ \tilde{\mathbf{x}}_0 = \big[\,\mathrm{sg}(\hat{\mathbf{x}}^{\text{head}}_0),\ \hat{\mathbf{x}}^{\text{exp}}_0\,\big] \tag{7} $$</div>
+    <div class="eq">$$ \ell_k(b, w) = -\log \frac{\exp s_k\big(\tilde{\mathbf{x}}^{(b)}_0[w],\, \mathbf{a}^{(b)}_w\big)}{\sum_{p \in \mathcal{P}_w} \exp s_k\big(\tilde{\mathbf{x}}^{(b)}_0[w],\, \mathbf{a}^{(b)}_p\big)}, \qquad \mathcal{P}_w = \{\, p : |p - w| \neq 1 \,\} \tag{8} $$</div>
+    <div class="eq">$$ \mathcal{L}_{\text{sync}} = \frac{1}{K} \sum_{k=1}^{K} \frac{\sum_{b \in \mathcal{B}} \bar{\alpha}_{t_b} \cdot \frac{1}{W} \sum_{w} \ell_k(b, w)}{\sum_{b \in \mathcal{B}} \bar{\alpha}_{t_b}} \tag{9} $$</div>
+    <div class="eq">$$ \mathcal{L} = \mathcal{L}_{\text{motion}} + \lambda\, \mathcal{L}_{\text{sync}}, \qquad \lambda = 10^{-4} \tag{10} $$</div>
+    <p class="where">여기서 6 부분은 크기(1), 상하·좌우·기울기 각도(66씩), 위치(3), 표정(63)이고, \(\Delta\)는 프레임 간 차분, \(\mathbf{x}^{g}_{\text{prev}}\)는 창 바로 앞 프레임입니다. \(s_k\)는 식 (1)의 점수를 감독 모델 \(k\)로 계산한 것이며 \(K = 4\)입니다. \(\mathcal{B}\)는 묶음 192편 중 음성 조건을 지우지 않은 96편, \(w\)는 그 편에서 뽑은 16프레임 창 \(W = 4\)개의 시작 위치, \(p\)는 80프레임 창 안의 음성 창 시작 위치(65개)입니다. 바로 옆(±1프레임) 음성 창은 정답과 거의 같아 후보에서 뺍니다. \(\bar{\alpha}_{t}\)는 확산 단계 \(t\)에서 원래 신호가 남은 비율로, 잡음이 적은 단계일수록 크게 반영합니다.</p>
   </div>
   <div class="gap"></div>
   <div class="scroll"><table>
@@ -339,10 +351,12 @@ python evaluation/build_leaderboard.py                               # 리더보
   <div class="two">
     <div class="card"><span class="n">PRIMARY</span><h3>어긋남 0에서 읽은 LSE-C, LSE-D</h3>
       <p>심판은 공개된 고전 SyncNet입니다. 입 주변 5프레임과 같은 구간의 소리를 각각 벡터로 바꿔 거리를 잽니다. 흔히 쓰는 LSE 점수는 소리를 앞뒤로 15프레임까지 밀어 보고 가장 잘 맞는 자리의 값을 씁니다. 그러면 입이 일정하게 늦는 영상도 높은 점수를 받습니다. 이 챌린지는 소리를 밀지 않은 자리의 값만 씁니다.</p>
-      <div class="formula">LSE-D@0 = 제때 소리와의 평균 거리 ↓<br>LSE-C@0 = 31개 자리 거리의 중앙값 − 제때 거리 ↑</div></div>
+      <div class="eq">$$ \begin{aligned} \bar d(\delta) &= \tfrac{1}{N} \textstyle\sum_{i} \lVert v_i - u_{i+\delta} \rVert_2 \\ \text{LSE-D@0} &= \bar d(0) \\ \text{LSE-C@0} &= \operatorname*{median}_{|\delta| \le 15}\, \bar d(\delta) - \bar d(0) \end{aligned} $$</div>
+      <p class="where">\(v_i\), \(u_i\)는 \(i\)번째 5프레임 창의 입 특징과 음성 특징, \(\delta\)는 소리를 민 프레임 수입니다. LSE-D@0은 낮을수록, LSE-C@0은 높을수록 좋습니다.</p></div>
     <div class="card"><span class="n">FIXED OFFSET</span><h3>고정 시간차 지표</h3>
       <p>10월 제출본에서 감독 모델을 평가하려고 정의한 지표를, 심판을 고정하고 생성 영상에 적용했습니다. 5프레임 창마다 제때 소리의 거리 d₀와 소리를 ±t만큼 민 거리 d₋, d₊를 비교하고, 창 → 편 → 화자 순으로 평균합니다. 한국어는 창이 14,700개입니다.</p>
-      <div class="formula">양쪽 다 이김 = (d₀ &lt; d₋ − ε) AND (d₀ &lt; d₊ − ε), 동점은 실패<br>점수 차이 = min(d₋, d₊) − d₀<br>랜덤 오프셋 승률 = ±40~320ms 12개 후보의 평균, 동점 0.5</div></div>
+      <div class="eq">$$ \begin{aligned} \text{Win}_t &= \tfrac{1}{N} \textstyle\sum_{i} \mathbb{1}\big[\, d_i(0) < d_i(\pm t) - \epsilon \,\big] \\ \text{Margin}_t &= \tfrac{1}{N} \textstyle\sum_{i} \big[ \min\{d_i(-t), d_i(t)\} - d_i(0) \big] \\ \text{Random} &= \tfrac{1}{12N} \textstyle\sum_{i} \sum_{\delta \in \Delta} r_i(\delta) \end{aligned} $$</div>
+      <p class="where">\(d_i(\delta) = \lVert v_i - u_{i+\delta} \rVert_2\), \(\epsilon = 10^{-6}\), \(t\)는 1, 2, 3프레임(40, 80, 120ms)입니다. Win은 \(-t\)와 \(+t\) 양쪽을 모두 이겨야 하며 동점은 실패입니다. Random에서 \(\Delta = \pm\{1,2,3,4,6,8\}\)이고, \(r_i(\delta)\)는 \(d_i(\delta) > d_i(0) + \epsilon\)이면 1, 차이가 \(\epsilon\) 이하면 0.5, 아니면 0입니다.</p></div>
   </div>
   <div class="gap"></div>
   <div class="two">
