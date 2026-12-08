@@ -44,6 +44,13 @@ body:
       description: 사용한 데이터셋 이름과 범위. 추가 학습을 하지 않았다면 "없음".
     validations:
       required: true
+  - type: input
+    id: params
+    attributes:
+      label: 매개변수 수
+      description: 영상 한 편을 만들 때 실행하는 신경망 전체의 매개변수 수(음성 인코더, 렌더러·VAE 등 포함, 얼굴 찾기 같은 보조 모델 제외). 예 "4.9억" 또는 "493,376,001". 모르면 비워 두세요.
+    validations:
+      required: false
   - type: checkboxes
     id: rules
     attributes:
