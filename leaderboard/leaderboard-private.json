@@ -2,7 +2,7 @@
  "set": "private",
  "judge": "classic SyncNet (syncnet_v2.model); ranked by Sync-C at the best audio shift (as in the papers), Sync-C@0/D@0 kept",
  "reference": "konet",
- "built": "2026-12-10 02:49",
+ "built": "2026-12-10 04:59",
  "entries": [
   {
    "id": "konet",
@@ -18,6 +18,9 @@
    "params_train_parts": "학습 MotionDiT 4,779만 + 고정 KoNet 1,960만",
    "runtime": 27.2,
    "runtime_gpu": "RTX 5090",
+   "fid": 25.696,
+   "fvd": 107.974,
+   "csim": 0.9543,
    "clips": 60,
    "c_min": 6.3372,
    "d_min": 6.9261,
@@ -78,6 +81,9 @@
    "params_core": "얼굴 렌더러 1억 4,300만",
    "runtime": 33.5,
    "runtime_gpu": "RTX 5090",
+   "fid": 53.792,
+   "fvd": 146.171,
+   "csim": 0.9449,
    "clips": 60,
    "c_min": 6.2959,
    "d_min": 6.6207,
@@ -199,6 +205,9 @@
    "params_train_parts": "학습 U-Net 12억 6,794만 + 고정 15억 1,153만",
    "runtime": 52.0,
    "runtime_gpu": "RTX 5090",
+   "fid": 25.521,
+   "fvd": 130.658,
+   "csim": 0.9511,
    "clips": 60,
    "c_min": 5.8265,
    "d_min": 6.7496,
@@ -307,6 +316,128 @@
    "rank": 3
   },
   {
+   "id": "flashhead",
+   "name": "SoulX-FlashHead Lite",
+   "kind": "baseline",
+   "input": "사진 1장 + 음성",
+   "verified": true,
+   "date": "2026-12-10",
+   "notes": "공개 가중치(Model_Lite, 2026-02). 사진 한 장 입력용 모델, 공식 설정.",
+   "params": 2040429105,
+   "params_core": "DiT 15억 2,686만",
+   "runtime": 37.1,
+   "runtime_gpu": "RTX 5090",
+   "fid": 24.56,
+   "fvd": 83.227,
+   "csim": 0.9351,
+   "clips": 60,
+   "c_min": 5.1561,
+   "d_min": 7.7137,
+   "c0": 4.1967,
+   "d0": 8.673,
+   "closure": 0.7827,
+   "ss0": 0.649,
+   "ss_acc": 0.75,
+   "ss_at0": 0.3,
+   "win1": 0.2999,
+   "win2": 0.4636,
+   "win3": 0.5832,
+   "margin1": -1.4335,
+   "margin2": 0.1515,
+   "margin3": 1.8658,
+   "random": 0.707,
+   "follow": 0.5671,
+   "range": 0.9068,
+   "in_time": 0.333,
+   "late": 0.73,
+   "paired_clips": 60,
+   "diff_c_min": [
+    1.1811,
+    1.008,
+    1.3588,
+    58,
+    2
+   ],
+   "diff_d_min": [
+    -0.7876,
+    -1.0208,
+    -0.5592,
+    9,
+    51
+   ],
+   "diff_c0": [
+    2.1404,
+    1.8401,
+    2.461,
+    60,
+    0
+   ],
+   "diff_d0": [
+    -1.7469,
+    -2.0741,
+    -1.4164,
+    5,
+    55
+   ],
+   "diff_win1": [
+    0.2206,
+    0.1937,
+    0.2477,
+    60,
+    0
+   ],
+   "diff_win2": [
+    0.2415,
+    0.2083,
+    0.2763,
+    60,
+    0
+   ],
+   "diff_win3": [
+    0.1797,
+    0.1518,
+    0.2091,
+    60,
+    0
+   ],
+   "diff_margin1": [
+    1.9559,
+    1.6767,
+    2.2462,
+    59,
+    1
+   ],
+   "diff_margin2": [
+    3.4576,
+    2.9596,
+    4.0032,
+    60,
+    0
+   ],
+   "diff_margin3": [
+    3.134,
+    2.6774,
+    3.5896,
+    60,
+    0
+   ],
+   "diff_random": [
+    0.112,
+    0.0979,
+    0.1271,
+    60,
+    0
+   ],
+   "diff_ss0": [
+    0.1084,
+    0.0843,
+    0.1345,
+    51,
+    9
+   ],
+   "rank": 4
+  },
+  {
    "id": "ditto",
    "name": "Ditto (공식 가중치)",
    "kind": "baseline",
@@ -320,6 +451,9 @@
    "params_train_parts": "학습 MotionDiT 4,779만",
    "runtime": 26.9,
    "runtime_gpu": "RTX 5090",
+   "fid": 27.936,
+   "fvd": 101.998,
+   "csim": 0.9533,
    "clips": 60,
    "c_min": 4.9495,
    "d_min": 7.9905,
@@ -425,7 +559,7 @@
     48,
     12
    ],
-   "rank": 4
+   "rank": 5
   },
   {
    "id": "anitalker",
@@ -439,6 +573,9 @@
    "params_core": "움직임 생성·렌더러 8,650만",
    "runtime": 20.3,
    "runtime_gpu": "RTX 5090",
+   "fid": 76.267,
+   "fvd": 211.909,
+   "csim": 0.9174,
    "clips": 60,
    "c_min": 4.3336,
    "d_min": 8.4358,
@@ -544,7 +681,131 @@
     57,
     3
    ],
-   "rank": 5
+   "rank": 6
+  },
+  {
+   "id": "musetalk",
+   "name": "MuseTalk 1.5",
+   "kind": "baseline",
+   "input": "사진 1장 + 음성",
+   "verified": true,
+   "date": "2026-12-10",
+   "notes": "공개 가중치. 사진을 정지 영상으로 넣음.",
+   "params": 941810091,
+   "params_core": "U-Net 8억 4,995만",
+   "params_train": "13억 3,204만",
+   "params_train_parts": "학습 U-Net·판별기 8억 5,547만 + 고정 4억 7,657만",
+   "runtime": 52.4,
+   "runtime_gpu": "RTX 5090",
+   "fid": 22.504,
+   "fvd": 140.823,
+   "csim": 0.8343,
+   "clips": 60,
+   "c_min": 3.9057,
+   "d_min": 8.5012,
+   "c0": 1.7298,
+   "d0": 10.6771,
+   "closure": 0.5812,
+   "ss0": 0.4189,
+   "ss_acc": 0.4001,
+   "ss_at0": 0.1167,
+   "win1": 0.2057,
+   "win2": 0.277,
+   "win3": 0.3483,
+   "margin1": -1.9087,
+   "margin2": -2.494,
+   "margin3": -1.6059,
+   "random": 0.5626,
+   "follow": 0.6298,
+   "range": 0.9401,
+   "in_time": 0.083,
+   "late": 1.3,
+   "paired_clips": 60,
+   "diff_c_min": [
+    2.4314,
+    2.2666,
+    2.6027,
+    60,
+    0
+   ],
+   "diff_d_min": [
+    -1.5751,
+    -1.7581,
+    -1.3927,
+    2,
+    58
+   ],
+   "diff_c0": [
+    4.6074,
+    4.1621,
+    5.0486,
+    60,
+    0
+   ],
+   "diff_d0": [
+    -3.751,
+    -4.1359,
+    -3.3718,
+    0,
+    60
+   ],
+   "diff_win1": [
+    0.3148,
+    0.2882,
+    0.3417,
+    60,
+    0
+   ],
+   "diff_win2": [
+    0.4281,
+    0.3892,
+    0.4676,
+    60,
+    0
+   ],
+   "diff_win3": [
+    0.4146,
+    0.3719,
+    0.4605,
+    60,
+    0
+   ],
+   "diff_margin1": [
+    2.4311,
+    2.22,
+    2.6466,
+    60,
+    0
+   ],
+   "diff_margin2": [
+    6.1031,
+    5.4964,
+    6.6843,
+    60,
+    0
+   ],
+   "diff_margin3": [
+    6.6057,
+    5.9391,
+    7.2683,
+    60,
+    0
+   ],
+   "diff_random": [
+    0.2564,
+    0.2291,
+    0.2841,
+    60,
+    0
+   ],
+   "diff_ss0": [
+    0.3386,
+    0.2982,
+    0.3787,
+    60,
+    0
+   ],
+   "rank": 7
   },
   {
    "id": "recorded",
@@ -554,6 +815,7 @@
    "verified": true,
    "date": "2026-12-10",
    "notes": "비공개 Test 편의 원래 영상. 순위에 넣지 않는 기준점.",
+   "csim": 0.925,
    "clips": 60,
    "c_min": 5.1447,
    "d_min": 7.585,
@@ -662,8 +924,6 @@
   }
  ],
  "pending": [
-  "VideoReTalking",
-  "SoulX-FlashHead Lite",
-  "MuseTalk 1.5"
+  "VideoReTalking"
  ]
 }
