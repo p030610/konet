@@ -2,10 +2,12 @@
 
 Judge: the classic SyncNet (syncnet_v2.model, Chung & Zisserman 2016), read WITHOUT shifting the audio.
 Per clip it records
+  c_min, d_min    Sync-C / Sync-D as in the papers (syncnet_python): median minus smallest / smallest value of the clip's
+                  mean lip-audio distance over audio shifts of -15..+15 frames (the ranking uses c_min)
   c0, d0          Sync-C@0 / Sync-D@0: median minus in-time value / in-time value of the clip's mean lip-audio
                   distance over audio shifts -15..+15 frames (shifted audio outside the clip counts as zeros, as in
                   syncnet_python)
-  c_min, offset   the usual shift-forgiving Sync-C and the shift where the distance is smallest (for information)
+  offset          the shift where the distance is smallest (0 = mouth in time)
   win1..win3      share of 5-frame windows whose in-time distance beats BOTH the audio shifted by -d and +d frames
                   (d = 1, 2, 3 frames = 40, 80, 120 ms; a tie within 1e-6 counts as a loss)
   margin1..3      mean of min(distance at -d, distance at +d) - in-time distance over those windows
@@ -19,6 +21,7 @@ Usage:
   python evaluation/score_submission.py <video folder> --name "<team / method>" [--out result.json] [--cpu]
   <video folder> holds <slug>.mp4 for every clip in dataset/korean60/cases.json: 25 fps, at least 250 frames
   (frames after 250 are ignored), one face. The video's own audio is ignored; the clip's audio.wav is used.
+  --set hdtf75 scores the English HDTF set (dataset/hdtf75) the same way.
 Needs: evaluation/judge/syncnet_v2.model (python evaluation/download_judge.py) and the inputs unpacked to
 dataset/korean60/inputs (python evaluation/unpack_inputs.py).
 """
@@ -108,7 +111,7 @@ def sync_measures(table: np.ndarray, valid: np.ndarray) -> dict[str, float]:
     curve = table.mean(0)
     best = int(curve.argmin())
     out = dict(c0=float(np.median(curve) - curve[SHIFT]), d0=float(curve[SHIFT]), c_min=float(np.median(curve) - curve[best]),
-               offset=best - SHIFT, curve=[round(float(v), 4) for v in curve])
+               d_min=float(curve[best]), offset=best - SHIFT, curve=[round(float(v), 4) for v in curve])
     centre, rank = table[:, SHIFT], []
     for d in RANDOM_SHIFTS:
         minus, plus = table[:, SHIFT - d], table[:, SHIFT + d]
@@ -183,11 +186,16 @@ def main() -> None:
     parser.add_argument("--out", type=Path, default=Path("result.json"))
     parser.add_argument("--cpu", action="store_true")
     parser.add_argument("--no-mouth", action="store_true", help="skip the landmark measures (faster)")
+    parser.add_argument("--set", default="korean60", choices=["korean60", "hdtf75", "hdtf18"],
+                        help="evaluation set: korean60 (main leaderboard) or hdtf75 (English HDTF leaderboard); hdtf18 = its first 18 clips")
     args = parser.parse_args()
+    data = ROOT / "dataset" / args.set
     device = "cpu" if args.cpu or not torch.cuda.is_available() else "cuda"
-    cases = json.loads((DATA / "cases.json").read_text("utf-8"))
-    with np.load(DATA / "reference_mouth.npz") as pack:
-        reference = {str(s): o.astype(np.float64) for s, o in zip(pack["slug"], pack["opening"])}
+    cases = json.loads((data / "cases.json").read_text("utf-8"))
+    reference = {}
+    if (data / "reference_mouth.npz").is_file():
+        with np.load(data / "reference_mouth.npz") as pack:
+            reference = {str(s): o.astype(np.float64) for s, o in zip(pack["slug"], pack["opening"])}
     network = SyncNet(num_layers_in_fc_layers=1024).to(device).eval()
     state = network.state_dict()
     for key, value in torch.load(JUDGE, map_location="cpu", weights_only=True).items():
@@ -211,7 +219,7 @@ def main() -> None:
             problems.append(f"{slug}: {len(frames)} frames, need {FRAMES}")
             continue
         frames = frames[:FRAMES]
-        rate, audio = wavfile.read(DATA / "inputs" / slug / "audio.wav")
+        rate, audio = wavfile.read(data / "inputs" / slug / "audio.wav")
         assert rate == 16000, (slug, rate)
         try:
             crops, share = face_crops(detector, frames)
@@ -220,16 +228,16 @@ def main() -> None:
             continue
         table, valid = distances(network, crops, audio, device)
         row = dict(speaker=case["speaker"], face_found=round(share, 3), **sync_measures(table, valid))
-        if aligner is not None:
+        if aligner is not None and slug in reference:
             row.update(mouth_measures(aligner, frames, reference[slug], loudness(audio, len(reference[slug]))))
         clips[slug] = row
-        print(f"[{number:2d}/{len(cases)}] {slug}  Sync-C@0 {row['c0']:.2f}  Sync-D@0 {row['d0']:.2f}  ({time.time() - started:.0f} s)", flush=True)
-    result = dict(name=args.name, set="korean60", judge="syncnet_v2.model", scored=time.strftime("%Y-%m-%d"),
+        print(f"[{number:2d}/{len(cases)}] {slug}  Sync-C {row['c_min']:.2f}  Sync-D {row['d_min']:.2f}  (@0 {row['c0']:.2f} / {row['d0']:.2f}, {time.time() - started:.0f} s)", flush=True)
+    result = dict(name=args.name, set=args.set, judge="syncnet_v2.model", scored=time.strftime("%Y-%m-%d"),
                   complete=not problems, problems=problems, clips=clips)
     args.out.write_text(json.dumps(result, ensure_ascii=False), "utf-8")
     if clips:
         mean = lambda key: np.mean([c[key] for c in clips.values() if key in c])  # noqa: E731
-        print(f"== {len(clips)}/{len(cases)} clips  Sync-C@0 {mean('c0'):.3f}  Sync-D@0 {mean('d0'):.3f}  80ms win {100 * mean('win2'):.1f}%  -> {args.out}")
+        print(f"== {len(clips)}/{len(cases)} clips  Sync-C {mean('c_min'):.3f}  Sync-D {mean('d_min'):.3f}  Sync-C@0 {mean('c0'):.3f}  Sync-D@0 {mean('d0'):.3f}  80ms win {100 * mean('win2'):.1f}%  -> {args.out}")
     for line in problems:
         print("problem:", line)
 

@@ -39,7 +39,9 @@ def main() -> None:
     parser.add_argument("--latentsync", type=Path, required=True, help="LatentSync 1.5 repository (code and configs)")
     parser.add_argument("--weights", type=Path, required=True, help="stable_syncnet.pt")
     parser.add_argument("--out", type=Path, default=Path("stablesyncnet.json"))
+    parser.add_argument("--set", default="korean60", choices=["korean60", "hdtf75", "hdtf18"])
     args = parser.parse_args()
+    data = DATA.parent / args.set
     videos, weights, out = args.videos.resolve(), args.weights.resolve(), args.out.resolve()
     os.chdir(args.latentsync)  # LatentSync reads configs/audio.yaml and its face models by relative path
     sys.path.insert(0, str(args.latentsync.resolve()))
@@ -61,7 +63,7 @@ def main() -> None:
     processor = ImageProcessor(resolution=256, device=device)
     mel_window = math.ceil(WINDOW / 5 * 16)
 
-    cases = json.loads((DATA / "cases.json").read_text("utf-8"))
+    cases = json.loads((data / "cases.json").read_text("utf-8"))
     slugs = [c["slug"] if isinstance(c, dict) else c for c in (cases["cases"] if isinstance(cases, dict) else cases)]
     clips, problems = {}, []
     for number, slug in enumerate(slugs, 1):
@@ -96,7 +98,7 @@ def main() -> None:
         first = next(f for f in faces if f is not None)
         faces = [first if f is None else f for f in faces]
         pixels = processor.process_images(torch.stack(faces)).to(device)  # [250, 3, 256, 256], -1..1
-        wave, _ = librosa.load(str(DATA / "inputs" / slug / "audio.wav"), sr=16000)
+        wave, _ = librosa.load(str(data / "inputs" / slug / "audio.wav"), sr=16000)
         mel = torch.from_numpy(melspectrogram(wave)).float()  # [80, steps]
         starts = list(range(0, FRAMES - WINDOW + 1, STRIDE))
         audio_starts = [f for f in range(0, FRAMES - WINDOW + 1) if int(80.0 * f / 25) + mel_window <= mel.shape[1]]
@@ -124,7 +126,7 @@ def main() -> None:
                        "ss_offset": int(np.nanargmax(curve)) - SHIFT, "ss_missed_frames": missed}
         print(f"{number:2d}/{len(slugs)} {slug} ss0 {clips[slug]['ss0']:.3f} acc {clips[slug]['ss_acc']:.2f} "
               f"offset {clips[slug]['ss_offset']:+d} missed {missed} {time.time() - started:.1f}s", flush=True)
-    result = {"judge": "stable_syncnet.pt (LatentSync 1.5)", "set": "korean60", "complete": not problems and len(clips) == len(slugs),
+    result = {"judge": "stable_syncnet.pt (LatentSync 1.5)", "set": args.set, "complete": not problems and len(clips) == len(slugs),
               "problems": problems, "clips": clips}
     out.write_text(json.dumps(result, ensure_ascii=False), "utf-8")
     values = [c["ss0"] for c in clips.values()]

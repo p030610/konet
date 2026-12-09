@@ -39,12 +39,24 @@ GPU에서 돌리기를 권합니다(`--cpu`로도 돌지만 오래 걸립니다)
 
 | 값 | 뜻 |
 |---|---|
-| `c0`, `d0` | Sync-C@0 ↑, Sync-D@0 ↓. 고전 SyncNet을 소리를 밀지 않은 자리에서 읽은 값(Sync-C, Sync-D는 Wav2Lip 논문의 LSE-C, LSE-D와 같은 값). **순위는 Sync-C@0** |
+| `c_min`, `d_min` | Sync-C ↑, Sync-D ↓. 고전 SyncNet으로 소리를 ±15프레임까지 밀어 보고 가장 잘 맞는 자리에서 읽은 값으로, 논문(syncnet_python)과 같은 방식입니다(Wav2Lip 논문의 LSE-C, LSE-D와 같은 값). **순위는 Sync-C** |
+| `c0`, `d0` | Sync-C@0 ↑, Sync-D@0 ↓. 소리를 밀지 않은 자리(시간차 0)에서 읽은 값. 입이 늦게 움직이면 여기서 점수를 잃습니다 |
+| `offset` | 가장 잘 맞는 시간차(0이면 입이 제때) |
 | `win1`~`win3`, `margin1`~`margin3` | 5프레임 창마다 제때 소리가 ±40/80/120ms 민 소리를 양쪽 다 이긴 비율, 그 점수 차이 |
 | `random` | ±40~320ms 12개 후보에 대한 평균 승률 |
 | `follow`, `closure`, `range` | 얼굴 특징점으로 잰 입 벌림: 실제 녹화 따라가기, 다물어야 할 때 다문 비율, 움직임 폭 |
 
 보조 지표로 운영자가 StableSyncNet(LatentSync 1.5 공개 가중치) 점수도 잽니다(`evaluation/score_stablesyncnet.py`, LatentSync 1.5 코드와 `stable_syncnet.pt` 필요). `ss0`는 소리를 밀지 않은 자리의 영상·음성 코사인 유사도, `ss_acc`는 그 값이 0.5를 넘는 창의 비율, `ss_offset`은 가장 잘 맞는 시간차입니다. LatentSync 1.5와 MuseTalk 1.5가 이 계열의 SyncNet을 학습 손실로 썼으므로 순위에는 쓰지 않습니다.
+
+화질 지표로 운영자가 FID와 FVD도 잽니다(`evaluation/score_quality.py`). 실제 녹화와 비교한 값이며 낮을수록 좋습니다. 모델마다 화면 구성이 달라 얼굴 부분만 잘라서(S3FD 얼굴 상자의 1.4배) 비교합니다. FID는 250프레임을 Inception-v3(pytorch-fid)로, FVD는 16프레임 창 15개를 I3D(StyleGAN-V의 `i3d_torchscript.pt`)로 잽니다.
+
+## 4-1. 영어 HDTF 리더보드
+
+주 리더보드는 한국어 60편이고, 영어 보조 리더보드로 HDTF 75편(학습에 쓰지 않은 HDTF 검증 녹화 18개에서 겹치지 않는 10초 구간을 녹화당 최대 6개, 17명)이 있습니다. 규칙과 영상 형식은 같고, 채점은 같은 스크립트에 `--set hdtf75`를 붙입니다.
+
+```bash
+python evaluation/score_submission.py <영상 폴더> --set hdtf75 --name "팀 이름 · 방법 이름" --out result-hdtf75.json
+```
 
 ## 5. 제출
 
