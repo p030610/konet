@@ -331,8 +331,9 @@ footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 0 0
     <thead><tr><th>용도</th><th>데이터</th><th>규모</th><th>비고</th></tr></thead>
     <tbody>
       <tr><td>평가 (주)</td><td>AIHub 립리딩(입모양) 음성인식 데이터, 개발 화자</td><td>5명 × 12편 × 10초 = 60편</td><td>학습에 쓰지 않은 화자. 정면 카메라</td></tr>
-      <tr><td>평가 (보조)</td><td>HDTF, VoxCeleb2 검증 분할</td><td>18편, 67편</td><td>편당 10초 이하</td></tr>
-      <tr><td>학습</td><td>AIHub 한국어, 애니메이션(TA2.0), HDTF·VoxCeleb2 학습 분할</td><td>뽑는 비율 35 / 35 / 30</td><td>감독 모델은 한국어와 영어로, MotionDiT는 세 가지 모두로 학습. 평가 화자는 어느 쪽에도 없음</td></tr>
+      <tr><td>평가 (보조)</td><td>HDTF 검증 녹화 18개(영어 리더보드), VoxCeleb2 검증 분할</td><td>75편, 67편</td><td>편당 10초 이하</td></tr>
+      <tr><td>비공개 테스트</td><td>AIHub 립리딩(입모양) 음성인식 데이터, 학습과 평가에 쓰지 않은 다른 화자</td><td>5명 × 녹화 4개 × 10초 구간 3개 = 60편</td><td>공개하지 않음. 주최 측 모델의 설정 선택과 재검증에만 씀</td></tr>
+      <tr><td>학습</td><td>AIHub 한국어, 애니메이션(TA2.0), HDTF·VoxCeleb2 학습 분할</td><td>뽑는 비율 35 / 35 / 30</td><td>감독 모델은 한국어와 영어로, MotionDiT는 세 가지 모두로 학습. 평가 화자와 비공개 테스트 화자는 어느 쪽에도 없음</td></tr>
     </tbody>
   </table></div>
   <div class="gap"></div>
