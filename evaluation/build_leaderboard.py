@@ -1,7 +1,7 @@
 """Builds leaderboard/leaderboard.json from the scored entries in leaderboard/entries/*.json.
 
 An entry is the result.json of evaluation/score_submission.py plus a "meta" block written by the organizer:
-  {"meta": {"id": "...", "name": "...", "kind": "official" | "participant" | "reference", "input": "...",
+  {"meta": {"id": "...", "name": "...", "kind": "organizer" | "baseline" | "participant" | "reference", "input": "...",
             "verified": true, "date": "YYYY-MM-DD", "link": "...", "notes": "..."},
    "clips": {slug: {...}}}            or  "runs": [{slug: {...}}, ...]  (several training seeds: averaged per clip)
 Ranking (since 2026-12-09) uses Sync-C as in the papers (syncnet_python): the audio may be shifted by up to +-15 frames and the
@@ -14,9 +14,13 @@ similarity at the true timing), ss_acc (share of windows above 0.5) and ss_at0 (
 over clips; ss0 is also compared with the reference entry.
 Every entry is also compared clip by clip with the reference entry (the organizer's KoNet model): mean of
 (KoNet minus entry) with a bootstrap 95% interval over clips (4,000 draws) and the number of clips ahead / behind.
-Two sets: korean60 (leaderboard/entries -> leaderboard/leaderboard.json, the main leaderboard) and hdtf75
-(leaderboard/entries-hdtf75 -> leaderboard/leaderboard-hdtf75.json, the English HDTF leaderboard).
+An entry with meta.unranked (a text giving the reason) is listed without a rank; "reference" rows are never ranked.
+Sets: korean60 (leaderboard/entries -> leaderboard/leaderboard.json, the public development set), hdtf75
+(leaderboard/entries-hdtf75 -> leaderboard/leaderboard-hdtf75.json, the English HDTF board) and private (the hidden
+private test, the official ranking: per-clip entries stay in a folder outside the repository, given with --entries,
+and only the aggregate rows are written to leaderboard/leaderboard-private.json).
 Usage: python evaluation/build_leaderboard.py [--set korean60|hdtf75] [--reference konet]
+       python evaluation/build_leaderboard.py --set private --entries <folder outside the repository>
 """
 from __future__ import annotations
 

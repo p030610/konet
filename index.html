@@ -237,14 +237,22 @@ footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 0 0
   <p class="note">이 표는 개발 중의 비교로, 학습 시드 1701 하나를 머리 움직임을 녹화에서 따라가는 설정으로 렌더해 잰 값입니다. 제출 설정은 시드 세 개로 다시 학습하고 챌린지 규칙대로 사진 한 장과 음성만으로 렌더해 리더보드에 평균을 실었습니다(Sync-C@0 6.28, Sync-D@0 7.08).</p>
   <h3 style="text-align:center; margin-top:40px">비교한 공개 모델</h3>
   <div class="scroll"><table>
-    <thead><tr><th>모델</th><th>방식</th><th>실행 조건</th></tr></thead>
+    <thead><tr><th>모델</th><th>방식</th><th>실행 조건</th><th>비공개 Test</th></tr></thead>
     <tbody>
-      <tr><td>Ditto (공식 가중치)</td><td>음성에서 움직임 값을 만들고 렌더러가 그림</td><td>챌린지의 기준 코드. 우리와 같은 렌더러, 같은 설정, 가중치만 다름</td></tr>
-      <tr><td>LatentSync 1.5</td><td>화면 단계의 확산 모델, 화면을 보는 감독 손실로 학습</td><td>공개 가중치. 사진을 정지 영상으로 넣음</td></tr>
-      <tr><td>VideoReTalking</td><td>입 주변을 다시 그리는 여러 단계 모델</td><td>공개 가중치. 사진을 정지 영상으로 넣음</td></tr>
-      <tr><td>MuseTalk 1.5</td><td>입 주변을 한 번에 채워 그리는 모델</td><td>공개 가중치. 사진을 정지 영상으로 넣음</td></tr>
+      <tr><td>Ditto (공식 가중치)</td><td>음성에서 움직임 값을 만들고 렌더러가 그림</td><td>챌린지의 기준 코드. 우리와 같은 렌더러, 같은 설정, 가중치만 다름</td><td>실행</td></tr>
+      <tr><td>LatentSync 1.5</td><td>화면 단계의 확산 모델, 화면을 보는 감독 손실로 학습</td><td>공개 가중치. 사진을 정지 영상으로 넣음</td><td>실행</td></tr>
+      <tr><td>VideoReTalking</td><td>입 주변을 다시 그리는 여러 단계 모델</td><td>공개 가중치. 사진을 정지 영상으로 넣음</td><td>실행</td></tr>
+      <tr><td>MuseTalk 1.5</td><td>입 주변을 한 번에 채워 그리는 모델</td><td>공개 가중치. 사진을 정지 영상으로 넣음</td><td>실행</td></tr>
+      <tr><td>SadTalker</td><td>음성에서 3D 얼굴 움직임 값(표정, 머리)을 만들고 얼굴 렌더러가 그림</td><td>공개 가중치(256 모델). 사진 한 장 입력, <code>--still --preprocess full</code></td><td>실행</td></tr>
+      <tr><td>SoulX-FlashHead Lite</td><td>사진과 음성에서 영상을 만드는 확산 변환기(DiT)</td><td>공개 가중치(Model_Lite). 사진 한 장 입력, 공식 설정</td><td>실행</td></tr>
+      <tr><td>AniTalker</td><td>음성에서 움직임 표현을 확산 모델로 만들고 렌더러가 그림</td><td>공개 가중치. 사진 한 장 입력, 공식 설정</td><td>실행</td></tr>
+      <tr><td>Sonic</td><td>U-Net 영상 확산 모델</td><td>공개 가중치(비상업 라이선스). 사진 한 장 입력, 공식 데모 설정</td><td>–</td></tr>
+      <tr><td>Hallo</td><td>U-Net 영상 확산 모델</td><td>공개 가중치. 사진 한 장 입력, 공식 설정</td><td>–</td></tr>
+      <tr><td>EchoMimic</td><td>U-Net 영상 확산 모델</td><td>공개 가중치(음성 구동 기본 모델). 공식 설정에서 fps만 25</td><td>–</td></tr>
+      <tr><td>AniPortrait</td><td>음성에서 얼굴 점과 머리 움직임을 예측한 뒤 U-Net 확산 모델이 그림</td><td>공개 가중치. 머리 움직임도 음성에서 예측</td><td>–</td></tr>
     </tbody>
   </table></div>
+  <p class="note">11개 모델 모두 공개 개발 세트(한국어 60편)와 HDTF 75편에서 주최 측이 돌렸습니다. Sonic, Hallo, EchoMimic, AniPortrait는 한 편을 만드는 데 2~6분이 걸려 비공개 Test에서는 아직 돌리지 않았습니다. 모델별 실행 명령과 조건은 저장소의 <code>baseline/README.md</code>에 있습니다.</p>
   <details>
     <summary>10월 제출본에서 달라진 점</summary>
     <div>
@@ -503,7 +511,6 @@ python evaluation/build_leaderboard.py                               # 리더보
   <div class="prose" style="margin-top:22px"><ul>
     <li>LatentSync는 논문에 따르면 VoxCeleb2와 HDTF로 학습했고, 렌더된 화면에 감독 손실을 직접 걸었습니다.</li>
     <li>실제 녹화에서 뽑은 움직임을 사진 한 장으로 우리 렌더러에 그대로 넣어도 HDTF에서 Sync-C가 7.82로, 녹화(8.86)보다 낮습니다. 움직임이 완벽해도 렌더러를 거치며 점수가 깎이므로, 다음 단계는 렌더된 화면을 직접 감독하는 손실입니다.</li>
-    <li>MuseTalk의 영어 사진 입력 결과는 아직 다 돌리지 못해 표에서 뺐습니다.</li>
   </ul></div>
 </section>
 

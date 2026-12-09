@@ -1,6 +1,8 @@
-"""Scores a KoNet challenge submission: 60 generated videos of the Korean evaluation set.
+"""Scores a KoNet challenge submission: the generated videos of one set (default: the 60 clips of the public Korean
+development set, dataset/korean60).
 
-Judge: the classic SyncNet (syncnet_v2.model, Chung & Zisserman 2016), read WITHOUT shifting the audio.
+Judge: the classic SyncNet (syncnet_v2.model, Chung & Zisserman 2016). The ranking value is Sync-C as in the papers
+(best audio shift within +-15 frames); the values read without shifting the audio (@0) are recorded next to it.
 Per clip it records
   c_min, d_min    Sync-C / Sync-D as in the papers (syncnet_python): median minus smallest / smallest value of the clip's
                   mean lip-audio distance over audio shifts of -15..+15 frames (the ranking uses c_min)
@@ -22,6 +24,8 @@ Usage:
   <video folder> holds <slug>.mp4 for every clip in dataset/korean60/cases.json: 25 fps, at least 250 frames
   (frames after 250 are ignored), one face. The video's own audio is ignored; the clip's audio.wav is used.
   --set hdtf75 scores the English HDTF set (dataset/hdtf75) the same way.
+  --set private --data <folder> is what the organizer's grader runs on the hidden private test (the official ranking);
+  that folder (cases.json, inputs/, reference_mouth.npz) exists only on the grader and is never released.
 Needs: evaluation/judge/syncnet_v2.model (python evaluation/download_judge.py) and the inputs unpacked to
 dataset/korean60/inputs (python evaluation/unpack_inputs.py).
 """
