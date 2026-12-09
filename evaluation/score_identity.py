@@ -31,7 +31,8 @@ def largest(app, bgr):
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("videos", type=Path, nargs="+")
-    parser.add_argument("--set", default="korean60", choices=["korean60", "hdtf75", "hdtf18"])
+    parser.add_argument("--set", default="korean60", choices=["korean60", "hdtf75", "hdtf18", "private"])
+    parser.add_argument("--data", type=Path, default=None, help="dataset folder when it is not under dataset/<set> (hidden private test)")
     parser.add_argument("--models", type=Path, required=True)
     parser.add_argument("--out", type=Path, default=Path("identity.json"))
     args = parser.parse_args()
@@ -39,7 +40,7 @@ def main() -> None:
     app = FaceAnalysis(name="buffalo_l", root=str(args.models), allowed_modules=["detection", "recognition"],
                        providers=["CUDAExecutionProvider", "CPUExecutionProvider"])
     app.prepare(ctx_id=0, det_size=(640, 640))
-    data = ROOT / "dataset" / args.set
+    data = args.data or ROOT / "dataset" / args.set
     cases = json.loads((data / "cases.json").read_text("utf-8"))
     photos = {c["slug"]: largest(app, cv2.imread(str(data / "inputs" / c["slug"] / "source.png"))) for c in cases}
     result = json.loads(args.out.read_text("utf-8")) if args.out.is_file() else {}

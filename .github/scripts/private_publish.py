@@ -33,6 +33,10 @@ meta = dict(id=f"sub-{issue}", name=run.get("name", f"submission {issue}"), kind
             verified=True, date=time.strftime("%Y-%m-%d"), notes=f"참가 제출 #{issue} ({author}), 주최 측 채점기에서 실행")
 if len(run["clips"]) < 60:  # a model that skips clips would otherwise be averaged over the easy ones only
     meta["unranked"] = f"60편 중 {len(run['clips'])}편만 만들어져 순위에서 뺌"
+for extra, key in ((res.with_name(f"{issue}.quality.json"), ("fid", "fvd")), (res.with_name(f"{issue}.identity.json"), ("csim",))):
+    if extra.is_file():  # score_quality.py / score_identity.py write one entry, named after the video folder
+        values = next(iter(json.loads(extra.read_text("utf-8")).values()), {})
+        meta.update({k: values[k] for k in key if values.get(k) is not None})
 entries = Path("/srv/private/entries"); entries.mkdir(parents=True, exist_ok=True)
 (entries / f"sub-{issue}.json").write_text(json.dumps({"meta": meta, "judge": run["judge"], "set": "private", "clips": run["clips"]},
                                                       ensure_ascii=False), "utf-8")
@@ -49,7 +53,7 @@ for attempt in range(3):  # main may have moved meanwhile
         break
     time.sleep(5)
 fmt = lambda k, n=2: "–" if row.get(k) is None else f"{row[k]:.{n}f}"
-comment(f"비공개 Test 채점이 끝났습니다 ({row['clips']}편).\n\n| 순위 | Sync-C ↑ | Sync-D ↓ | Sync-C@0 ↑ | Sync-D@0 ↓ | SS@0 ↑ |\n|---|---|---|---|---|---|\n"
-        f"| {row.get('rank', '참고')} | {fmt('c_min')} | {fmt('d_min')} | {fmt('c0')} | {fmt('d0')} | {fmt('ss0', 3)} |\n\n"
+comment(f"비공개 Test 채점이 끝났습니다 ({row['clips']}편).\n\n| 순위 | Sync-C ↑ | Sync-D ↓ | Sync-C@0 ↑ | Sync-D@0 ↓ | SS@0 ↑ | FID ↓ | FVD ↓ | CSIM ↑ |\n|---|---|---|---|---|---|---|---|---|\n"
+        f"| {row.get('rank', '참고')} | {fmt('c_min')} | {fmt('d_min')} | {fmt('c0')} | {fmt('d0')} | {fmt('ss0', 3)} | {fmt('fid', 1)} | {fmt('fvd', 1)} | {fmt('csim', 3)} |\n\n"
         "리더보드의 '비공개 Test' 표에 올렸습니다. 편별 결과와 영상은 공개하지 않습니다.")
 print("published", meta["id"])

@@ -92,7 +92,7 @@ python evaluation/score_quality.py <실제 녹화 폴더> <생성 영상 폴더>
 - FVD: 겹치지 않는 16프레임 창(편당 15개)을 224×224로 맞춰 I3D(StyleGAN-V, DIGAN의 TorchScript I3D, `i3d_torchscript.pt`) 특징끼리 비교합니다.
 
 실제 녹화의 특징은 `--out` 옆에 `<set>-real-features.npz`로 저장해 두고 다시 씁니다. 결과는 생성 영상 폴더 이름마다 `fid`, `fvd`, `frames`, `windows`, `problems`로 `--out` 파일에 더해집니다. pytorch-fid와 face-alignment가 필요합니다.
-실제 녹화 영상은 이 저장소에 없으므로 리더보드의 FID와 FVD는 운영자가 잽니다. 이 스크립트는 공개 보드(`korean60`, `hdtf75`)에만 쓰며 `--set private`은 받지 않습니다.
+실제 녹화 영상은 이 저장소에 없으므로 리더보드의 FID와 FVD는 운영자가 잽니다. 비공개 Test는 채점기가 `--set private --data <비공개 폴더>`로 같은 방법으로 재며, 그 세트의 실제 녹화 60편이 기준입니다.
 
 ## 4. score_identity.py: 얼굴 유지 (CSIM)
 
@@ -101,7 +101,7 @@ python evaluation/score_identity.py <영상 폴더> [<영상 폴더> ...] --mode
 ```
 
 insightface의 buffalo_l 모델(SCRFD det_10g 얼굴 찾기, ArcFace w600k_r50 얼굴 인식)로 입력 사진(`source.png`)과, 앞 250프레임에서 5프레임마다 한 장씩 뽑은 50프레임의 가장 큰 얼굴을 벡터로 바꿉니다. 편의 CSIM은 프레임 벡터와 사진 벡터의 코사인 유사도 평균이고, 모델의 CSIM은 편 평균입니다. 높을수록 좋습니다(1 = 같은 얼굴 벡터). 얼굴을 찾지 못한 프레임은 빼고 그 수를 `frames_without_face`로 셉니다.
-입력 사진을 쓰므로 먼저 `unpack_inputs.py`를 실행합니다. 결과는 폴더 이름마다 `csim`, `clips`, `frames_without_face`, `problems`, `per_clip`으로 `--out` 파일에 더해집니다. 이 스크립트도 공개 보드에만 쓰며 `--set private`은 받지 않습니다.
+입력 사진을 쓰므로 먼저 `unpack_inputs.py`를 실행합니다. 결과는 폴더 이름마다 `csim`, `clips`, `frames_without_face`, `problems`, `per_clip`으로 `--out` 파일에 더해집니다. 비공개 Test는 채점기가 `--set private --data <비공개 폴더>`로 같은 방법으로 잽니다.
 
 ## 5. build_leaderboard.py: 리더보드 만들기
 

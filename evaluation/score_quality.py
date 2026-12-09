@@ -120,11 +120,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("real", type=Path)
     parser.add_argument("generated", type=Path, nargs="+")
-    parser.add_argument("--set", default="korean60", choices=["korean60", "hdtf75", "hdtf18"])
+    parser.add_argument("--set", default="korean60", choices=["korean60", "hdtf75", "hdtf18", "private"])
+    parser.add_argument("--data", type=Path, default=None, help="dataset folder when it is not under dataset/<set> (hidden private test)")
     parser.add_argument("--i3d", type=Path, required=True)
     parser.add_argument("--out", type=Path, default=Path("quality.json"))
     args = parser.parse_args()
-    slugs = [c["slug"] for c in json.loads((ROOT / "dataset" / args.set / "cases.json").read_text("utf-8"))]
+    slugs = [c["slug"] for c in json.loads(((args.data or ROOT / "dataset" / args.set) / "cases.json").read_text("utf-8"))]
     features = Features(args.i3d, "cuda" if torch.cuda.is_available() else "cpu")
     cache = args.out.with_name(f"{args.set}-real-features.npz")
     if cache.is_file():
