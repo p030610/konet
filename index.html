@@ -462,7 +462,7 @@ python evaluation/build_leaderboard.py                               # 리더보
   <p class="sub">영상이 아니라 모델을 제출합니다. 주최 측 채점기가 공개하지 않는 비공개 Test 60편으로 영상을 만들고, 공개된 채점 코드로 채점해 공식 순위에 올립니다.</p>
   <div class="cards four">
     <div class="card"><span class="n">01 · 준비</span><h3>개발 세트로 맞추기</h3><p>저장소를 받고 <code>python evaluation/unpack_inputs.py</code>로 공개 개발 세트 60편의 사진과 음성을, <code>python evaluation/download_judge.py</code>로 심판 SyncNet을 받아 직접 만들고 채점해 봅니다.</p></div>
-    <div class="card"><span class="n">02 · 생성</span><h3>모델 묶기</h3><p><code>setup.sh</code>(설치·가중치 내려받기, 네트워크 사용 가능, 90분)와 <code>run.sh &lt;입력&gt; &lt;출력&gt;</code>(네트워크 없이 60편 생성, 4시간)을 공개 저장소에 둡니다. 편마다 25fps, 250프레임 이상. 예제: <code>examples/still-photo-submission/</code>.</p></div>
+    <div class="card"><span class="n">02 · 생성</span><h3>모델 묶기</h3><p><code>setup.sh</code>(설치·가중치 내려받기, 네트워크 사용 가능)와 <code>run.sh &lt;입력&gt; &lt;출력&gt;</code>(네트워크 없이 60편 생성)을 공개 저장소에 둡니다. 시간 제한은 없습니다. 편마다 25fps, 250프레임 이상. 예제: <code>examples/still-photo-submission/</code>.</p></div>
     <div class="card"><span class="n">03 · 제출</span><h3>이슈로 제출</h3><p>제출 양식에 저장소 주소, 커밋 해시(40자), 방법 설명, 학습에 쓴 데이터를 적습니다. 주최 측이 코드를 확인하고 <code>run-private-test</code> 라벨을 붙이면 채점이 시작됩니다.</p></div>
     <div class="card"><span class="n">04 · 채점·반영</span><h3>자동 채점</h3><p>채점기(RTX 4070 한 장)가 모델을 돌려 비공개 Test 영상을 만들고 채점합니다. 전체 점수를 이슈 댓글로 알리고 "비공개 Test" 표에 올립니다. 편별 결과와 영상은 공개하지 않습니다.</p></div>
   </div>

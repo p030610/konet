@@ -15,7 +15,7 @@ jobs:
   grade:
     if: github.event.label.name == 'run-private-test'
     runs-on: [self-hosted, konet-private]
-    timeout-minutes: 720
+    timeout-minutes: 7200  # no time limit of our own: this is GitHub's own cap for a job on a self-hosted runner (5 days)
     steps:
       - uses: actions/checkout@v4
       - name: Read the submission form
