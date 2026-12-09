@@ -143,3 +143,16 @@ python evaluation/build_leaderboard.py [--set korean60|hdtf75|private] [--entrie
 ## 출처
 
 `third_party/syncnet_model.py`는 joonson/syncnet_python(MIT)의 SyncNet 네트워크 정의입니다. 가중치는 저장소에 넣지 않고 `download_judge.py`로 저자 배포본을 받습니다. 자세한 내용은 [third_party/README.md](third_party/README.md)에 있습니다.
+
+## 채점 장비에 따른 차이
+
+같은 영상 60편(비공개 Test의 실제 녹화)을 주최 측 작업 장비(RTX 5090)와 비공개 Test 채점기(RTX 4070)에서 같은 스크립트로 채점해 비교했습니다.
+
+| 지표 | 작업 장비 | 채점기 | 편별 최대 차이 |
+|---|---|---|---|
+| Sync-C | 5.1438 | 5.1447 | 0.019 |
+| Sync-D | 7.5856 | 7.5850 | 0.011 |
+| Sync-C@0 | 4.6202 | 4.6210 | 0.015 |
+| Sync-D@0 | 8.1091 | 8.1087 | 0.010 |
+
+가장 잘 맞는 시간차는 60편 모두 같았습니다. 평균 차이가 0.001 수준이므로, 주최 측이 작업 장비에서 만든 기준 모델의 영상과 채점기에서 만든 참가 모델의 영상을 같은 표에 싣습니다.

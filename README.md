@@ -12,7 +12,8 @@
 
 - 웹사이트 (리더보드, 비교 영상, 평가 방법): https://p030610.github.io/konet/
 - 참가 안내 (평가 세트, 규칙, 제출 규약, 채점기 환경, 제출 절차): [CHALLENGE.md](CHALLENGE.md)
-- 제출 예제 (`setup.sh`, `run.sh`): [examples/still-photo-submission/](examples/still-photo-submission/)
+- 제출 예제 (`setup.sh`, `run.sh`): [examples/still-photo-submission/](examples/still-photo-submission/) (정지 사진), [examples/konet-submission/](examples/konet-submission/) (주최 측 모델)
+- 주최 측 모델 가중치: [Release weights-20261209](https://github.com/p030610/konet/releases/tag/weights-20261209), Colab 노트북: [notebooks/konet_colab.ipynb](https://colab.research.google.com/github/p030610/konet/blob/main/notebooks/konet_colab.ipynb)
 - 제출: [비공개 Test 모델 제출 양식](https://github.com/p030610/konet/issues/new?template=submission.yml)
 
 ## 평가 세트
@@ -37,7 +38,8 @@
 | 위치 | 내용 |
 |---|---|
 | [CHALLENGE.md](CHALLENGE.md) | 참가 안내 |
-| [examples/](examples/still-photo-submission/) | 제출 예제 (정지 사진, 점수의 아래 기준선) |
+| [examples/](examples/) | 제출 예제 두 개: 정지 사진(점수의 아래 기준선)과 주최 측 모델(공개 가중치로 리더보드 영상을 다시 만드는 방법) |
+| [notebooks/](notebooks/konet_colab.ipynb) | 주최 측 모델을 Colab에서 돌려 보는 노트북 |
 | [dataset/](dataset/README.md) | 공개 개발 세트(한국어 60편)의 사진과 음성, 편 목록, 평가 세트 설명 |
 | [evaluation/](evaluation/README.md) | 채점 스크립트와 리더보드 집계 스크립트 |
 | [leaderboard/](leaderboard/) | 공개 보드: 모델마다 편별 점수(`entries/`, `entries-hdtf75/`)와 집계 결과(`leaderboard.json`, `leaderboard-hdtf75.json`). 비공개 Test: 집계 줄만 담은 `leaderboard-private.json` |
@@ -53,6 +55,8 @@
 
 주최 측은 얼굴 움직임 값과 음성이 제때 맞는지 판단하는 감독 모델 **KoNet**을 만들고, 그 판단을 Ditto의 움직임 생성 모델(MotionDiT) 학습 손실로 더했습니다.
 이 모델의 설정(입 움직임 0.5배, KoNet 손실 가중치, 학습 길이, 음량 맞추기)은 공개 개발 세트에서 골랐습니다. 그래서 공개 보드(한국어 60편, 영어 HDTF 75편)에서는 참고 줄로만 싣고 순위를 매기지 않습니다. 비공개 Test에서는 다른 모델과 똑같이 순위를 받습니다.
+
+가중치(MotionDiT 시드 3개, 감독 모델 KoNet 6개)는 [Release weights-20261209](https://github.com/p030610/konet/releases/tag/weights-20261209)에 있습니다. [examples/konet-submission/](examples/konet-submission/)의 `setup.sh`와 `run.sh`가 이 가중치와 공식 Ditto 코드·모델을 받아 리더보드와 같은 설정으로 영상을 만들며, [Colab 노트북](https://colab.research.google.com/github/p030610/konet/blob/main/notebooks/konet_colab.ipynb)도 같은 스크립트를 씁니다.
 
 ## 공개 개발 세트로 채점하기
 

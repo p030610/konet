@@ -350,12 +350,17 @@ footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 0 0
   <div class="scroll"><table>
     <thead><tr><th>저장소 폴더</th><th>내용</th></tr></thead>
     <tbody>
-      <tr><td><code>CHALLENGE.md</code></td><td>참가 안내: 준비, 규칙, 영상 형식, 채점, 제출</td></tr>
+      <tr><td><code>CHALLENGE.md</code></td><td>참가 안내: 평가 세트, 규칙, 제출 규약(<code>setup.sh</code>, <code>run.sh</code>), 채점기 환경, 제출 절차</td></tr>
+      <tr><td><code>examples/</code></td><td>제출 예제 두 개: 정지 사진(아래 기준선)과 주최 측 모델(공개 가중치로 리더보드 영상을 다시 만드는 방법)</td></tr>
+      <tr><td><code>notebooks/</code></td><td>주최 측 모델을 Colab에서 돌려 보는 노트북(<code>konet_colab.ipynb</code>)</td></tr>
+      <tr><td><code>.github/</code></td><td>제출 양식과 비공개 Test 자동 채점 작업(<code>workflows/private-test.yml</code>)</td></tr>
       <tr><td><code>dataset/korean60/</code></td><td>공개 개발 세트 60편의 사진과 음성(<code>korean60-inputs.zip</code>), 편 목록(<code>cases.json</code>), 실제 녹화의 입 벌림 기준(<code>reference_mouth.npz</code>)</td></tr>
       <tr><td><code>evaluation/</code></td><td>채점(<code>score_submission.py</code>), 리더보드 집계(<code>build_leaderboard.py</code>), 입력 풀기·심판 받기 스크립트</td></tr>
-      <tr><td><code>leaderboard/</code></td><td>모델마다 편별 점수(<code>entries/</code>)와 집계 결과(<code>leaderboard.json</code>). 이 페이지의 표가 여기서 나옵니다</td></tr>
+      <tr><td><code>leaderboard/</code></td><td>공개 세트의 모델별 편별 점수(<code>entries/</code>)와 집계 결과(<code>leaderboard.json</code>), 비공개 Test의 전체 점수(<code>leaderboard-private.json</code>). 이 페이지의 표가 여기서 나옵니다</td></tr>
       <tr><td><code>konet/</code></td><td>감독 모델 KoNet의 구조와 학습 코드</td></tr>
       <tr><td><code>motiondit/</code></td><td>KoNet 손실을 넣은 MotionDiT 학습 코드, 영상 생성 코드(기준 모델 공식 Ditto도 같은 코드에 공식 가중치로 실행)</td></tr>
+      <tr><td>Release <code>weights-20261209</code></td><td>학습된 가중치: MotionDiT 학습 시드 3개(각 191 MB), 감독 모델 KoNet 6개(각 19.6 MB), 체크섬</td></tr>
+      <tr><td><code>LICENSE</code>, <code>NOTICE</code></td><td>주최 측 코드는 MIT. 데이터와 다른 모델에 적용되는 조건은 NOTICE에 따로 적음</td></tr>
       <tr><td><code>reproducibility-20261029/</code></td><td>10월 제출본(판별 모델 연구)의 재현 자료</td></tr>
     </tbody>
   </table></div>
@@ -473,7 +478,9 @@ python evaluation/build_leaderboard.py                               # 리더보
       <div class="links" style="justify-content:flex-start; margin-top:14px">
         <a class="go" href="https://github.com/p030610/konet/issues/new?template=submission.yml">제출 양식 열기 ↗</a>
         <a href="https://github.com/p030610/konet/blob/main/CHALLENGE.md">참가 안내 ↗</a>
-        <a href="https://github.com/p030610/konet/tree/main/examples/still-photo-submission">제출 예제 ↗</a>
+        <a href="https://github.com/p030610/konet/tree/main/examples">제출 예제 ↗</a>
+        <a href="https://github.com/p030610/konet/releases/tag/weights-20261209">모델 가중치 ↗</a>
+        <a href="https://colab.research.google.com/github/p030610/konet/blob/main/notebooks/konet_colab.ipynb">Colab 노트북 ↗</a>
         <a href="https://github.com/p030610/konet/blob/main/leaderboard/leaderboard-private.json">비공개 Test 원자료(전체 점수) ↗</a>
         <a href="https://github.com/p030610/konet/blob/main/leaderboard/leaderboard.json">개발 세트 원자료 ↗</a>
       </div></div>

@@ -100,6 +100,8 @@
 
 [examples/still-photo-submission/](examples/still-photo-submission/)은 규약을 보여 주는 가장 작은 예제입니다. `setup.sh`는 아무것도 하지 않고, `run.sh`는 입력 사진을 250프레임 동안 그대로 두고 그 편의 음성을 붙입니다. 입이 움직이지 않으므로 점수의 아래 기준선입니다.
 
+[examples/konet-submission/](examples/konet-submission/)은 실제 모델을 묶은 예제입니다. 주최 측 모델(KoNet 손실로 학습한 MotionDiT)을 그대로 담았습니다. `setup.sh`가 Python 3.10 가상 환경, 공식 Ditto 코드와 모델, 주최 측 가중치를 받고, `run.sh`가 네트워크 없이 60편을 만듭니다. 의존성 고정, 가중치 내려받기, 오프라인 실행을 어떻게 하는지 참고하세요.
+
 ### 만들 때 도움이 되는 점
 
 채점기의 규칙이 아니라 실패를 줄이기 위한 권장 사항입니다.

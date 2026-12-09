@@ -1,0 +1,5 @@
+# Extra packages for the organizer's quality and identity measures (not needed to score a submission):
+# score_quality.py (FID, FVD on face crops) and score_identity.py (CSIM with InsightFace buffalo_l)
+pytorch-fid>=0.3
+insightface>=0.7
+onnxruntime-gpu>=1.16

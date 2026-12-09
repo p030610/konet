@@ -5,7 +5,4 @@ scipy>=1.10
 opencv-python>=4.8
 face-alignment==1.3.4
 python_speech_features==0.6
-# only for the extra organizer measures: score_quality.py (FID, FVD) and score_identity.py (CSIM)
-pytorch-fid>=0.3
-insightface>=0.7
-onnxruntime-gpu>=1.16
+# the extra organizer measures score_quality.py (FID, FVD) and score_identity.py (CSIM) also need requirements-extra.txt

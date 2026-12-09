@@ -13,6 +13,9 @@ import os
 import random
 import subprocess
 import sys
+import threading
+import time
+import traceback
 from pathlib import Path
 
 import numpy as np
@@ -22,7 +25,7 @@ import torch
 DITTO = Path(os.environ.get("DITTO_ROOT", "ditto"))  # a local copy of the Ditto code and models also works
 sys.dont_write_bytecode = True  # nothing is written under the Ditto folder
 sys.path.insert(0, str(DITTO / "upstream_infer"))
-sys.path.insert(0, os.environ.get("FIXED_POSE_DIR", str(DITTO / "inference")))
+sys.path.insert(0, os.environ.get("FIXED_POSE_DIR", str(Path(__file__).resolve().parent)))  # fixed_pose_trace.py (next to this file)
 native_session = ort.InferenceSession
 
 
@@ -202,6 +205,20 @@ class CorrectedMotion:
         return result
 
 
+def _stop_on_worker_failure(sdk) -> None:
+    """The official pipeline keeps a worker thread's exception to itself, and close() can then wait forever on the other
+    threads. This watcher prints the exception and ends the process (exit code 3); clips already finished keep their
+    done.json, so running the same command again continues with the remaining clips."""
+    sdk.stop_event.wait()
+    time.sleep(3)
+    error = getattr(sdk, "worker_exception", None)
+    if error is not None:
+        print("WORKER_FAILED", type(error).__name__, str(error)[:500], flush=True)
+        traceback.print_exception(type(error), error, error.__traceback__)
+        sys.stderr.flush()
+        os._exit(3)
+
+
 def render_case(sdk, row, inputs: Path, target: Path, weights: str) -> None:
     frames = row["frames"]
     target.mkdir(parents=True, exist_ok=True)
@@ -277,6 +294,7 @@ def render_case(sdk, row, inputs: Path, target: Path, weights: str) -> None:
     if not frames <= len(features) <= frames + 1:
         raise ValueError(f"unexpected audio feature count: {row['slug']}, {features.shape}")
     sdk.audio2motion_queue.put(features[:frames])
+    threading.Thread(target=_stop_on_worker_failure, args=(sdk,), daemon=True).start()
     sdk.close()
     pose = sdk.motion_stitch.save_trace(target)
     if len(sdk.motion_stitch.boundary_driver) != frames or (pose.source_pose_error_max > 1e-7 and not FOLLOW_VIDEO):
