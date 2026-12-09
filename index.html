@@ -31,7 +31,8 @@ body { margin: 0; background: var(--canvas); color: var(--text); font-family: va
 a { color: inherit; text-underline-offset: 4px; }
 :focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
 .wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
-.wrap.wide { max-width: 1680px; }  /* main panel: tables get the room; prose, videos and stat cards keep their own max-width */
+.wrap.wide { max-width: none; }  /* main panel spans the window: tables get the room; prose, videos and stat cards keep their own max-width */
+#leaderboard, #other, #human { padding-left: 20px; padding-right: 20px; }
 .topnav { position: sticky; top: 0; z-index: 9; background: rgba(23, 24, 26, .92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); }
 .topnav .wrap { display: flex; flex-wrap: wrap; gap: 4px 22px; align-items: center; min-height: 54px; }
 .topnav b { font-size: 18px; font-weight: 600; color: var(--heading); margin-right: 10px; }
@@ -111,6 +112,9 @@ td.best { background: var(--mint-deep) !important; color: var(--best); font-weig
 tr.ours td:nth-child(2) { color: var(--mint); font-weight: 600; }
 tr.ref td { color: var(--muted); }
 #board td:nth-child(2), #other-board td:nth-child(2) { min-width: 230px; }
+#board td small { white-space: normal; overflow-wrap: anywhere; }  /* long notes wrap inside their cell instead of widening the table */
+#board td:nth-child(2) small { white-space: nowrap; }  /* the model's one-line note stays whole */
+#board td.num small { max-width: 210px; margin-left: auto; }
 .tag { display: inline-block; padding: 1px 10px; border-radius: 50px; font-size: .78rem; font-weight: 600; white-space: nowrap; font-family: var(--sans); }
 .tag.win { color: var(--best); background: var(--mint-deep); }
 .tag.tie { color: var(--warn); background: #3a3215; }
