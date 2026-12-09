@@ -31,6 +31,7 @@ body { margin: 0; background: var(--canvas); color: var(--text); font-family: va
 a { color: inherit; text-underline-offset: 4px; }
 :focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
 .wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.wrap.wide { max-width: 1680px; }  /* main panel: tables get the room; prose, videos and stat cards keep their own max-width */
 .topnav { position: sticky; top: 0; z-index: 9; background: rgba(23, 24, 26, .92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); }
 .topnav .wrap { display: flex; flex-wrap: wrap; gap: 4px 22px; align-items: center; min-height: 54px; }
 .topnav b { font-size: 18px; font-weight: 600; color: var(--heading); margin-right: 10px; }
@@ -176,7 +177,7 @@ footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 0 0
   <div class="links"><a class="go" href="#leaderboard">리더보드</a><a href="#submit">참가·제출</a><a href="#gallery">비교 영상</a><a href="https://github.com/p030610/konet">GitHub ↗</a></div>
 </div></header>
 
-<div class="wrap"><main class="content">
+<div class="wrap wide"><main class="content">
 
 <section id="main-demo">
   <p class="kicker">Main Demo</p>
