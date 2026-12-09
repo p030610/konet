@@ -2,7 +2,7 @@
  "set": "hdtf75",
  "judge": "classic SyncNet (syncnet_v2.model); ranked by Sync-C at the best audio shift (as in the papers), Sync-C@0/D@0 kept",
  "reference": "konet",
- "built": "2026-12-09 20:24",
+ "built": "2026-12-09 20:27",
  "entries": [
   {
    "id": "latentsync",
@@ -1397,7 +1397,7 @@
   },
   {
    "id": "recorded",
-   "name": "실제 녹화",
+   "name": "실제 녹화 (사람 기준점)",
    "kind": "reference",
    "input": "실제 영상",
    "verified": true,
