@@ -444,6 +444,43 @@ python evaluation/build_leaderboard.py                               # 리더보
     </table></div>
     <p class="src">출처: 우리는 학습 기록. Ditto는 논문 3.2.2·4.1절과 공식 학습 코드. LatentSync 1.5와 MuseTalk 1.5는 공개 학습 코드와 설정 파일(LatentSync configs/unet/stage1·stage2.yaml과 configs/syncnet, MuseTalk configs/training/stage1·stage2.yaml)로 같은 구조를 만들어 센 값. VideoReTalking은 학습 코드가 공개되지 않아 논문 부록 C를 따랐고, 학습되는 세 망의 크기는 공개 가중치에서 셌습니다. 표의 "미기재"는 논문에 나오지 않는 내용입니다. 리더보드의 학습 매개변수는 이 표의 모델들을 한 번씩 더한 값입니다.</p>
   </details>
+  <details class="train-detail" id="read-table" open>
+    <summary>참고: READ 논문(AAAI 2026)의 비교 표</summary>
+    <p class="note" style="margin-top:10px">수업에서 다룬 READ 논문(Table 1)이 보고한 값을 그대로 옮긴 것입니다. 같은 지표(FID, FVD, Sync-C, Sync-D)를 쓰는 최근 연구에서 각 모델이 어느 정도의 값을 내는지 보는 참고용입니다. 오른쪽 세 열은 같은 모델을 이 챌린지의 HDTF 75편에서 주최 측이 직접 돌려 잰 값입니다.</p>
+    <h4 style="margin:14px 0 6px">HDTF</h4>
+    <div class="scroll"><table>
+      <thead><tr><th rowspan="2">방법</th><th colspan="6" style="text-align:center">READ 논문이 보고한 값</th><th colspan="3" style="text-align:center">이 챌린지에서 잰 값 (HDTF 75편)</th></tr>
+        <tr><th class="num">Runtime (초) ↓</th><th class="num">FID ↓</th><th class="num">FVD ↓</th><th class="num">Sync-C ↑</th><th class="num">Sync-D ↓</th><th class="num">E-FID ↓</th><th class="num">Sync-C ↑</th><th class="num">Sync-D ↓</th><th class="num">생성 시간 (초) ↓</th></tr></thead>
+      <tbody>
+        <tr><td>FantasyTalking</td><td class="num">896.089</td><td class="num">16.489</td><td class="num">315.291</td><td class="num">5.138</td><td class="num">10.349</td><td class="num">1.232</td><td class="num">–</td><td class="num">–</td><td class="num">–</td></tr>
+        <tr><td>Hallo</td><td class="num">212.002</td><td class="num">15.929</td><td class="num">315.904</td><td class="num">6.995</td><td class="num">7.819</td><td class="num">0.931</td><td class="num" data-read="hallo:c_min"></td><td class="num" data-read="hallo:d_min"></td><td class="num" data-read="hallo:runtime:1"></td></tr>
+        <tr><td>EchoMimic</td><td class="num">124.105</td><td class="num">18.384</td><td class="num">557.809</td><td class="num">5.852</td><td class="num">9.052</td><td class="num">0.927</td><td class="num" data-read="echomimic:c_min"></td><td class="num" data-read="echomimic:d_min"></td><td class="num" data-read="echomimic:runtime:1"></td></tr>
+        <tr><td>Sonic</td><td class="num">83.584</td><td class="num">16.894</td><td class="num">245.416</td><td class="num">8.525</td><td class="num">6.576</td><td class="num">0.932</td><td class="num" data-read="sonic:c_min"></td><td class="num" data-read="sonic:d_min"></td><td class="num" data-read="sonic:runtime:1"></td></tr>
+        <tr><td>AniPortrait</td><td class="num">76.778</td><td class="num">17.603</td><td class="num">503.622</td><td class="num">3.555</td><td class="num">10.830</td><td class="num">2.323</td><td class="num" data-read="aniportrait:c_min"></td><td class="num" data-read="aniportrait:d_min"></td><td class="num" data-read="aniportrait:runtime:1"></td></tr>
+        <tr><td>Ditto</td><td class="num">17.974</td><td class="num">15.440</td><td class="num">399.965</td><td class="num">5.458</td><td class="num">9.565</td><td class="num">2.659</td><td class="num" data-read="ditto:c_min"></td><td class="num" data-read="ditto:d_min"></td><td class="num" data-read="ditto:runtime:1"></td></tr>
+        <tr><td>AniTalker</td><td class="num">13.577</td><td class="num">39.155</td><td class="num">514.388</td><td class="num">5.838</td><td class="num">8.736</td><td class="num">1.523</td><td class="num" data-read="anitalker:c_min"></td><td class="num" data-read="anitalker:d_min"></td><td class="num" data-read="anitalker:runtime:1"></td></tr>
+        <tr><td>READ (논문의 제안 방법)</td><td class="num">4.421</td><td class="num">15.073</td><td class="num">235.319</td><td class="num">8.658</td><td class="num">6.890</td><td class="num">0.955</td><td class="num">–</td><td class="num">–</td><td class="num">–</td></tr>
+        <tr class="hl"><td>KoNet (우리)</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num" data-read="konet:c_min"></td><td class="num" data-read="konet:d_min"></td><td class="num" data-read="konet:runtime:1"></td></tr>
+      </tbody>
+    </table></div>
+    <h4 style="margin:18px 0 6px">MEAD</h4>
+    <div class="scroll"><table>
+      <thead><tr><th>방법</th><th class="num">Runtime (초) ↓</th><th class="num">FID ↓</th><th class="num">FVD ↓</th><th class="num">Sync-C ↑</th><th class="num">Sync-D ↓</th><th class="num">E-FID ↓</th></tr></thead>
+      <tbody>
+        <tr><td>FantasyTalking</td><td class="num">896.089</td><td class="num">46.617</td><td class="num">257.077</td><td class="num">4.536</td><td class="num">10.699</td><td class="num">1.510</td></tr>
+        <tr><td>Hallo</td><td class="num">212.002</td><td class="num">52.300</td><td class="num">292.983</td><td class="num">6.014</td><td class="num">8.822</td><td class="num">1.171</td></tr>
+        <tr><td>EchoMimic</td><td class="num">124.105</td><td class="num">65.771</td><td class="num">667.999</td><td class="num">5.482</td><td class="num">9.128</td><td class="num">1.448</td></tr>
+        <tr><td>Sonic</td><td class="num">83.854</td><td class="num">47.070</td><td class="num">218.308</td><td class="num">7.501</td><td class="num">7.831</td><td class="num">1.434</td></tr>
+        <tr><td>AniPortrait</td><td class="num">76.778</td><td class="num">54.621</td><td class="num">531.663</td><td class="num">1.189</td><td class="num">13.013</td><td class="num">1.669</td></tr>
+        <tr><td>Ditto</td><td class="num">17.974</td><td class="num">45.403</td><td class="num">349.860</td><td class="num">5.199</td><td class="num">9.595</td><td class="num">1.941</td></tr>
+        <tr><td>AniTalker</td><td class="num">13.577</td><td class="num">95.131</td><td class="num">621.528</td><td class="num">6.638</td><td class="num">8.184</td><td class="num">1.553</td></tr>
+        <tr><td>READ (논문의 제안 방법)</td><td class="num">4.421</td><td class="num">46.444</td><td class="num">224.738</td><td class="num">7.672</td><td class="num">8.080</td><td class="num">1.043</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">두 쪽의 값은 조건이 달라 그대로 견줄 수 없습니다. READ 논문은 HDTF와 MEAD를 95% 학습, 5% 시험으로 나눈 시험 분할에서 4.84초(121프레임) 영상으로 쟀고, Runtime은 영상 한 편에 드는 생성 모델 본체의 평균 시간(A100)입니다. 이 챌린지는 학습에 쓰지 않은 HDTF 녹화 18개에서 뽑은 10초 영상 75편에 사진 한 장과 음성만 넣었고, 생성 시간은 공식 실행 명령으로 모델을 불러오는 때부터 영상이 저장될 때까지(RTX 5090 한 장)입니다. FID와 FVD도 재는 방법이 달라 이 표의 오른쪽에는 싣지 않았습니다. 이 챌린지의 FID, FVD, CSIM은 위 리더보드의 "화질 (FID·FVD)" 보기에 있습니다.</p>
+    <p class="note">READ가 비교한 7개 방법 가운데 Hallo, EchoMimic, Sonic, AniPortrait, Ditto, AniTalker 6개가 이 챌린지의 비교 모델에 들어 있습니다. FantasyTalking은 한 편에 15분 가까이 걸려 돌리지 않았고, READ는 코드와 가중치가 공개되지 않아 돌릴 수 없었습니다.</p>
+    <p class="src">출처: Wang 외, "READ: Real-time and Efficient Asynchronous Diffusion for Audio-driven Talking Head Generation", AAAI 2026, Table 1 (<a href="https://arxiv.org/abs/2508.03457">arXiv:2508.03457</a>). Sonic의 Runtime은 논문에 HDTF 83.584, MEAD 83.854로 적혀 있어 그대로 옮겼습니다.</p>
+  </details>
 </section>
 
 <section id="human">
@@ -548,6 +585,7 @@ python evaluation/build_leaderboard.py                               # 리더보
     <li>LatentSync: Taming Audio-Conditioned Latent Diffusion Models for Lip Sync with SyncNet Supervision</li>
     <li>VideoReTalking: Audio-based Lip Synchronization for Talking Head Video Editing In the Wild</li>
     <li>MuseTalk: Real-Time High Quality Lip Synchronization with Latent Space Inpainting</li>
+    <li>READ: Real-time and Efficient Asynchronous Diffusion for Audio-driven Talking Head Generation (AAAI 2026). 리더보드 절의 참고 표와 비교 모델 선정의 출처</li>
     <li>AIHub 립리딩(입모양) 음성인식 데이터, HDTF, VoxCeleb2, TA2.0 애니메이션 데이터</li>
   </ul>
   <p style="margin-top:18px; color:var(--muted); font-size:.92rem">페이지 구성은 OmniSync 프로젝트 페이지를 참고했습니다.</p></div>
@@ -574,6 +612,15 @@ const SET_SUB = {
   hdtf75: "영어 HDTF 75편, 화자 17명, 편당 10초. 학습에 쓰지 않은 HDTF 검증 녹화 18개에서 겹치지 않는 10초 구간을 녹화당 최대 6개 뽑았고, 사진 한 장 규칙과 같은 채점 코드(--set hdtf75)로 쟀습니다"
 };
 let LB = SETS.korean60, ko = toBoard(LB), REF = LB.reference, shownSet = "korean60";
+// reference table of the READ paper: our own HDTF-75 values for the models that are in both
+function fillRead() {
+  const rows = (SETS.hdtf75 && SETS.hdtf75.entries) || [];
+  document.querySelectorAll("[data-read]").forEach(td => {
+    const [id, key, digits] = td.dataset.read.split(":"), e = rows.find(x => x.id === id);
+    td.textContent = e && e[key] != null ? e[key].toFixed(digits ? +digits : 2) : "–";
+  });
+}
+fillRead();
 const fmt = (v, n = 2) => v === undefined || v === null ? "–" : v.toFixed(n);
 // 493376001 -> "4억 9,338만"
 const eok = n => { const e = Math.floor(n / 1e8), m = Math.round((n - e * 1e8) / 1e4); return (e ? e + "억 " : "") + m.toLocaleString("en-US") + "만"; };
@@ -792,6 +839,7 @@ if (LIVE) for (const [name, url] of [["private", LIVE.replace("leaderboard.json"
     setButtons.forEach(b => { if (b.dataset.set === name) b.disabled = false; });
     if (shownSet === name) useSet(name);
     if (name === "korean60") drawHero();
+    if (name === "hdtf75") fillRead();
   }).catch(() => {});
 }
 </script>
