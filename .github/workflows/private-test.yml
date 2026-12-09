@@ -1,0 +1,41 @@
+# Private-test grader: runs only when a maintainer adds the label "run-private-test" to a submission issue.
+# The job runs on the organizer's own GPU runner (labels: self-hosted, konet-private), where the hidden 60 clips live.
+# The submitted model is run there with no network access; only the aggregate scores are published.
+name: private-test-grader
+on:
+  issues:
+    types: [labeled]
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: private-test-grader
+  cancel-in-progress: false
+jobs:
+  grade:
+    if: github.event.label.name == 'run-private-test'
+    runs-on: [self-hosted, konet-private]
+    timeout-minutes: 720
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the submission form
+        id: form
+        run: python3 .github/scripts/private_form.py "$GITHUB_EVENT_PATH" >> "$GITHUB_OUTPUT"
+      - name: Make the hidden-test videos with the submitted model (network off while it runs)
+        env:
+          REPO: ${{ steps.form.outputs.repo }}
+          COMMIT: ${{ steps.form.outputs.commit }}
+          SUBDIR: ${{ steps.form.outputs.subdir }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: sudo /usr/local/bin/konet-run-submission "$REPO" "$COMMIT" "$SUBDIR" "$ISSUE"
+      - name: Score with the public scripts
+        env:
+          ISSUE: ${{ github.event.issue.number }}
+          NAME: ${{ steps.form.outputs.name }}
+        run: bash .github/scripts/private_score.sh
+      - name: Publish the aggregate result
+        env:
+          ISSUE: ${{ github.event.issue.number }}
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+        run: python3 .github/scripts/private_publish.py

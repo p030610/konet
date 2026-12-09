@@ -39,9 +39,10 @@ def main() -> None:
     parser.add_argument("--latentsync", type=Path, required=True, help="LatentSync 1.5 repository (code and configs)")
     parser.add_argument("--weights", type=Path, required=True, help="stable_syncnet.pt")
     parser.add_argument("--out", type=Path, default=Path("stablesyncnet.json"))
-    parser.add_argument("--set", default="korean60", choices=["korean60", "hdtf75", "hdtf18"])
+    parser.add_argument("--set", default="korean60", choices=["korean60", "hdtf75", "hdtf18", "private"])
+    parser.add_argument("--data", type=Path, default=None, help="dataset folder when it is not under dataset/<set> (hidden private test)")
     args = parser.parse_args()
-    data = DATA.parent / args.set
+    data = (args.data or DATA.parent / args.set).resolve()  # before the chdir below
     videos, weights, out = args.videos.resolve(), args.weights.resolve(), args.out.resolve()
     os.chdir(args.latentsync)  # LatentSync reads configs/audio.yaml and its face models by relative path
     sys.path.insert(0, str(args.latentsync.resolve()))

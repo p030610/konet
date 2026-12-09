@@ -1,19 +1,35 @@
-# Baseline 및 KoNet 구현 위치
+# 비교한 공개 모델과 실행 조건
 
-빈 코드 디렉터리를 제공하는 대신 실제 구현으로 연결합니다. 원본은 LatentSync의 pretrained StableSyncNet이며, 이 프로젝트의 목표는 AIHub 한국어 적응을 통한 음성·입모양 정합 판별 개선입니다.
+리더보드의 공개 모델 11개는 운영자가 직접 돌려서 참가자와 같은 채점 스크립트로 잰 것입니다.
 
-| 구현 | 실제 파일 |
-|---|---|
-| 원본 StableSyncNet 로딩 wrapper | [stable_syncnet_loss.py](../reproducibility-20261029/src/pose_aware_roi_generator/stable_syncnet_loss.py) |
-| 원본 encoder 평가 연결 | [syncnet_utility_runtime_v1.py](../reproducibility-20261029/src/lower_face_generator_v2/syncnet_utility_runtime_v1.py) |
-| 원본 scoring 경로 | [koen_syncnet_eval/scoring.py](../reproducibility-20261029/src/koen_syncnet_eval/scoring.py) |
-| Full/LoRA checkpoint 어댑터 | [ko_offset_eval/adapters.py](../reproducibility-20261029/src/ko_offset_eval/adapters.py) |
-| LoRA 적용 구현 | [konet_training/lora.py](../reproducibility-20261029/src/konet_training/lora.py) |
-| 모델 구조 설정 | [syncnet_16_pixel_attn.yaml](../reproducibility-20261029/configs/syncnet_16_pixel_attn.yaml) |
-| 평가 진입점 | [eval_korean_offsets.py](../reproducibility-20261029/scripts/eval_korean_offsets.py) |
+## 공통 조건
 
-Full은 원본 모델의 전체 가중치를 한국어 데이터로 추가 학습한 모델이며, LoRA는 양쪽 encoder attention projection의 rank8·alpha16 어댑터를 학습한 모델입니다. 두 한국어 적응 실행은 같은 [AIHub 고정 40,000쌍](../dataset/README.md)을 사용했습니다.
+- 모든 모델이 편마다 같은 입력만 받습니다. 그 편의 사진 한 장(`source.png`)과 음성(`audio.wav`)뿐이며, 참가자와 같은 규칙입니다.
+- 각 모델의 공개 가중치와 공식(기본) 설정을 썼습니다. 따로 적어 둘 점은 아래 표에 있습니다.
+- 영상을 입력으로 받는 모델(LatentSync 1.5, VideoReTalking, MuseTalk 1.5)에는 그 사진을 되풀이한 정지 영상을 넣었습니다.
+- 채점은 [evaluation/](../evaluation/README.md)의 스크립트로, 앞 250프레임과 원래 `audio.wav`로 합니다.
+- 한국어 60편과 영어 HDTF 75편에 같은 조건을 씁니다.
 
-upstream 전체 모델 정의와 실행 의존성은 [공식 LatentSync](https://github.com/bytedance/LatentSync)를 별도로 준비해야 합니다. 원본 가중치와 학습된 KoNet checkpoint는 이 저장소에 포함하지 않았습니다. 모델 로딩 경로·checkpoint SHA256·환경 조건은 [재현 안내](../reproducibility-20261029/README.md)에 있습니다. 공개된 일부 training helper를 전체 학습 파이프라인이나 재학습 완료 패키지로 주장하지 않습니다.
+## 모델
 
-원본 SyncNet의 VoxCeleb2 학습/HDTF 검증은 [논문 §3.3](https://arxiv.org/html/2412.09262v1#S3.SS3)의 upstream 실험입니다. 우리 KoNet 적응에 그 원본 데이터나 애니메이션을 사용했다는 뜻이 아닙니다.
+| 모델 | 사용한 가중치 | 넣은 입력 | 실행 조건 |
+|---|---|---|---|
+| Ditto (공식 가중치) | 공식 가중치 | 사진 1장 + 음성 | 챌린지의 기준 코드입니다. 주최 측 모델과 같은 렌더러, 같은 설정으로 [motiondit/](../motiondit/README.md)의 코드에서 돌리고 가중치만 공식 것을 씁니다. 머리와 입술 밖 표정은 사진 그대로 두고 입술만 음성으로 움직입니다. 원래 코드: https://github.com/antgroup/ditto-talkinghead |
+| LatentSync 1.5 | 공개 가중치 | 사진을 되풀이한 250프레임 정지 영상 + 음성 | – |
+| VideoReTalking | 공개 가중치 | 사진을 되풀이한 정지 영상 + 음성 | – |
+| MuseTalk 1.5 | 공개 가중치 | 사진을 되풀이한 정지 영상 + 음성 | – |
+| SoulX-FlashHead Lite | 공개 가중치 (Model_Lite, 2026-02) | 사진 1장 + 음성 (사진 입력용 모델) | 공식 설정 |
+| SadTalker | 공개 가중치 (256 모델) | 사진 1장 + 음성 (사진 입력용 모델) | `--still --preprocess full` |
+| Sonic | 공개 가중치 (CVPR 2025, 비상업 라이선스) | 사진 1장 + 음성 (사진 입력용 모델) | 공식 데모 설정 |
+| Hallo | 공개 가중치 | 사진 1장 + 음성 (사진 입력용 모델) | 공식 설정 |
+| EchoMimic | 공개 가중치 (오디오 구동 기본 모델) | 사진 1장 + 음성 (사진 입력용 모델) | 공식 설정에서 fps만 25로 바꿈 |
+| AniTalker | 공개 가중치 | 사진 1장 + 음성 (사진 입력용 모델) | 공식 설정 |
+| AniPortrait | 공개 가중치 | 사진 1장 + 음성 (사진 입력용 모델) | 머리 움직임도 음성에서 예측 |
+
+리더보드의 "실제 녹화" 줄은 평가 편의 원래 영상으로, 순위에 넣지 않는 기준점입니다. 주최 측 KoNet 모델의 설정과 순위에서 뺀 까닭은 [리더보드 원자료](../leaderboard/leaderboard.json)의 `notes`, `unranked`에 있습니다.
+
+모델별 매개변수 수(추론, 학습)와 세는 방법은 [웹사이트](https://p030610.github.io/konet/#leaderboard)의 리더보드 절에 있습니다.
+
+## 생성 시간
+
+영상 한 편(10초)을 만드는 데 걸리는 시간은 12개 모델 모두 같은 GPU(RTX 5090) 한 장에서 쟀습니다. 한 번에 한 모델만 돌리고, 공식 실행 명령으로 모델을 불러오는 때부터 영상이 완성될 때까지 한 편씩 따로 잽니다. 첫 한 편은 준비 운동으로 빼고, 한국어 10초 편 3개의 가운데 값을 리더보드의 '생성 시간' 열에 실었습니다.

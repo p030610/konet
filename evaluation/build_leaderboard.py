@@ -94,14 +94,19 @@ def paired(ours: dict, theirs: dict, seed: int) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--reference", default="konet")
-    parser.add_argument("--set", default="korean60", choices=["korean60", "hdtf75", "hdtf18"])
+    parser.add_argument("--set", default="korean60", choices=["korean60", "hdtf75", "hdtf18", "private"])
+    parser.add_argument("--entries", type=Path, default=None,
+                        help="entries folder outside the repository (the hidden private test keeps its per-clip entries on the grader; "
+                             "only the aggregate rows are written to leaderboard/leaderboard-private.json)")
     args = parser.parse_args()
     folder, output = ("entries", "leaderboard.json") if args.set == "korean60" else (f"entries-{args.set}", f"leaderboard-{args.set}.json")
+    if args.set == "private" and args.entries is None:
+        raise SystemExit("--set private needs --entries <folder outside the repository>")
     entries = {}
-    for path in sorted((BOARD / folder).glob("*.json")):
+    for path in sorted((args.entries or BOARD / folder).glob("*.json")):
         entry = json.loads(path.read_text("utf-8"))
         entries[entry["meta"]["id"]] = entry
-    reference = clips_of(entries[args.reference])
+    reference = clips_of(entries[args.reference]) if args.reference in entries else None  # paired comparisons need it
     rows = []
     for key, entry in entries.items():
         clips = clips_of(entry)
@@ -114,7 +119,7 @@ def main() -> None:
             row["d_min_runs"] = [round(float(np.mean([c["d_min"] for c in run.values()])), 3) for run in entry["runs"]]
             if all("ss0" in c for run in entry["runs"] for c in run.values()):
                 row["ss0_runs"] = [round(float(np.mean([c["ss0"] for c in run.values()])), 4) for run in entry["runs"]]
-        if key != args.reference:
+        if reference is not None and key != args.reference:
             row.update(paired(reference, clips, zlib.crc32(key.encode())))
         rows.append(row)
     ranked = sorted([r for r in rows if r["kind"] != "reference" and not r.get("unranked")], key=lambda r: -r["c_min"])  # paper-style Sync-C

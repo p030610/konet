@@ -2,7 +2,7 @@
  "set": "hdtf75",
  "judge": "classic SyncNet (syncnet_v2.model); ranked by Sync-C at the best audio shift (as in the papers), Sync-C@0/D@0 kept",
  "reference": "konet",
- "built": "2026-12-09 20:58",
+ "built": "2026-12-09 21:39",
  "entries": [
   {
    "id": "latentsync",
@@ -1362,7 +1362,7 @@
    "verified": true,
    "date": "2026-12-09",
    "notes": "공식 Ditto MotionDiT를 KoNet 손실(가중치 1e-4)로 12,000번 이어 학습. 음량을 고르게 맞춘 음성 입력, 입 움직임 0.5배. 학습 시드 3개(1701, 1702, 1703)의 편별 평균.",
-   "unranked": "주최 측 참고: 설정을 평가 화자 점수로 골랐기 때문에 순위에서 뺌. 비공개 테스트 세트로 다시 고르는 중",
+   "unranked": "주최 측 참고: 설정을 이 공개 세트의 점수로 골라 이 표의 순위에서 뺌. 공식 순위는 비공개 Test 표",
    "params": 493376001,
    "params_core": "MotionDiT 4,779만",
    "params_train": "6,739만",

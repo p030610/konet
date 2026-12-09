@@ -1,0 +1,66 @@
+KoNet Korean Talking-Face Challenge - NOTICE (what the MIT license covers and what it does not)
+
+이 파일은 이 저장소에서 MIT 라이선스가 적용되는 것과 적용되지 않는 것을 나누어 적습니다.
+
+
+1. MIT 라이선스가 적용되는 것
+
+이 저장소에서 주최 측(박성재)이 직접 작성한 코드는 MIT 라이선스를 따릅니다. 전문은 LICENSE 파일에 있습니다.
+채점과 리더보드 집계 스크립트(evaluation/), 감독 모델 KoNet 코드(konet/), MotionDiT 학습과 영상 생성 코드(motiondit/),
+제출 예제(examples/), 자동 채점 작업(.github/), 웹사이트 코드가 여기에 해당합니다.
+아래 2~5에 적은 제3자 코드, 데이터, 모델은 여기에 해당하지 않습니다.
+
+
+2. 이 저장소에 들어 있는 제3자 코드와 자료 (MIT 대상이 아님)
+
+- evaluation/third_party/syncnet_model.py
+  joonson/syncnet_python(https://github.com/joonson/syncnet_python)의 SyncNet 네트워크 정의입니다.
+  evaluation/third_party/README.md에 적은 대로 MIT License, Copyright (c) 2016-present Joon Son Chung을 따릅니다.
+
+- reproducibility-20261029/configs/syncnet_16_pixel_attn.yaml
+  bytedance/LatentSync(https://github.com/bytedance/LatentSync)의 설정 파일을 바꾸지 않고 옮긴 것입니다.
+  Apache License 2.0을 따르며, 전문은 reproducibility-20261029/licenses/LatentSync-APACHE-2.0.txt에 있습니다
+  (reproducibility-20261029/SOURCE_MANIFEST.json에 출처를 기록해 두었습니다).
+
+- reproducibility-20261029/public_animation_eval/
+  Neosapience의 TA2.0 Animation Dataset에서 그대로 옮긴 영상 4편입니다. 그 폴더의 LICENSE(Apache License 2.0)를 따르며,
+  영상 속 음성은 ATTRIBUTION.md에 적은 원래 음성 자료의 라이선스를 따릅니다.
+
+
+3. 데이터
+
+- AIHub 립리딩(입모양) 음성인식 데이터 (데이터셋 538)
+  https://aihub.or.kr/aihubdata/data/view.do?aihubDataSe=data&currMenu=115&dataSetSn=538&topMenu=100
+  공개 개발 세트(dataset/korean60/)의 사진, 음성, 실제 녹화에서 잰 값(reference_mouth.npz)은 이 데이터에서 만들었습니다.
+  주최 측은 이 챌린지를 위해 평가용 사진, 음성, 실제 녹화 영상 조각과 그것으로 만든 영상을 게시하는 것을 AIHub로부터 허락받았습니다.
+  이 허락은 이 챌린지를 위한 게시에 한정됩니다. 이 데이터와 그것으로 만든 영상에는 MIT 라이선스가 적용되지 않으며,
+  다른 목적으로 쓰거나 다시 배포하려면 AIHub의 이용 조건을 따라야 합니다. 원본은 AIHub에서 이용 신청과 승인을 거쳐 받을 수 있습니다.
+
+- HDTF, VoxCeleb2
+  연구용 데이터셋으로, 각 데이터셋의 이용 조건을 따릅니다. 주최 측 모델 학습에 쓴 HDTF와 VoxCeleb2 데이터,
+  영어 HDTF 75편의 입력은 이 저장소에 싣지 않았습니다.
+  웹사이트와 이 저장소에 있는 영상 가운데 HDTF 녹화로 만든 것도 HDTF의 이용 조건을 따르며, MIT 라이선스가 적용되지 않습니다.
+
+- TA2.0 Animation Dataset (Neosapience)
+  https://huggingface.co/datasets/neosapience/TA2.0_animation_dataset
+  그 데이터셋의 라이선스와 음성 자료의 원래 라이선스를 따릅니다.
+
+
+4. 비교 모델과 심판 모델 (이 저장소에 들어 있지 않음)
+
+다음 모델의 코드와 가중치는 이 저장소에 넣지 않았으며, 각 원 저장소의 라이선스를 따릅니다.
+MIT 라이선스는 이들에게 적용되지 않습니다.
+
+- 심판 SyncNet 가중치(syncnet_v2.model): evaluation/download_judge.py가 syncnet_python 저자의 배포본을 내려받습니다.
+  https://github.com/joonson/syncnet_python
+- StableSyncNet(stable_syncnet.pt)과 LatentSync 1.5: https://github.com/bytedance/LatentSync
+- Ditto: https://github.com/antgroup/ditto-talkinghead
+- 얼굴 유지 지표(CSIM)에 쓰는 InsightFace buffalo_l, 화질 지표(FID, FVD)에 쓰는 Inception-v3(pytorch-fid)와
+  I3D(StyleGAN-V의 i3d_torchscript.pt), 얼굴 찾기와 특징점(S3FD, face_alignment 2D-FAN)
+- 비교한 공개 모델: VideoReTalking, MuseTalk 1.5, SoulX-FlashHead Lite, SadTalker, Sonic, Hallo, EchoMimic, AniTalker, AniPortrait
+
+
+5. 비공개 Test
+
+공식 순위에 쓰는 비공개 Test 60편(사진, 음성, 편 이름, 구간, 화자 번호)은 배포하지 않으며, 이 저장소에도 들어 있지 않습니다.
+공개하는 것은 모델별 전체 점수(leaderboard/leaderboard-private.json)뿐입니다.

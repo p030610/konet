@@ -186,10 +186,12 @@ def main() -> None:
     parser.add_argument("--out", type=Path, default=Path("result.json"))
     parser.add_argument("--cpu", action="store_true")
     parser.add_argument("--no-mouth", action="store_true", help="skip the landmark measures (faster)")
-    parser.add_argument("--set", default="korean60", choices=["korean60", "hdtf75", "hdtf18"],
+    parser.add_argument("--data", type=Path, default=None,
+                        help="dataset folder (cases.json, inputs/) when it is not under dataset/<set>, e.g. the hidden private test on the grader")
+    parser.add_argument("--set", default="korean60", choices=["korean60", "hdtf75", "hdtf18", "private"],
                         help="evaluation set: korean60 (main leaderboard) or hdtf75 (English HDTF leaderboard); hdtf18 = its first 18 clips")
     args = parser.parse_args()
-    data = ROOT / "dataset" / args.set
+    data = args.data or ROOT / "dataset" / args.set
     device = "cpu" if args.cpu or not torch.cuda.is_available() else "cuda"
     cases = json.loads((data / "cases.json").read_text("utf-8"))
     reference = {}

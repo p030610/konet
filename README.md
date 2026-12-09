@@ -2,49 +2,83 @@
 
 박성재 · 202020814 · 아주대학교 소프트웨어학과
 
-사진 한 장과 한국어 음성으로 말하는 얼굴 영상을 만들 때, 입이 소리와 얼마나 잘 맞는지 겨룹니다.
-얼굴 움직임 값과 음성이 제때 맞는지 판단하는 감독 모델 **KoNet**을 만들고, 그 판단을 Ditto의 움직임 생성 모델(MotionDiT) 학습 손실로 더했습니다.
+인물 사진 한 장과 10초짜리 한국어 음성으로, 그 인물이 그 음성을 말하는 25fps 영상을 만드는 모델을 겨루는 챌린지입니다.
+만든 영상의 입 움직임이 소리와 얼마나 잘 맞는지(논문 방식 Sync-C)로 순위를 매깁니다.
 
-- 운영 웹사이트 (리더보드·비교 영상·제출 안내): https://p030610.github.io/konet/
-- 참가 방법: [CHALLENGE.md](CHALLENGE.md) · 제출: [리더보드 제출 양식](https://github.com/p030610/konet/issues/new?template=submission.yml)
-- 리더보드 원자료: [leaderboard/leaderboard.json](leaderboard/leaderboard.json)
+- **공식 순위는 공개하지 않는 비공개 Test 60편으로 매깁니다.** 참가자는 영상이 아니라 **모델**(공개 GitHub 저장소의 커밋)을 내고, 주최 측 GPU 채점기(RTX 4070)가 그 모델로 60편의 영상을 만들어 채점합니다. 공개하는 것은 전체 점수뿐입니다.
+- 입력이 공개된 **공개 개발 세트**(한국어 60편)로 누구나 모델을 맞추고 스스로 채점해 볼 수 있습니다.
 
-| 항목 | 위치 |
+바로 가기:
+
+- 웹사이트 (리더보드, 비교 영상, 평가 방법): https://p030610.github.io/konet/
+- 참가 안내 (평가 세트, 규칙, 제출 규약, 채점기 환경, 제출 절차): [CHALLENGE.md](CHALLENGE.md)
+- 제출 예제 (`setup.sh`, `run.sh`): [examples/still-photo-submission/](examples/still-photo-submission/)
+- 제출: [비공개 Test 모델 제출 양식](https://github.com/p030610/konet/issues/new?template=submission.yml)
+
+## 평가 세트
+
+| 세트 | 구성 | 입력 | 쓰임 |
+|---|---|---|---|
+| **비공개 Test** | AIHub 립리딩 데이터의 다른 화자 5명, 60편 | 공개하지 않음 | **공식 순위** |
+| 공개 개발 세트 (`korean60`) | AIHub 립리딩 데이터의 화자 5명, 60편 | [dataset/korean60/](dataset/README.md)에 공개 | 조정과 직접 채점, 주최 측 참고 보드 |
+| 영어 HDTF 75편 (`hdtf75`) | HDTF 검증 녹화 18개(17명), 75편 | 저장소에 싣지 않음 | 주최 측 참고 보드 |
+
+공개 개발 세트의 화자 5명은 학습에 쓸 수 없지만, 이 세트로 점수를 재 보며 설정을 고르는 것은 괜찮습니다. 자세한 규칙은 [CHALLENGE.md](CHALLENGE.md)에 있습니다.
+
+## 제출 방법 요약
+
+1. 모델 저장소에 `setup.sh`(의존성 설치와 가중치 내려받기, 네트워크 사용 가능, 90분 안)와 `run.sh <입력 폴더> <출력 폴더>`(네트워크 없이 60편을 4시간 안에)를 둡니다. `run.sh`는 `<입력 폴더>/<편>/source.png`, `audio.wav`를 읽어 `<출력 폴더>/<편>.mp4`(25fps, 250프레임 이상, 얼굴 하나)를 만듭니다.
+2. 공개 개발 세트로 미리 영상을 만들고 채점해 봅니다(아래 "공개 개발 세트로 채점하기").
+3. 제출 양식에 저장소 주소, 커밋 해시(40자), 방법 설명, 학습 데이터를 적어 이슈를 엽니다.
+4. 주최 측이 코드를 확인하고 `run-private-test` 라벨을 붙이면, GitHub Actions 작업이 주최 측 GPU 채점기에서 영상을 만들고 채점해 전체 점수를 이슈에 댓글로 남기고 리더보드에 올립니다.
+
+## 저장소 구성
+
+| 위치 | 내용 |
 |---|---|
-| Baseline 코드 | [motiondit/](motiondit/) (공식 Ditto를 같은 코드에 공식 가중치로 실행), 공개 모델 실행 조건은 웹사이트의 "기준 모델" 절 |
-| Dataset (평가용) | [dataset/korean60/](dataset/korean60/): 평가 60편의 사진·음성, 편 목록, 입 벌림 기준 |
-| Evaluation | [evaluation/score_submission.py](evaluation/score_submission.py) (채점), [evaluation/build_leaderboard.py](evaluation/build_leaderboard.py) (집계) |
-| 감독 모델 | [konet/](konet/) |
+| [CHALLENGE.md](CHALLENGE.md) | 참가 안내 |
+| [examples/](examples/still-photo-submission/) | 제출 예제 (정지 사진, 점수의 아래 기준선) |
+| [dataset/](dataset/README.md) | 공개 개발 세트(한국어 60편)의 사진과 음성, 편 목록, 평가 세트 설명 |
+| [evaluation/](evaluation/README.md) | 채점 스크립트와 리더보드 집계 스크립트 |
+| [leaderboard/](leaderboard/) | 공개 보드: 모델마다 편별 점수(`entries/`, `entries-hdtf75/`)와 집계 결과(`leaderboard.json`, `leaderboard-hdtf75.json`). 비공개 Test: 집계 줄만 담은 `leaderboard-private.json` |
+| [.github/](.github/) | 제출 양식(`ISSUE_TEMPLATE/submission.yml`)과 비공개 Test 자동 채점 작업(`workflows/private-test.yml`, `scripts/`) |
+| [baseline/](baseline/README.md) | 비교한 공개 모델 11개의 실행 조건 |
+| [konet/](konet/README.md) | 감독 모델 KoNet의 구조와 학습 코드 |
+| [motiondit/](motiondit/README.md) | KoNet 손실을 넣은 MotionDiT 학습 코드와 영상 생성 코드. 기준 모델인 공식 Ditto도 같은 코드에 공식 가중치로 돌립니다 |
+| `index.html`, `media/` | 웹사이트 페이지와 비교 영상 |
+| [index-20261029.html](index-20261029.html), `app.js`, `styles.css`, `data/`, `assets/`, [reproducibility-20261029/](reproducibility-20261029/README.md) | 2026년 10월 제출본(판별 모델 연구) 자료: 그때의 웹페이지와 재현 자료 |
+| [LICENSE](LICENSE), [NOTICE](NOTICE) | 라이선스와 데이터 이용 조건 |
 
-## 10월 제출본: 판별 모델 연구 (보존)
+## 주최 측 모델
 
-박성재 · 202020814 · 아주대학교 소프트웨어학과
+주최 측은 얼굴 움직임 값과 음성이 제때 맞는지 판단하는 감독 모델 **KoNet**을 만들고, 그 판단을 Ditto의 움직임 생성 모델(MotionDiT) 학습 손실로 더했습니다.
+이 모델의 설정(입 움직임 0.5배, KoNet 손실 가중치, 학습 길이, 음량 맞추기)은 공개 개발 세트에서 골랐습니다. 그래서 공개 보드(한국어 60편, 영어 HDTF 75편)에서는 참고 줄로만 싣고 순위를 매기지 않습니다. 비공개 Test에서는 다른 모델과 똑같이 순위를 받습니다.
 
-사전 학습 StableSyncNet을 **AIHub 한국어 발화 데이터로 적응시켜 한국어 영상·음성 동기화 판단 정확도를 개선**하는 프로젝트입니다. 현재 KoNet Full/LoRA의 학습·평가에 사용한 데이터는 AIHub 538입니다. 애니메이션 영상은 활용을 보여 주는 선택적 예시이며 현재 학습·평가에 사용하지 않았습니다.
+## 공개 개발 세트로 채점하기
 
-### 코드·데이터·평가 바로 찾기
+```bash
+git clone https://github.com/p030610/konet.git && cd konet
+pip install -r evaluation/requirements-challenge.txt
+python evaluation/unpack_inputs.py     # 공개 개발 세트 60편의 사진과 음성을 dataset/korean60/inputs/ 에 풉니다
+python evaluation/download_judge.py    # 심판 SyncNet 가중치를 evaluation/judge/ 에 받습니다
 
-| 항목 | 실제 제공 내용과 위치 | 범위 |
-|---|---|---|
-| Baseline 코드 | [Baseline 안내](baseline/README.md), [원본 모델 로더](reproducibility-20261029/src/pose_aware_roi_generator/stable_syncnet_loss.py), [평가 CLI](reproducibility-20261029/scripts/eval_korean_offsets.py) | 원본 모델 호출·평가 코드 제공. upstream LatentSync와 가중치는 별도 준비 |
-| 실제 사용 데이터 | [AIHub 학습·평가 데이터 설명](dataset/README.md), [익명화 실제 평가 점수 CSV](reproducibility-20261029/datasets/heldout_scores.csv), [점수 데이터 카드](reproducibility-20261029/datasets/heldout_scores_datacard.md) | 학습 코호트·분할·취득 절차와 실제 점수 제공. AIHub 원본 AV·라벨은 재배포하지 않음 |
-| Evaluation 코드 | [평가 방법·실행 안내](evaluation/README.md), [점수 재계산기](reproducibility-20261029/datasets/recompute_heldout_scores.py), [랜덤 오프셋 코드·테스트](reproducibility-20261029/experiments-20261029/README.md) | 실제 저장 점수의 CPU 재계산 가능. 새 AV 추론에는 별도 데이터·모델 필요 |
+bash <제출 폴더>/setup.sh
+bash <제출 폴더>/run.sh "$PWD/dataset/korean60/inputs" "$PWD/dev-videos"
+python evaluation/score_submission.py dev-videos --name "팀 이름 · 모델 이름" --out result.json
+```
 
-### 실제 한국어 학습 데이터
+GPU가 있으면 GPU에서 돌고, `result.json`에 편별 Sync-C, Sync-D와 보조 지표가 기록됩니다. 편 이름은 [dataset/korean60/cases.json](dataset/korean60/cases.json)에 있습니다.
+비공개 Test도 주최 측 채점기에서 같은 스크립트로 채점합니다. 값의 뜻과 다른 채점 스크립트는 [evaluation/README.md](evaluation/README.md)에 있습니다.
 
-AIHub 538 **립리딩(입모양) 음성인식 데이터**의 일부를 사용했습니다. Full과 LoRA 설정이 공유하는 현재 고정 반복 학습 `frozen40000_epoch0` 코호트의 실제 인덱스를 집계한 결과는 **40,000쌍 = 정합 20,000 + 비정합 20,000**, **15명 화자**, **42개 발화 기록 그룹**, **210개 시점별 영상 자산**입니다. 40,000개의 서로 다른 영상이나 전체 AIHub 데이터를 학습했다는 뜻이 아닙니다.
+## 리더보드 현황
 
-화자 분할은 학습 15명·개발 validation 4명·test 4명입니다. 현재 표의 공통지원 평가 44기록·96창·4화자는 학습 40,000쌍과 별도입니다. 정확한 단위, 코호트 고정 방식과 원본 취득 절차는 [dataset/README.md](dataset/README.md)에 있습니다.
+- **비공개 Test (공식 순위)**: 주최 측 기준 모델(KoNet 손실로 학습한 MotionDiT의 학습 시드 3개, 공식 Ditto, LatentSync 1.5, VideoReTalking, SadTalker, SoulX-FlashHead Lite, AniTalker, MuseTalk 1.5)을 지금 돌리고 있습니다. 결과와 참가 제출은 `leaderboard/leaderboard-private.json`에 집계 줄로 실립니다. Sonic, Hallo, EchoMimic, AniPortrait는 영상을 만드는 데 시간이 오래 걸려 공개 보드에만 있습니다.
+- **공개 보드 (참고)**: 사진 한 장과 음성만 받는 공개 모델 11개가 한국어 60편과 영어 HDTF 75편에서 논문 방식의 Sync-C로 정렬되어 있습니다. 원자료: [leaderboard/leaderboard.json](leaderboard/leaderboard.json), [leaderboard/leaderboard-hdtf75.json](leaderboard/leaderboard-hdtf75.json)
 
-### 결과와 재현
+## 라이선스와 데이터
 
-- [프로젝트 사이트](https://p030610.github.io/konet/)
-- [전체 재현 안내](reproducibility-20261029/README.md)
-- [실제 평가 결과 JSON·CSV·보고서](reproducibility-20261029/results/)
-- [코드·점수 재현 보조 ZIP](reproducibility-20261029/konet-reproducibility-20261029.zip)
-
-원본 StableSyncNet, KoNet Full epoch9, KoNet LoRA rank8·alpha16 epoch5를 같은 한국어 held-out B-window에서 비교합니다. strict both-win과 랜덤 오프셋 순위 승률은 다른 지표입니다. 실제 점수의 CPU 재계산 및 검증 테스트를 제공하며, 원본 AIHub 영상·음성·전사 라벨·학습 체크포인트는 포함하지 않습니다. 따라서 저장소만으로 모델 재학습 또는 원본 AV 전체 재추론이 즉시 가능하다고 주장하지 않습니다.
-
-별도 TA2.0 애니메이션 4개와 기존 생성 모델 영상은 **선택적 활용 예시·향후 연구 참고자료**입니다. 현재 KoNet 학습 데이터나 성능 평가 입력이 아니며, 한국어 AIHub 결과를 대신하지 않습니다.
-
-외부 코드·모델·데이터·미디어는 각 원저작자의 라이선스와 이용 조건을 따릅니다.
+- 이 저장소에서 주최 측이 작성한 코드는 MIT 라이선스입니다. 전문은 [LICENSE](LICENSE)에 있습니다.
+- 데이터, 이 저장소에 들어 있는 제3자 코드, 비교 모델과 심판 모델에는 MIT 라이선스가 적용되지 않습니다. 각각 어떤 조건을 따르는지는 [NOTICE](NOTICE)에 있습니다.
+- 공개 개발 세트는 AIHub 립리딩(입모양) 음성인식 데이터에서 만들었습니다. 주최 측은 이 챌린지를 위해 평가용 사진, 음성, 실제 녹화 영상 조각과 그것으로 만든 영상을 게시하는 것을 AIHub로부터 허락받았습니다. 출처와 원본을 받는 방법은 [dataset/README.md](dataset/README.md)에 있습니다.
+- HDTF와 VoxCeleb2는 연구용 데이터셋으로, 각 데이터셋의 이용 조건을 따릅니다.
+- 비공개 Test는 배포하지 않습니다.
