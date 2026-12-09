@@ -117,10 +117,10 @@ def main() -> None:
         if key != args.reference:
             row.update(paired(reference, clips, zlib.crc32(key.encode())))
         rows.append(row)
-    ranked = sorted([r for r in rows if r["kind"] != "reference"], key=lambda r: -r["c_min"])  # paper-style Sync-C
+    ranked = sorted([r for r in rows if r["kind"] != "reference" and not r.get("unranked")], key=lambda r: -r["c_min"])  # paper-style Sync-C
     for place, row in enumerate(ranked, 1):
         row["rank"] = place
-    rows = ranked + [r for r in rows if r["kind"] == "reference"]
+    rows = ranked + [r for r in rows if r["kind"] != "reference" and r.get("unranked")] + [r for r in rows if r["kind"] == "reference"]  # unranked: shown for reference (reason in meta.unranked)
     board = {"set": args.set, "judge": "classic SyncNet (syncnet_v2.model); ranked by Sync-C at the best audio shift (as in the papers), Sync-C@0/D@0 kept",
              "reference": args.reference, "built": time.strftime("%Y-%m-%d %H:%M"), "entries": rows}
     (BOARD / output).write_text(json.dumps(board, ensure_ascii=False, indent=1), "utf-8")

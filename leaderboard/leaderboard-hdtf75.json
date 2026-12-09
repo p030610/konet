@@ -2,7 +2,7 @@
  "set": "hdtf75",
  "judge": "classic SyncNet (syncnet_v2.model); ranked by Sync-C at the best audio shift (as in the papers), Sync-C@0/D@0 kept",
  "reference": "konet",
- "built": "2026-12-09 19:01",
+ "built": "2026-12-09 20:24",
  "entries": [
   {
    "id": "latentsync",
@@ -247,69 +247,6 @@
    "rank": 2
   },
   {
-   "id": "konet",
-   "name": "KoNet 손실로 학습한 MotionDiT",
-   "kind": "organizer",
-   "input": "사진 1장 + 음성",
-   "verified": true,
-   "date": "2026-12-09",
-   "notes": "공식 Ditto MotionDiT를 KoNet 손실(가중치 1e-4)로 12,000번 이어 학습. 음량을 고르게 맞춘 음성 입력, 입 움직임 0.5배. 학습 시드 3개(1701, 1702, 1703)의 편별 평균.",
-   "params": 493376001,
-   "params_core": "MotionDiT 4,779만",
-   "params_train": "6,739만",
-   "params_train_parts": "학습 MotionDiT 4,779만 + 고정 KoNet 1,960만",
-   "fid": 24.851,
-   "fvd": 214.484,
-   "csim": 0.9668,
-   "clips": 75,
-   "c_min": 9.0759,
-   "d_min": 6.9591,
-   "c0": 9.0759,
-   "d0": 6.9591,
-   "closure": 0.6837,
-   "ss0": 0.8022,
-   "ss_acc": 0.949,
-   "ss_at0": 1.0,
-   "win1": 0.6104,
-   "win2": 0.833,
-   "win3": 0.8978,
-   "margin1": 1.0023,
-   "margin2": 5.1016,
-   "margin3": 7.3602,
-   "random": 0.9122,
-   "follow": 0.5512,
-   "range": 1.2488,
-   "in_time": 1.0,
-   "late": 0.0,
-   "runs": 3,
-   "c0_runs": [
-    9.061,
-    9.094,
-    9.074
-   ],
-   "d0_runs": [
-    6.992,
-    6.932,
-    6.954
-   ],
-   "c_min_runs": [
-    9.061,
-    9.094,
-    9.074
-   ],
-   "d_min_runs": [
-    6.992,
-    6.932,
-    6.954
-   ],
-   "ss0_runs": [
-    0.7942,
-    0.8063,
-    0.8062
-   ],
-   "rank": 3
-  },
-  {
    "id": "musetalk",
    "name": "MuseTalk 1.5",
    "kind": "baseline",
@@ -429,7 +366,7 @@
     59,
     16
    ],
-   "rank": 4
+   "rank": 3
   },
   {
    "id": "flashhead",
@@ -549,7 +486,7 @@
     61,
     14
    ],
-   "rank": 5
+   "rank": 4
   },
   {
    "id": "videoretalking",
@@ -671,7 +608,7 @@
     75,
     0
    ],
-   "rank": 6
+   "rank": 5
   },
   {
    "id": "sadtalker",
@@ -791,7 +728,7 @@
     74,
     1
    ],
-   "rank": 7
+   "rank": 6
   },
   {
    "id": "hallo",
@@ -911,7 +848,7 @@
     75,
     0
    ],
-   "rank": 8
+   "rank": 7
   },
   {
    "id": "anitalker",
@@ -1031,7 +968,7 @@
     68,
     7
    ],
-   "rank": 9
+   "rank": 8
   },
   {
    "id": "echomimic",
@@ -1151,7 +1088,7 @@
     75,
     0
    ],
-   "rank": 10
+   "rank": 9
   },
   {
    "id": "ditto",
@@ -1273,7 +1210,7 @@
     75,
     0
    ],
-   "rank": 11
+   "rank": 10
   },
   {
    "id": "aniportrait",
@@ -1393,7 +1330,70 @@
     75,
     0
    ],
-   "rank": 12
+   "rank": 11
+  },
+  {
+   "id": "konet",
+   "name": "KoNet 손실로 학습한 MotionDiT",
+   "kind": "organizer",
+   "input": "사진 1장 + 음성",
+   "verified": true,
+   "date": "2026-12-09",
+   "notes": "공식 Ditto MotionDiT를 KoNet 손실(가중치 1e-4)로 12,000번 이어 학습. 음량을 고르게 맞춘 음성 입력, 입 움직임 0.5배. 학습 시드 3개(1701, 1702, 1703)의 편별 평균.",
+   "unranked": "주최 측 참고: 설정을 평가 화자 점수로 골랐기 때문에 순위에서 뺌. 비공개 테스트 세트로 다시 고르는 중",
+   "params": 493376001,
+   "params_core": "MotionDiT 4,779만",
+   "params_train": "6,739만",
+   "params_train_parts": "학습 MotionDiT 4,779만 + 고정 KoNet 1,960만",
+   "fid": 24.851,
+   "fvd": 214.484,
+   "csim": 0.9668,
+   "clips": 75,
+   "c_min": 9.0759,
+   "d_min": 6.9591,
+   "c0": 9.0759,
+   "d0": 6.9591,
+   "closure": 0.6837,
+   "ss0": 0.8022,
+   "ss_acc": 0.949,
+   "ss_at0": 1.0,
+   "win1": 0.6104,
+   "win2": 0.833,
+   "win3": 0.8978,
+   "margin1": 1.0023,
+   "margin2": 5.1016,
+   "margin3": 7.3602,
+   "random": 0.9122,
+   "follow": 0.5512,
+   "range": 1.2488,
+   "in_time": 1.0,
+   "late": 0.0,
+   "runs": 3,
+   "c0_runs": [
+    9.061,
+    9.094,
+    9.074
+   ],
+   "d0_runs": [
+    6.992,
+    6.932,
+    6.954
+   ],
+   "c_min_runs": [
+    9.061,
+    9.094,
+    9.074
+   ],
+   "d_min_runs": [
+    6.992,
+    6.932,
+    6.954
+   ],
+   "ss0_runs": [
+    0.7942,
+    0.8063,
+    0.8062
+   ]
   },
   {
    "id": "recorded",
