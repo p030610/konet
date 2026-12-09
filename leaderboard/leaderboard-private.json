@@ -2,7 +2,7 @@
  "set": "private",
  "judge": "classic SyncNet (syncnet_v2.model); ranked by Sync-C at the best audio shift (as in the papers), Sync-C@0/D@0 kept",
  "reference": "konet",
- "built": "2026-12-10 04:59",
+ "built": "2026-12-10 05:22",
  "entries": [
   {
    "id": "konet",
@@ -192,6 +192,130 @@
    "rank": 2
   },
   {
+   "id": "videoretalking",
+   "name": "VideoReTalking",
+   "kind": "baseline",
+   "input": "사진 1장 + 음성",
+   "verified": true,
+   "date": "2026-12-10",
+   "notes": "공개 가중치. 사진을 정지 영상으로 넣음.",
+   "params": 435598643,
+   "params_core": "L-Net 등 1억 9,684만",
+   "params_train": "2억 5,342만 이상",
+   "params_train_parts": "학습 D·L·E-Net 2억 5,342만 + 손실용 모델 비공개",
+   "runtime": 446.5,
+   "runtime_gpu": "RTX 5090",
+   "fid": 46.883,
+   "fvd": 164.012,
+   "csim": 0.8495,
+   "clips": 60,
+   "c_min": 5.99,
+   "d_min": 7.1017,
+   "c0": 2.2698,
+   "d0": 10.8219,
+   "closure": 0.7695,
+   "ss0": 0.3843,
+   "ss_acc": 0.2516,
+   "ss_at0": 0.0,
+   "win1": 0.1235,
+   "win2": 0.1846,
+   "win3": 0.4027,
+   "margin1": -3.7051,
+   "margin2": -3.7988,
+   "margin3": -0.7346,
+   "random": 0.6103,
+   "follow": 0.5957,
+   "range": 0.877,
+   "in_time": 0.0,
+   "late": 1.55,
+   "paired_clips": 60,
+   "diff_c_min": [
+    0.3472,
+    0.2169,
+    0.4741,
+    46,
+    14
+   ],
+   "diff_d_min": [
+    -0.1756,
+    -0.3027,
+    -0.0509,
+    24,
+    36
+   ],
+   "diff_c0": [
+    4.0673,
+    3.8295,
+    4.3029,
+    60,
+    0
+   ],
+   "diff_d0": [
+    -3.8958,
+    -4.1187,
+    -3.6655,
+    0,
+    60
+   ],
+   "diff_win1": [
+    0.3971,
+    0.376,
+    0.4182,
+    60,
+    0
+   ],
+   "diff_win2": [
+    0.5206,
+    0.4955,
+    0.5459,
+    60,
+    0
+   ],
+   "diff_win3": [
+    0.3602,
+    0.3408,
+    0.3807,
+    60,
+    0
+   ],
+   "diff_margin1": [
+    4.2275,
+    3.9529,
+    4.5052,
+    60,
+    0
+   ],
+   "diff_margin2": [
+    7.4079,
+    6.9481,
+    7.8636,
+    60,
+    0
+   ],
+   "diff_margin3": [
+    5.7344,
+    5.3807,
+    6.0655,
+    60,
+    0
+   ],
+   "diff_random": [
+    0.2087,
+    0.1984,
+    0.2195,
+    60,
+    0
+   ],
+   "diff_ss0": [
+    0.3731,
+    0.3584,
+    0.3883,
+    60,
+    0
+   ],
+   "rank": 3
+  },
+  {
    "id": "latentsync",
    "name": "LatentSync 1.5",
    "kind": "baseline",
@@ -313,7 +437,7 @@
     0,
     60
    ],
-   "rank": 3
+   "rank": 4
   },
   {
    "id": "flashhead",
@@ -435,7 +559,7 @@
     51,
     9
    ],
-   "rank": 4
+   "rank": 5
   },
   {
    "id": "ditto",
@@ -559,7 +683,7 @@
     48,
     12
    ],
-   "rank": 5
+   "rank": 6
   },
   {
    "id": "anitalker",
@@ -681,7 +805,7 @@
     57,
     3
    ],
-   "rank": 6
+   "rank": 7
   },
   {
    "id": "musetalk",
@@ -805,7 +929,7 @@
     60,
     0
    ],
-   "rank": 7
+   "rank": 8
   },
   {
    "id": "recorded",
@@ -922,8 +1046,5 @@
     33
    ]
   }
- ],
- "pending": [
-  "VideoReTalking"
  ]
 }
