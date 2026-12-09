@@ -2,7 +2,7 @@
  "set": "private",
  "judge": "classic SyncNet (syncnet_v2.model); ranked by Sync-C at the best audio shift (as in the papers), Sync-C@0/D@0 kept",
  "reference": "konet",
- "built": "2026-12-10 02:48",
+ "built": "2026-12-10 02:49",
  "entries": [
   {
    "id": "konet",
@@ -84,6 +84,9 @@
    "c0": 5.1498,
    "d0": 7.7668,
    "closure": 0.7847,
+   "ss0": 0.6385,
+   "ss_acc": 0.7901,
+   "ss_at0": 0.0,
    "win1": 0.2909,
    "win2": 0.6187,
    "win3": 0.7351,
@@ -170,6 +173,13 @@
     0.0452,
     0.0388,
     0.0516,
+    57,
+    3
+   ],
+   "diff_ss0": [
+    0.119,
+    0.1015,
+    0.1373,
     57,
     3
    ],
