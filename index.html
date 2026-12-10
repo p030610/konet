@@ -62,7 +62,8 @@ h1 span { color: var(--mint); }
 .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .links a { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 24px; background: #333; color: #fff; text-decoration: none; border-radius: 50px; font-size: 1rem; font-weight: 500; box-shadow: 0 4px 15px rgba(0, 0, 0, .4); }
 .links a:hover { background: #3e3f42; }
-.uses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 auto 8px; max-width: 980px; }
+.uses-head { margin: 4px auto 12px; max-width: 980px; text-align: center; color: var(--heading); font-size: 1.15rem; }
+.uses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 auto 32px; max-width: 980px; }
 .uses > div { background: var(--card); border-radius: 12px; padding: 14px 16px; }
 .uses b { display: block; color: var(--heading); margin-bottom: 4px; }
 .uses span { color: var(--soft); font-size: .95rem; line-height: 1.55; }
@@ -279,7 +280,7 @@ footer { text-align: center; color: var(--muted); font-size: .95rem; padding: 0 
   <div class="authors"><strong>박성재</strong><span>202020814</span><span>아주대학교 소프트웨어학과</span><a href="https://github.com/p030610/konet">GitHub ↗</a></div>
   <div class="links"><a class="go" href="#leaderboard">리더보드</a><a href="#participate">참가 방법</a><a href="https://github.com/p030610/konet/issues/new?template=submission.yml">제출 양식 ↗</a></div>
 </div></header>
-<div class="wrap"><div class="uses">
+<div class="wrap"><h3 class="uses-head">기대 응용 분야</h3><div class="uses">
   <div><b>더빙</b><span>한국어로 다시 녹음한 음성에 맞춰 인물이나 캐릭터의 입을 새로 움직입니다.</span></div>
   <div><b>교육·안내 아바타</b><span>사진 한 장으로 강의, 안내 방송, 키오스크용 말하는 얼굴을 만듭니다.</span></div>
   <div><b>입 모양이 분명한 안내 영상</b><span>입 모양을 보며 말을 알아듣는 사람에게 소리와 맞는 입 움직임을 보여 줍니다.</span></div>
