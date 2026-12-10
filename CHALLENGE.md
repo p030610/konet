@@ -13,7 +13,7 @@
 - **참가자는 영상이 아니라 모델을 냅니다.** 공개 GitHub 저장소와 커밋 해시를 알려 주면, 주최 측 GPU 채점기(RTX 4070)가 그 모델로 비공개 Test 60편의 영상을 만들고 채점합니다.
 - 모델은 두 스크립트로 실행합니다. `setup.sh`는 설치와 가중치 내려받기, `run.sh <입력 폴더> <출력 폴더>`는 영상 만들기입니다. `run.sh`는 네트워크 없이 돕니다.
 - 입력이 공개된 **공개 개발 세트**(한국어 60편)로 누구나 모델을 맞추고 스스로 채점해 볼 수 있습니다.
-- 순위 지표는 논문 방식 Sync-C입니다.
+- 순위 지표는 Talking Face Generation 분야에서 사용하는 Sync-C입니다.
 
 ## 1. 평가 세트
 
@@ -37,7 +37,7 @@
 - 입력(사진과 음성)이 [dataset/korean60/](dataset/README.md)에 공개되어 있습니다. 화자 5명, 화자마다 녹화 12개에서 한 편씩입니다. 구간과 사진을 고른 방법은 [dataset/README.md](dataset/README.md)에 있습니다.
 - 누구나 모델 조정과 직접 채점에 쓸 수 있습니다. 이 세트의 결과는 공식 순위가 아닙니다.
 - 웹사이트의 한국어 60편 보드와 영어 HDTF 75편 보드는 주최 측이 돌린 모델의 참고 결과입니다.
-- 주최 측 KoNet 모델은 설정(입 움직임 0.5배, KoNet 손실 가중치, 학습 길이, 음량 맞추기)을 이 공개 세트에서 골랐습니다. 그래서 공개 보드에서는 참고 줄로만 싣고 순위를 매기지 않습니다. 비공개 Test에서는 다른 모델과 똑같이 순위를 받습니다.
+- 주최 측 KoNet 모델은 설정(입 움직임 0.5배, KoNet Loss 가중치, 학습 길이, 음량 맞추기)을 이 공개 세트에서 골랐습니다. 주최 측 모델은 공개 보드와 비공개 Test 모두에서 점수 자리에 참고 줄로만 싣고 순위를 매기지 않습니다.
 
 ## 2. 규칙
 
@@ -100,7 +100,7 @@
 
 [examples/still-photo-submission/](examples/still-photo-submission/)은 규약을 보여 주는 가장 작은 예제입니다. `setup.sh`는 아무것도 하지 않고, `run.sh`는 입력 사진을 250프레임 동안 그대로 두고 그 편의 음성을 붙입니다. 입이 움직이지 않으므로 점수의 아래 기준선입니다.
 
-[examples/konet-submission/](examples/konet-submission/)은 실제 모델을 묶은 예제입니다. 주최 측 모델(KoNet 손실로 학습한 MotionDiT)을 그대로 담았습니다. `setup.sh`가 Python 3.10 가상 환경, 공식 Ditto 코드와 모델, 주최 측 가중치를 받고, `run.sh`가 네트워크 없이 60편을 만듭니다. 의존성 고정, 가중치 내려받기, 오프라인 실행을 어떻게 하는지 참고하세요.
+[examples/konet-submission/](examples/konet-submission/)은 실제 모델을 묶은 예제입니다. 주최 측 모델(KoNet Loss로 학습한 MotionDiT)을 그대로 담았습니다. `setup.sh`가 Python 3.10 가상 환경, 공식 Ditto 코드와 모델, 주최 측 가중치를 받고, `run.sh`가 네트워크 없이 60편을 만듭니다. 의존성 고정, 가중치 내려받기, 오프라인 실행을 어떻게 하는지 참고하세요.
 
 ### 만들 때 도움이 되는 점
 
@@ -141,7 +141,7 @@ GPU에서 돌리기를 권합니다(`--cpu`로도 돌지만 오래 걸립니다)
 | `random` | ±40~320ms 12개 후보에 대한 평균 승률 |
 | `follow`, `closure`, `range` | 얼굴 특징점으로 잰 입 벌림: 실제 녹화 따라가기, 다물어야 할 때 다문 비율, 움직임 폭 |
 
-보조 심판으로 StableSyncNet(LatentSync 1.5 공개 가중치) 점수도 잽니다(`evaluation/score_stablesyncnet.py`, LatentSync 1.5 코드와 `stable_syncnet.pt` 필요). `ss0`는 소리를 밀지 않은 자리의 영상·음성 코사인 유사도, `ss_acc`는 그 값이 0.5를 넘는 창의 비율, `ss_offset`은 가장 잘 맞는 시간차입니다. LatentSync 1.5와 MuseTalk 1.5가 이 계열의 SyncNet을 학습 손실로 썼으므로 순위에는 쓰지 않습니다.
+보조 심판으로 StableSyncNet(LatentSync 1.5 공개 가중치) 점수도 잽니다(`evaluation/score_stablesyncnet.py`, LatentSync 1.5 코드와 `stable_syncnet.pt` 필요). `ss0`는 소리를 밀지 않은 자리의 영상·음성 코사인 유사도, `ss_acc`는 그 값이 0.5를 넘는 창의 비율, `ss_offset`은 가장 잘 맞는 시간차입니다. LatentSync 1.5와 MuseTalk 1.5가 이 계열의 SyncNet을 학습 Loss로 썼으므로 순위에는 쓰지 않습니다.
 
 공개 보드에는 주최 측이 잰 화질 지표 FID, FVD(`evaluation/score_quality.py`, 실제 녹화와 비교, 낮을수록 좋음)와 얼굴 유지 지표 CSIM(`evaluation/score_identity.py`, 높을수록 좋음)도 있습니다. 실제 녹화 영상은 이 저장소에 없으므로 FID와 FVD는 주최 측이 잽니다.
 
@@ -171,7 +171,7 @@ GPU에서 돌리기를 권합니다(`--cpu`로도 돌지만 오래 걸립니다)
 
 ### 순위
 
-- 비공개 Test의 순위는 **논문 방식 Sync-C**(고전 SyncNet, 소리를 ±15프레임 안에서 밀어 가장 잘 맞는 자리에서 읽은 값)의 편 평균이 높은 순서입니다.
+- 비공개 Test의 순위는 **Talking Face Generation 분야에서 사용하는 Sync-C**(고전 SyncNet, 소리를 ±15프레임 안에서 밀어 가장 잘 맞는 자리에서 읽은 값)의 편 평균이 높은 순서입니다.
 - 함께 보이는 값: Sync-D, Sync-C@0, Sync-D@0, StableSyncNet(보조 지표), FID·FVD(얼굴 부분, 비공개 Test의 실제 녹화와 비교), CSIM(입력 사진과의 얼굴 유사도). 순위에는 Sync-C만 씁니다.
 - 규칙 표시: 입 움직임 폭(`range`)이 실제 녹화의 0.8~1.2배를 벗어나거나, 가장 잘 맞는 시간차의 평균이 1프레임을 넘게 벗어나면 표에 표시합니다. 표시만 하고 순위는 바꾸지 않습니다.
 - 영상이 없거나, 250프레임이 안 되거나, 얼굴을 찾지 못한 편은 채점되지 않습니다. **60편이 모두 채점되지 않으면 순위에 넣지 않고 참고 줄로만 싣습니다**(쉬운 편만 골라 평균을 올리는 일을 막기 위해서입니다). 채점된 편 수는 댓글과 리더보드에 함께 나옵니다.
@@ -186,7 +186,7 @@ GPU에서 돌리기를 권합니다(`--cpu`로도 돌지만 오래 걸립니다)
 
 ### 주최 측이 돌리는 모델
 
-- 비공개 Test에서 주최 측이 돌리는 기준 모델은 KoNet 손실로 학습한 MotionDiT(주최 측 모델, 학습 시드 3개), 공식 Ditto, LatentSync 1.5, VideoReTalking, SadTalker, SoulX-FlashHead Lite, AniTalker, MuseTalk 1.5입니다. 지금 돌리고 있으며, 끝나는 대로 비공개 Test 표에 실립니다.
+- 비공개 Test에서 주최 측이 돌리는 기준 모델은 KoNet Loss로 학습한 MotionDiT(주최 측 모델, 학습 시드 3개), 공식 Ditto, LatentSync 1.5, VideoReTalking, SadTalker, SoulX-FlashHead Lite, AniTalker, MuseTalk 1.5입니다. 지금 돌리고 있으며, 끝나는 대로 비공개 Test 표에 실립니다.
 - Sonic, Hallo, EchoMimic, AniPortrait는 영상을 만드는 데 시간이 오래 걸려 아직 비공개 Test에서 돌리지 않았고, 공개 보드에만 있습니다.
 - 각 모델의 실행 조건은 [baseline/README.md](baseline/README.md)에 있습니다.
 

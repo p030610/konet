@@ -3,7 +3,7 @@
 박성재 · 202020814 · 아주대학교 소프트웨어학과
 
 인물 사진 한 장과 10초짜리 한국어 음성으로, 그 인물이 그 음성을 말하는 25fps 영상을 만드는 모델을 겨루는 챌린지입니다.
-만든 영상의 입 움직임이 소리와 얼마나 잘 맞는지(논문 방식 Sync-C)로 순위를 매깁니다.
+만든 영상의 입 움직임이 소리와 얼마나 잘 맞는지(Talking Face Generation 분야에서 사용하는 Sync-C)로 순위를 매깁니다.
 
 - **공식 순위는 공개하지 않는 비공개 Test 60편으로 매깁니다.** 참가자는 영상이 아니라 **모델**(공개 GitHub 저장소의 커밋)을 내고, 주최 측 GPU 채점기(RTX 4070)가 그 모델로 60편의 영상을 만들어 채점합니다. 공개하는 것은 전체 점수뿐입니다.
 - 입력이 공개된 **공개 개발 세트**(한국어 60편)로 누구나 모델을 맞추고 스스로 채점해 볼 수 있습니다.
@@ -46,15 +46,15 @@
 | [.github/](.github/) | 제출 양식(`ISSUE_TEMPLATE/submission.yml`)과 비공개 Test 자동 채점 작업(`workflows/private-test.yml`, `scripts/`) |
 | [baseline/](baseline/README.md) | 비교한 공개 모델 11개의 실행 조건 |
 | [konet/](konet/README.md) | 감독 모델 KoNet의 구조와 학습 코드 |
-| [motiondit/](motiondit/README.md) | KoNet 손실을 넣은 MotionDiT 학습 코드와 영상 생성 코드. 기준 모델인 공식 Ditto도 같은 코드에 공식 가중치로 돌립니다 |
+| [motiondit/](motiondit/README.md) | KoNet Loss를 넣은 MotionDiT 학습 코드와 영상 생성 코드. 기준 모델인 공식 Ditto도 같은 코드에 공식 가중치로 돌립니다 |
 | `index.html`, `media/` | 웹사이트 페이지와 비교 영상 |
 | [index-20261029.html](index-20261029.html), `app.js`, `styles.css`, `data/`, `assets/`, [reproducibility-20261029/](reproducibility-20261029/README.md) | 2026년 10월 제출본(판별 모델 연구) 자료: 그때의 웹페이지와 재현 자료 |
 | [LICENSE](LICENSE), [NOTICE](NOTICE) | 라이선스와 데이터 이용 조건 |
 
 ## 주최 측 모델
 
-주최 측은 얼굴 움직임 값과 음성이 제때 맞는지 판단하는 감독 모델 **KoNet**을 만들고, 그 판단을 Ditto의 움직임 생성 모델(MotionDiT) 학습 손실로 더했습니다.
-이 모델의 설정(입 움직임 0.5배, KoNet 손실 가중치, 학습 길이, 음량 맞추기)은 공개 개발 세트에서 골랐습니다. 그래서 공개 보드(한국어 60편, 영어 HDTF 75편)에서는 참고 줄로만 싣고 순위를 매기지 않습니다. 비공개 Test에서는 다른 모델과 똑같이 순위를 받습니다.
+주최 측은 얼굴 움직임 값과 음성이 제때 맞는지 판단하는 감독 모델 **KoNet**을 만들고, 그 판단을 Ditto의 움직임 생성 모델(MotionDiT) 학습 Loss로 더했습니다.
+이 모델의 설정(입 움직임 0.5배, KoNet Loss 가중치, 학습 길이, 음량 맞추기)은 공개 개발 세트에서 골랐습니다. 주최 측 모델은 공개 보드와 비공개 Test 모두에서 점수 자리에 참고 줄로만 싣고 순위를 매기지 않습니다.
 
 가중치(MotionDiT 시드 3개, 감독 모델 KoNet 6개)는 [Release weights-20261209](https://github.com/p030610/konet/releases/tag/weights-20261209)에 있습니다. [examples/konet-submission/](examples/konet-submission/)의 `setup.sh`와 `run.sh`가 이 가중치와 공식 Ditto 코드·모델을 받아 리더보드와 같은 설정으로 영상을 만들며, [Colab 노트북](https://colab.research.google.com/github/p030610/konet/blob/main/notebooks/konet_colab.ipynb)도 같은 스크립트를 씁니다.
 
@@ -76,8 +76,8 @@ GPU가 있으면 GPU에서 돌고, `result.json`에 편별 Sync-C, Sync-D와 보
 
 ## 리더보드 현황
 
-- **비공개 Test (공식 순위)**: 주최 측 기준 모델(KoNet 손실로 학습한 MotionDiT의 학습 시드 3개, 공식 Ditto, LatentSync 1.5, VideoReTalking, SadTalker, SoulX-FlashHead Lite, AniTalker, MuseTalk 1.5)을 지금 돌리고 있습니다. 결과와 참가 제출은 `leaderboard/leaderboard-private.json`에 집계 줄로 실립니다. Sonic, Hallo, EchoMimic, AniPortrait는 영상을 만드는 데 시간이 오래 걸려 공개 보드에만 있습니다.
-- **공개 보드 (참고)**: 사진 한 장과 음성만 받는 공개 모델 11개가 한국어 60편과 영어 HDTF 75편에서 논문 방식의 Sync-C로 정렬되어 있습니다. 원자료: [leaderboard/leaderboard.json](leaderboard/leaderboard.json), [leaderboard/leaderboard-hdtf75.json](leaderboard/leaderboard-hdtf75.json)
+- **비공개 Test (공식 순위)**: 주최 측 기준 모델(KoNet Loss로 학습한 MotionDiT의 학습 시드 3개, 공식 Ditto, LatentSync 1.5, VideoReTalking, SadTalker, SoulX-FlashHead Lite, AniTalker, MuseTalk 1.5)을 지금 돌리고 있습니다. 결과와 참가 제출은 `leaderboard/leaderboard-private.json`에 집계 줄로 실립니다. Sonic, Hallo, EchoMimic, AniPortrait는 영상을 만드는 데 시간이 오래 걸려 공개 보드에만 있습니다.
+- **공개 보드 (참고)**: 사진 한 장과 음성만 받는 공개 모델 11개가 한국어 60편과 영어 HDTF 75편에서 Talking Face Generation 분야에서 사용하는 방식의 Sync-C로 정렬되어 있습니다. 원자료: [leaderboard/leaderboard.json](leaderboard/leaderboard.json), [leaderboard/leaderboard-hdtf75.json](leaderboard/leaderboard-hdtf75.json)
 
 ## 라이선스와 데이터
 

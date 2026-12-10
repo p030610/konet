@@ -2,11 +2,11 @@
  "set": "hdtf75",
  "judge": "classic SyncNet (syncnet_v2.model); ranked by Sync-C at the best audio shift (as in the papers), Sync-C@0/D@0 kept",
  "reference": "konet",
- "built": "2026-12-09 21:39",
+ "built": "2026-12-11 04:14",
  "entries": [
   {
    "id": "latentsync",
-   "name": "LatentSync 1.5",
+   "name": "LatentSync 1.5 (2025)",
    "kind": "baseline",
    "input": "사진 1장 + 음성",
    "verified": true,
@@ -130,7 +130,7 @@
   },
   {
    "id": "sonic",
-   "name": "Sonic",
+   "name": "Sonic (2024)",
    "kind": "baseline",
    "input": "사진 1장 + 음성",
    "verified": true,
@@ -252,7 +252,7 @@
   },
   {
    "id": "musetalk",
-   "name": "MuseTalk 1.5",
+   "name": "MuseTalk 1.5 (2025)",
    "kind": "baseline",
    "input": "사진 1장 + 음성",
    "verified": true,
@@ -376,7 +376,7 @@
   },
   {
    "id": "flashhead",
-   "name": "SoulX-FlashHead Lite",
+   "name": "SoulX-FlashHead Lite (2026)",
    "kind": "baseline",
    "input": "사진 1장 + 음성",
    "verified": true,
@@ -498,7 +498,7 @@
   },
   {
    "id": "videoretalking",
-   "name": "VideoReTalking",
+   "name": "VideoReTalking (2022)",
    "kind": "baseline",
    "input": "사진 1장 + 음성",
    "verified": true,
@@ -507,7 +507,7 @@
    "params": 435598643,
    "params_core": "L-Net 등 1억 9,684만",
    "params_train": "2억 5,342만 이상",
-   "params_train_parts": "학습 D·L·E-Net 2억 5,342만 + 손실용 모델 비공개",
+   "params_train_parts": "학습 D·L·E-Net 2억 5,342만 + Loss용 모델 비공개",
    "fid": 28.658,
    "fvd": 268.427,
    "csim": 0.8599,
@@ -622,7 +622,7 @@
   },
   {
    "id": "sadtalker",
-   "name": "SadTalker",
+   "name": "SadTalker (2022)",
    "kind": "baseline",
    "input": "사진 1장 + 음성",
    "verified": true,
@@ -744,7 +744,7 @@
   },
   {
    "id": "hallo",
-   "name": "Hallo",
+   "name": "Hallo (2024)",
    "kind": "baseline",
    "input": "사진 1장 + 음성",
    "verified": true,
@@ -866,7 +866,7 @@
   },
   {
    "id": "anitalker",
-   "name": "AniTalker",
+   "name": "AniTalker (2024)",
    "kind": "baseline",
    "input": "사진 1장 + 음성",
    "verified": true,
@@ -988,7 +988,7 @@
   },
   {
    "id": "echomimic",
-   "name": "EchoMimic",
+   "name": "EchoMimic (2024)",
    "kind": "baseline",
    "input": "사진 1장 + 음성",
    "verified": true,
@@ -1110,7 +1110,7 @@
   },
   {
    "id": "ditto",
-   "name": "Ditto (공식 가중치)",
+   "name": "Ditto (2024, 공식 가중치)",
    "kind": "baseline",
    "input": "사진 1장 + 음성",
    "verified": true,
@@ -1234,7 +1234,7 @@
   },
   {
    "id": "aniportrait",
-   "name": "AniPortrait",
+   "name": "AniPortrait (2024)",
    "kind": "baseline",
    "input": "사진 1장 + 음성",
    "verified": true,
@@ -1356,13 +1356,13 @@
   },
   {
    "id": "konet",
-   "name": "KoNet 손실로 학습한 MotionDiT",
+   "name": "KoNet Loss로 학습한 MotionDiT + Ditto Renderer (2026)",
    "kind": "organizer",
    "input": "사진 1장 + 음성",
    "verified": true,
    "date": "2026-12-09",
-   "notes": "공식 Ditto MotionDiT를 KoNet 손실(가중치 1e-4)로 12,000번 이어 학습. 음량을 고르게 맞춘 음성 입력, 입 움직임 0.5배. 학습 시드 3개(1701, 1702, 1703)의 편별 평균.",
-   "unranked": "주최 측 참고: 설정을 이 공개 세트의 점수로 골라 이 표의 순위에서 뺌. 공식 순위는 비공개 Test 표",
+   "notes": "공식 Ditto MotionDiT를 KoNet Loss로 이어 학습하고 공식 Ditto 렌더러로 영상을 만듦. 학습 시드 3개의 편별 평균.",
+   "unranked": "주최 측 참고값: 주최 측 모델은 어느 표에서도 순위를 매기지 않음",
    "params": 493376001,
    "params_core": "MotionDiT 4,779만",
    "params_train": "6,739만",

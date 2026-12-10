@@ -2,80 +2,15 @@
  "set": "private",
  "judge": "classic SyncNet (syncnet_v2.model); ranked by Sync-C at the best audio shift (as in the papers), Sync-C@0/D@0 kept",
  "reference": "konet",
- "built": "2026-12-10 05:22",
+ "built": "2026-12-11 03:49",
  "entries": [
   {
-   "id": "konet",
-   "name": "KoNet 손실로 학습한 MotionDiT",
-   "kind": "organizer",
-   "input": "사진 1장 + 음성",
-   "verified": true,
-   "date": "2026-12-10",
-   "notes": "공식 Ditto MotionDiT를 KoNet 손실(가중치 1e-4)로 12,000번 이어 학습. 음량을 고르게 맞춘 음성 입력, 입 움직임 0.5배. 설정은 공개 개발 세트에서 골랐고 비공개 Test는 설정 선택에 쓰지 않았음. 학습 시드 3개(1701, 1702, 1703)의 편별 평균.",
-   "params": 493376001,
-   "params_core": "MotionDiT 4,779만",
-   "params_train": "6,739만",
-   "params_train_parts": "학습 MotionDiT 4,779만 + 고정 KoNet 1,960만",
-   "runtime": 27.2,
-   "runtime_gpu": "RTX 5090",
-   "fid": 25.696,
-   "fvd": 107.974,
-   "csim": 0.9543,
-   "clips": 60,
-   "c_min": 6.3372,
-   "d_min": 6.9261,
-   "c0": 6.3372,
-   "d0": 6.9261,
-   "closure": 0.7511,
-   "ss0": 0.7575,
-   "ss_acc": 0.9135,
-   "ss_at0": 1.0,
-   "win1": 0.5205,
-   "win2": 0.7051,
-   "win3": 0.7629,
-   "margin1": 0.5224,
-   "margin2": 3.6091,
-   "margin3": 4.9998,
-   "random": 0.819,
-   "follow": 0.5925,
-   "range": 0.9894,
-   "in_time": 1.0,
-   "late": 0.0,
-   "runs": 3,
-   "c0_runs": [
-    6.317,
-    6.353,
-    6.342
-   ],
-   "d0_runs": [
-    6.919,
-    6.937,
-    6.922
-   ],
-   "c_min_runs": [
-    6.317,
-    6.353,
-    6.342
-   ],
-   "d_min_runs": [
-    6.919,
-    6.937,
-    6.922
-   ],
-   "ss0_runs": [
-    0.7591,
-    0.7523,
-    0.761
-   ],
-   "rank": 1
-  },
-  {
    "id": "sadtalker",
-   "name": "SadTalker",
+   "name": "SadTalker (2022)",
    "kind": "baseline",
    "input": "사진 1장 + 음성",
    "verified": true,
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "notes": "공개 가중치(256 모델). 사진 한 장 입력용 모델, --still --preprocess full.",
    "params": 189244617,
    "params_core": "얼굴 렌더러 1억 4,300만",
@@ -189,20 +124,20 @@
     57,
     3
    ],
-   "rank": 2
+   "rank": 1
   },
   {
    "id": "videoretalking",
-   "name": "VideoReTalking",
+   "name": "VideoReTalking (2022)",
    "kind": "baseline",
    "input": "사진 1장 + 음성",
    "verified": true,
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "notes": "공개 가중치. 사진을 정지 영상으로 넣음.",
    "params": 435598643,
    "params_core": "L-Net 등 1억 9,684만",
    "params_train": "2억 5,342만 이상",
-   "params_train_parts": "학습 D·L·E-Net 2억 5,342만 + 손실용 모델 비공개",
+   "params_train_parts": "학습 D·L·E-Net 2억 5,342만 + Loss용 모델 비공개",
    "runtime": 446.5,
    "runtime_gpu": "RTX 5090",
    "fid": 46.883,
@@ -313,15 +248,15 @@
     60,
     0
    ],
-   "rank": 3
+   "rank": 2
   },
   {
    "id": "latentsync",
-   "name": "LatentSync 1.5",
+   "name": "LatentSync 1.5 (2025)",
    "kind": "baseline",
    "input": "사진 1장 + 음성",
    "verified": true,
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "notes": "공개 가중치. 사진을 250프레임 정지 영상으로 넣음.",
    "params": 1359806891,
    "params_core": "U-Net 12억 6,794만",
@@ -437,15 +372,15 @@
     0,
     60
    ],
-   "rank": 4
+   "rank": 3
   },
   {
    "id": "flashhead",
-   "name": "SoulX-FlashHead Lite",
+   "name": "SoulX-FlashHead Lite (2026)",
    "kind": "baseline",
    "input": "사진 1장 + 음성",
    "verified": true,
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "notes": "공개 가중치(Model_Lite, 2026-02). 사진 한 장 입력용 모델, 공식 설정.",
    "params": 2040429105,
    "params_core": "DiT 15억 2,686만",
@@ -559,15 +494,15 @@
     51,
     9
    ],
-   "rank": 5
+   "rank": 4
   },
   {
    "id": "ditto",
-   "name": "Ditto (공식 가중치)",
+   "name": "Ditto (2024, 공식 가중치)",
    "kind": "baseline",
    "input": "사진 1장 + 음성",
    "verified": true,
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "notes": "챌린지 기준 코드. 우리 모델과 같은 렌더러·설정, 가중치만 공식 것.",
    "params": 493376001,
    "params_core": "MotionDiT 4,779만",
@@ -683,15 +618,15 @@
     48,
     12
    ],
-   "rank": 6
+   "rank": 5
   },
   {
    "id": "anitalker",
-   "name": "AniTalker",
+   "name": "AniTalker (2024)",
    "kind": "baseline",
    "input": "사진 1장 + 음성",
    "verified": true,
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "notes": "공개 가중치. 사진 한 장 입력용 모델, 공식 설정.",
    "params": 401932466,
    "params_core": "움직임 생성·렌더러 8,650만",
@@ -805,15 +740,15 @@
     57,
     3
    ],
-   "rank": 7
+   "rank": 6
   },
   {
    "id": "musetalk",
-   "name": "MuseTalk 1.5",
+   "name": "MuseTalk 1.5 (2025)",
    "kind": "baseline",
    "input": "사진 1장 + 음성",
    "verified": true,
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "notes": "공개 가중치. 사진을 정지 영상으로 넣음.",
    "params": 941810091,
    "params_core": "U-Net 8억 4,995만",
@@ -929,7 +864,72 @@
     60,
     0
    ],
-   "rank": 8
+   "rank": 7
+  },
+  {
+   "id": "konet",
+   "name": "KoNet Loss로 학습한 MotionDiT + Ditto Renderer (2026)",
+   "kind": "organizer",
+   "input": "사진 1장 + 음성",
+   "verified": true,
+   "date": "2026-12-11",
+   "notes": "공식 Ditto MotionDiT를 KoNet Loss로 이어 학습하고 공식 Ditto 렌더러로 영상을 만듦. 설정은 공개 개발 세트에서 골랐고 비공개 Test는 설정 선택에 쓰지 않았음. 학습 시드 3개의 편별 평균.",
+   "params": 493376001,
+   "params_core": "MotionDiT 4,779만",
+   "params_train": "6,739만",
+   "params_train_parts": "학습 MotionDiT 4,779만 + 고정 KoNet 1,960만",
+   "runtime": 27.2,
+   "runtime_gpu": "RTX 5090",
+   "fid": 25.696,
+   "fvd": 107.974,
+   "csim": 0.9543,
+   "clips": 60,
+   "c_min": 6.3372,
+   "d_min": 6.9261,
+   "c0": 6.3372,
+   "d0": 6.9261,
+   "closure": 0.7511,
+   "ss0": 0.7575,
+   "ss_acc": 0.9135,
+   "ss_at0": 1.0,
+   "win1": 0.5205,
+   "win2": 0.7051,
+   "win3": 0.7629,
+   "margin1": 0.5224,
+   "margin2": 3.6091,
+   "margin3": 4.9998,
+   "random": 0.819,
+   "follow": 0.5925,
+   "range": 0.9894,
+   "in_time": 1.0,
+   "late": 0.0,
+   "runs": 3,
+   "c0_runs": [
+    6.317,
+    6.353,
+    6.342
+   ],
+   "d0_runs": [
+    6.919,
+    6.937,
+    6.922
+   ],
+   "c_min_runs": [
+    6.317,
+    6.353,
+    6.342
+   ],
+   "d_min_runs": [
+    6.919,
+    6.937,
+    6.922
+   ],
+   "ss0_runs": [
+    0.7591,
+    0.7523,
+    0.761
+   ],
+   "unranked": "주최 측 참고값: 주최 측 모델은 어느 표에서도 순위를 매기지 않음"
   },
   {
    "id": "recorded",
@@ -937,7 +937,7 @@
    "kind": "reference",
    "input": "실제 영상",
    "verified": true,
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "notes": "비공개 Test 편의 원래 영상. 순위에 넣지 않는 기준점.",
    "csim": 0.925,
    "clips": 60,

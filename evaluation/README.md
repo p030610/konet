@@ -44,7 +44,7 @@ python evaluation/score_submission.py <만든 영상 폴더> --set private --dat
 
 | 값 | 뜻 |
 |---|---|
-| `c_min`, `d_min` | **Sync-C ↑, Sync-D ↓ (논문 방식, 순위에 씀).** 31개 시간차 가운데 평균 거리가 가장 작은 자리에서 읽은 값입니다. Sync-D는 그 거리, Sync-C는 31개 평균 거리의 중앙값에서 그 거리를 뺀 값입니다. Wav2Lip 논문의 LSE-C, LSE-D와 같은 값입니다 |
+| `c_min`, `d_min` | **Sync-C ↑, Sync-D ↓ (Talking Face Generation 분야에서 사용하는 방식, 순위에 씀).** 31개 시간차 가운데 평균 거리가 가장 작은 자리에서 읽은 값입니다. Sync-D는 그 거리, Sync-C는 31개 평균 거리의 중앙값에서 그 거리를 뺀 값입니다. Wav2Lip 논문의 LSE-C, LSE-D와 같은 값입니다 |
 | `c0`, `d0` | Sync-C@0 ↑, Sync-D@0 ↓. 소리를 밀지 않은 자리(시간차 0)에서 읽은 값입니다. 입이 일정하게 늦거나 빠르면 여기서 점수를 잃습니다 |
 | `offset` | 평균 거리가 가장 작은 시간차(프레임). 0이면 입이 제때 움직입니다 |
 | `curve` | 시간차 −15~+15프레임의 평균 거리 31개 |
@@ -61,7 +61,7 @@ python evaluation/score_submission.py <만든 영상 폴더> --set private --dat
 
 ## 2. score_stablesyncnet.py: 보조 심판 (StableSyncNet)
 
-LatentSync 1.5와 함께 공개된 화소 공간 동기 모델(`stable_syncnet.pt`)로 한 번 더 잽니다. LatentSync 1.5 코드와 그 의존 패키지가 있는 환경에서 GPU로 돌립니다.
+LatentSync 1.5와 함께 공개된 화소 공간 Sync 모델(`stable_syncnet.pt`)로 한 번 더 잽니다. LatentSync 1.5 코드와 그 의존 패키지가 있는 환경에서 GPU로 돌립니다.
 
 ```bash
 python evaluation/score_stablesyncnet.py <영상 폴더> --latentsync <LatentSync 1.5 저장소> --weights stable_syncnet.pt [--out stablesyncnet.json] [--set korean60|hdtf75|private] [--data <평가 세트 폴더>]
@@ -78,7 +78,7 @@ LatentSync가 이 모델의 학습 데이터를 만드는 방식 그대로, 프�
 | `ss_curve`, `ss_offset` | 소리를 −15~+15프레임 밀었을 때의 평균 유사도, 그리고 그 값이 가장 큰 시간차 |
 | `ss_missed_frames` | 얼굴을 찾지 못해 앞 프레임의 얼굴로 대신한 프레임 수 |
 
-LatentSync 1.5는 이 모델을, MuseTalk 1.5는 LatentSync의 이전 SyncNet을 학습 손실로 썼기 때문에 두 모델에 유리할 수 있어 순위에는 쓰지 않습니다.
+LatentSync 1.5는 이 모델을, MuseTalk 1.5는 LatentSync의 이전 SyncNet을 학습 Loss로 썼기 때문에 두 모델에 유리할 수 있어 순위에는 쓰지 않습니다.
 
 ## 3. score_quality.py: 화질 (FID, FVD)
 
@@ -135,7 +135,7 @@ python evaluation/build_leaderboard.py [--set korean60|hdtf75|private] [--entrie
 
 순위:
 
-- 2026-12-09부터 논문 방식 Sync-C(`c_min`)가 높은 순서로 매깁니다. Sync-C@0, Sync-D@0은 옆에 함께 둡니다.
+- 2026-12-09부터 Talking Face Generation 분야에서 사용하는 Sync-C(`c_min`)가 높은 순서로 매깁니다. Sync-C@0, Sync-D@0은 옆에 함께 둡니다.
 - `kind`가 `reference`인 항목(실제 녹화)과 `meta.unranked`가 있는 항목은 표에 나오지만 순위를 받지 않고, 순위 항목 뒤에 놓입니다. `meta.unranked`에는 순위에서 뺀 까닭을 적습니다. 공개 보드(`korean60`, `hdtf75`)에서는 주최 측 KoNet 항목이 여기에 해당합니다. 설정을 공개 개발 세트에서 골랐기 때문입니다. 비공개 Test에서는 KoNet도 다른 모델과 똑같이 순위를 받습니다.
 - 규칙 표시: 웹사이트 표는 집계 값 `range`가 0.8~1.2를 벗어나거나 `late`의 크기가 1프레임을 넘는 항목에 표시를 붙입니다. 순위는 바꾸지 않습니다.
 - 영상이 없거나 채점되지 못한 편은 평균에 들어가지 않습니다. 채점된 편 수는 집계 줄의 `clips`에 있습니다.
