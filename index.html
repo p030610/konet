@@ -319,9 +319,7 @@ footer { text-align: center; color: var(--muted); font-size: .95rem; padding: 0 
   </div>
   <figure class="main-video mouth-video">
     <video id="mouth-video" controls playsinline preload="metadata" src="media/mouth-1.mp4" poster="media/mouth-1.jpg"></video>
-    <figcaption id="mouth-caption"></figcaption>
   </figure>
-  <p class="note center">원래 속도로 한 번, 0.5배 느리게 한 번 나옵니다. 정해 둔 규칙으로 고른 장면이며 전형적인 장면은 아닙니다. 같은 기준의 후보에서 KoNet이 맞은 비율은 받침 닫힘 10/11, ㅜ/ㅡ 4/15, ㅗ/ㅓ 10/25입니다.</p>
   <details class="wide">
     <summary>장면별 측정값<span>세 장면에서 8개 모델의 입 모양과 측정값</span></summary>
     <div><figure class="fig"><img src="media/mouth-scenes.jpg" alt="세 장면에서 실제 녹화와 7개 모델의 입 주변을 잘라 나란히 놓고, 입 벌림과 입 너비 측정값, 닫힘·오므림 여부를 표시한 그림" loading="lazy" width="1200" height="1460"></figure></div>
@@ -1087,16 +1085,10 @@ function drawMini() {
 }
 drawHero(); drawBoard("main"); drawClips(); drawMini();
 // home: Korean mouth-shape scenes (one player, three scenes)
-const MOUTH = {
-  1: "'습'의 받침 ㅂ은 뒤의 ㄴ 때문에 [ㅁ]으로 소리 나서(했었습니다 [해썯씀니다]) 입술이 닫혀야 합니다. 실제 녹화와 KoNet은 닫히고, VideoReTalking과 MuseTalk 1.5는 열려 있습니다.",
-  2: "'무'(ㅜ)에서는 입술을 둥글게 모으고 '을'(ㅡ)에서는 옆으로 폅니다(업무 분담을 [엄무 분다믈]). ㅡ는 영어에 없는 모음입니다. 다른 모델 6개 중 5개가 입술을 모으지 못했습니다.",
-  3: "'온'(ㅗ)에서는 입술을 둥글게 모으고 '천'(ㅓ)에서는 폅니다(온천을 [온처늘]). 다른 모델 6개 중 4개가 입술을 모으지 못했습니다."
-};
 const mouthButtons = [...document.querySelectorAll("#mouth-switch button")], mouthVideo = document.getElementById("mouth-video");
 function showMouth(n) {
   mouthButtons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.scene === String(n))));
   if (!mouthVideo.src.endsWith(`mouth-${n}.mp4`)) { mouthVideo.src = MEDIA + `mouth-${n}.mp4`; mouthVideo.poster = MEDIA + `mouth-${n}.jpg`; }
-  document.getElementById("mouth-caption").textContent = MOUTH[n];
 }
 mouthButtons.forEach(b => b.addEventListener("click", () => showMouth(b.dataset.scene)));
 showMouth(1);
