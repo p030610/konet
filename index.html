@@ -62,6 +62,10 @@ h1 span { color: var(--mint); }
 .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .links a { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 24px; background: #333; color: #fff; text-decoration: none; border-radius: 50px; font-size: 1rem; font-weight: 500; box-shadow: 0 4px 15px rgba(0, 0, 0, .4); }
 .links a:hover { background: #3e3f42; }
+.mouth-video video { aspect-ratio: 960 / 486; }
+.fig { max-width: 1100px; margin: 0 auto; }
+.fig img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.fig figcaption { margin: 10px auto 0; max-width: var(--measure); text-align: center; color: var(--muted); font-size: .95rem; }
 .uses-head { margin: 4px auto 12px; max-width: 980px; text-align: center; color: var(--heading); font-size: 1.15rem; }
 .uses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 auto 32px; max-width: 980px; }
 .uses > div { background: var(--card); border-radius: 12px; padding: 14px 16px; }
@@ -303,6 +307,33 @@ footer { text-align: center; color: var(--muted); font-size: .95rem; padding: 0 
   <figure class="main-video">
     <video id="hero-video" controls playsinline preload="metadata"></video>
   </figure>
+</section>
+<section id="rounding">
+  <p class="kicker">Korean Mouth Shapes · 한국어 입 모양</p>
+  <h2>한국어 입 모양</h2>
+  <p class="sub">영어에 없는 한국어 발음에서 입 모양이 소리와 맞는지 봤습니다. 실제 녹화와 KoNet은 맞고, 다른 모델은 놓친 장면입니다.</p>
+  <div class="pillbar" id="mouth-switch">
+    <button type="button" data-scene="1" aria-pressed="true">받침 닫힘 · 했었습니다</button>
+    <button type="button" data-scene="2" aria-pressed="false">ㅜ와 ㅡ · 업무 분담을</button>
+    <button type="button" data-scene="3" aria-pressed="false">ㅗ와 ㅓ · 온천을</button>
+  </div>
+  <figure class="main-video mouth-video">
+    <video id="mouth-video" controls playsinline preload="metadata" src="media/mouth-1.mp4" poster="media/mouth-1.jpg"></video>
+    <figcaption id="mouth-caption"></figcaption>
+  </figure>
+  <p class="note center">원래 속도로 한 번, 0.5배 느리게 한 번 나옵니다. 정해 둔 규칙으로 고른 장면이며 전형적인 장면은 아닙니다. 같은 기준의 후보에서 KoNet이 맞은 비율은 받침 닫힘 10/11, ㅜ/ㅡ 4/15, ㅗ/ㅓ 10/25입니다.</p>
+  <details class="wide">
+    <summary>장면별 측정값<span>세 장면에서 8개 모델의 입 모양과 측정값</span></summary>
+    <div><figure class="fig"><img src="media/mouth-scenes.jpg" alt="세 장면에서 실제 녹화와 7개 모델의 입 주변을 잘라 나란히 놓고, 입 벌림과 입 너비 측정값, 닫힘·오므림 여부를 표시한 그림" loading="lazy" width="1200" height="1460"></figure></div>
+  </details>
+  <h3 class="center">전체 평균: 원순 모음에서 입술을 얼마나 오므리나</h3>
+  <figure class="fig"><img src="media/rounding-ratio.png" alt="원순 모음에서 입술을 좁히는 정도를 실제 녹화 대비 배수로 나타낸 막대그래프와, 음절별 입 너비가 실제 녹화와 함께 움직이는 정도(상관)를 나타낸 막대그래프" loading="lazy" width="1200" height="540"></figure>
+  <div class="prose" style="margin-top:18px"><ul>
+    <li><b>왼쪽 막대의 1은 실제 녹화와 같다는 뜻입니다.</b> 1보다 크면 실제보다 더 오므리고(과장), 작으면 덜 오므립니다.</li>
+    <li>대부분의 모델이 실제보다 크게 오므립니다(1.6~2.2배). <b>KoNet은 4.8배로 가장 크게 과장합니다.</b> LatentSync 1.5만 실제보다 덜 오므립니다(0.39배).</li>
+    <li>음절마다 입 너비가 실제 녹화와 함께 움직이는 정도(오른쪽)는 KoNet이 0.40으로 가장 높습니다.</li>
+  </ul></div>
+  <p class="note">재는 법: 한국어 음성 인식 모델(wav2vec2)로 음절 시각을 찾고, 그 프레임의 입 너비(입꼬리 거리 ÷ 눈꼬리 거리)와 입 벌림(윗입술·아랫입술 안쪽 거리 ÷ 눈꼬리 거리)을 얼굴 랜드마크로 쟀습니다. 공개 개발 세트 60편에서 원순 음절 298개, 평순 음절 577개를 썼습니다. 장면의 단어는 음성 인식(Whisper)으로 받아 적었습니다. 실제 녹화의 오므림 차이 자체가 작아서(눈꼬리 거리의 약 0.9%) 배수의 오차 범위가 넓고, 화자 5명 중 2명은 실제 녹화에서도 차이가 뚜렷하지 않습니다.</p>
 </section>
 </div></div>
 </div>
@@ -1055,6 +1086,20 @@ function drawMini() {
   meta.textContent = `순위에 든 ${ranked.length}개 모델 가운데 상위 ${Math.min(5, ranked.length)}개 · 주최 측 모델은 참고 · 갱신 ${lb.built}`;
 }
 drawHero(); drawBoard("main"); drawClips(); drawMini();
+// home: Korean mouth-shape scenes (one player, three scenes)
+const MOUTH = {
+  1: "'습'의 받침 ㅂ은 뒤의 ㄴ 때문에 [ㅁ]으로 소리 나서(했었습니다 [해썯씀니다]) 입술이 닫혀야 합니다. 실제 녹화와 KoNet은 닫히고, VideoReTalking과 MuseTalk 1.5는 열려 있습니다.",
+  2: "'무'(ㅜ)에서는 입술을 둥글게 모으고 '을'(ㅡ)에서는 옆으로 폅니다(업무 분담을 [엄무 분다믈]). ㅡ는 영어에 없는 모음입니다. 다른 모델 6개 중 5개가 입술을 모으지 못했습니다.",
+  3: "'온'(ㅗ)에서는 입술을 둥글게 모으고 '천'(ㅓ)에서는 폅니다(온천을 [온처늘]). 다른 모델 6개 중 4개가 입술을 모으지 못했습니다."
+};
+const mouthButtons = [...document.querySelectorAll("#mouth-switch button")], mouthVideo = document.getElementById("mouth-video");
+function showMouth(n) {
+  mouthButtons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.scene === String(n))));
+  if (!mouthVideo.src.endsWith(`mouth-${n}.mp4`)) { mouthVideo.src = MEDIA + `mouth-${n}.mp4`; mouthVideo.poster = MEDIA + `mouth-${n}.jpg`; }
+  document.getElementById("mouth-caption").textContent = MOUTH[n];
+}
+mouthButtons.forEach(b => b.addEventListener("click", () => showMouth(b.dataset.scene)));
+showMouth(1);
 let shownGroup = "main";
 for (const b of buttons) b.addEventListener("click", () => { shownGroup = b.dataset.group; });
 // human evaluation: totals from the collector of the user study site (aggregate numbers only)
