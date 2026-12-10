@@ -386,6 +386,18 @@ footer { text-align: center; color: var(--muted); font-size: .95rem; padding: 0 
   <p class="jump"><a href="#read-table">READ 논문 비교 표 ↓</a><a href="#human">사람 평가 ↓</a></p>
 </section>
 
+<section id="other">
+  <p class="kicker">Beyond Korean · 다른 언어에서의 결과</p>
+  <h2>다른 언어 결과</h2>
+  <p class="sub">VoxCeleb2에서는 한국어와 같은 경향입니다. HDTF 점수는 <a href="#leaderboard">리더보드</a>의 "HDTF 75편" 탭에 있습니다.</p>
+  <div class="scroll"><table id="other-board"></table></div>
+  <div class="prose" style="margin-top:22px"><ul>
+    <li>LatentSync는 논문에 따르면 VoxCeleb2와 HDTF로 학습했고, 렌더된 화면에 감독 Loss를 직접 걸었습니다.</li>
+    <li>실제 녹화에서 뽑은 움직임을 사진 한 장으로 우리 렌더러에 그대로 넣어도 HDTF에서 Sync-C가 7.82로, 녹화(8.86)보다 낮습니다.</li>
+    <li>움직임이 완벽해도 렌더러를 거치며 점수가 깎이므로, 다음 단계는 렌더된 화면을 직접 감독하는 Loss입니다.</li>
+  </ul></div>
+</section>
+
 <section id="read-table">
   <p class="kicker">Reference · 참고 표</p>
   <h2>참고: READ 논문(AAAI 2026) 비교표</h2>
@@ -722,17 +734,6 @@ footer { text-align: center; color: var(--muted); font-size: .95rem; padding: 0 
   <p class="note">우리 칸은 학습 시드 1701의 영상입니다. VideoReTalking과 MuseTalk은 입이 1~3프레임 늦게 움직이는 것이 눈으로도 보입니다.</p>
 </section>
 
-<section id="other">
-  <p class="kicker">Beyond Korean · 다른 언어에서의 결과</p>
-  <h2>다른 언어 결과</h2>
-  <p class="sub">VoxCeleb2에서는 한국어와 같은 경향입니다. HDTF 점수는 <a href="#leaderboard">리더보드</a>의 "HDTF 75편" 탭에 있습니다.</p>
-  <div class="scroll"><table id="other-board"></table></div>
-  <div class="prose" style="margin-top:22px"><ul>
-    <li>LatentSync는 논문에 따르면 VoxCeleb2와 HDTF로 학습했고, 렌더된 화면에 감독 Loss를 직접 걸었습니다.</li>
-    <li>실제 녹화에서 뽑은 움직임을 사진 한 장으로 우리 렌더러에 그대로 넣어도 HDTF에서 Sync-C가 7.82로, 녹화(8.86)보다 낮습니다.</li>
-    <li>움직임이 완벽해도 렌더러를 거치며 점수가 깎이므로, 다음 단계는 렌더된 화면을 직접 감독하는 Loss입니다.</li>
-  </ul></div>
-</section>
 </div></div>
 </div>
 
@@ -805,7 +806,7 @@ python evaluation/build_leaderboard.py                               # 리더보
   const VIEWS = ["home", "leaderboard", "participate", "method", "results", "about"];
   const ALIAS = { "main-demo": "home", standings: "home", challenge: "participate", rules: "participate", submit: "participate",
     architecture: "method", evaluation: "method", "read-table": "leaderboard", human: "leaderboard", "train-detail": "leaderboard",
-    summary: "results", gallery: "results", other: "results", data: "about", limits: "about", references: "about" };
+    summary: "results", gallery: "results", other: "leaderboard", data: "about", limits: "about", references: "about" };
   const views = [...document.querySelectorAll(".view")], tabs = [...document.querySelectorAll(".tablist a")];
   const baseTitle = document.title;
   let current = null;
